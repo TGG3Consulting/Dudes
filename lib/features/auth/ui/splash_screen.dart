@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import '../../../core/locale/l10n_extension.dart';
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_text.dart';
 
@@ -56,7 +57,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
             ),
             const SizedBox(height: 28),
             Text(
-              'BARBER & SHOP · ЕРЕВАН',
+              context.l10n.splashTagline,
               style: AppText.caption.copyWith(color: context.c.inkFaint),
             ),
           ],

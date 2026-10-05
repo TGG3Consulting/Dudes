@@ -2,6 +2,7 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../../../core/locale/l10n_extension.dart';
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_metrics.dart';
 import '../../../theme/app_text.dart';
@@ -67,7 +68,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
       resizeToAvoidBottomInset: true,
       appBar: DudesAppBar(
         leading: const DudesBackButton(),
-        titleText: 'РЕГИСТРАЦИЯ',
+        titleText: context.l10n.registerTitle,
         actions: [
           Image.asset(
             Theme.of(context).brightness == Brightness.dark
@@ -98,7 +99,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       // Full name
-                      _FieldLabel('Фамилия, имя, отчество'),
+                      _FieldLabel(context.l10n.registerFieldFullName),
                       const SizedBox(height: AppSpace.space2),
                       TextFormField(
                         controller: _nameController,
@@ -106,13 +107,13 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                         textInputAction: TextInputAction.next,
                         style: AppText.bodyMd.copyWith(color: ink),
                         validator: (v) =>
-                            v == null || v.trim().isEmpty ? 'Введите ФИО' : null,
+                            v == null || v.trim().isEmpty ? context.l10n.registerFullNameError : null,
                       ),
 
                       const SizedBox(height: AppSpace.space4),
 
                       // Email
-                      _FieldLabel('Email'),
+                      _FieldLabel(context.l10n.registerFieldEmail),
                       const SizedBox(height: AppSpace.space2),
                       TextFormField(
                         controller: _emailController,
@@ -123,7 +124,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                           prefixIcon: Icon(Icons.mail_outline, size: 20, color: inkMuted),
                         ),
                         validator: (v) =>
-                            v == null || !v.contains('@') ? 'Введите корректный email' : null,
+                            v == null || !v.contains('@') ? context.l10n.registerEmailError : null,
                       ),
 
                       const SizedBox(height: AppSpace.space4),
@@ -136,7 +137,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                _FieldLabel('Телефон'),
+                                _FieldLabel(context.l10n.registerFieldPhone),
                                 const SizedBox(height: AppSpace.space2),
                                 TextFormField(
                                   controller: _phoneController,
@@ -151,7 +152,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                                     ),
                                   ),
                                   validator: (v) =>
-                                      v == null || v.trim().isEmpty ? 'Введите телефон' : null,
+                                      v == null || v.trim().isEmpty ? context.l10n.registerPhoneError : null,
                                 ),
                               ],
                             ),
@@ -162,7 +163,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                _FieldLabel('Возраст'),
+                                _FieldLabel(context.l10n.registerFieldAge),
                                 const SizedBox(height: AppSpace.space2),
                                 TextFormField(
                                   controller: _ageController,
@@ -182,7 +183,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                       const SizedBox(height: AppSpace.space4),
 
                       // Password
-                      _FieldLabel('Пароль'),
+                      _FieldLabel(context.l10n.registerFieldPassword),
                       const SizedBox(height: AppSpace.space2),
                       TextFormField(
                         controller: _passwordController,
@@ -191,7 +192,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                         style: AppText.bodyMd.copyWith(color: ink),
                         decoration: InputDecoration(
                           prefixIcon: Icon(Icons.lock_outline, size: 20, color: inkMuted),
-                          helperText: 'Минимум 8 знаков, буквы и цифры',
+                          helperText: context.l10n.registerPasswordHelper,
                           suffixIcon: IconButton(
                             icon: Icon(
                               _obscurePassword
@@ -205,13 +206,13 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                           ),
                         ),
                         validator: (v) =>
-                            v == null || v.length < 8 ? 'Минимум 8 символов' : null,
+                            v == null || v.length < 8 ? context.l10n.registerPasswordError : null,
                       ),
 
                       const SizedBox(height: AppSpace.space4),
 
                       // Confirm password
-                      _FieldLabel('Подтверждение пароля'),
+                      _FieldLabel(context.l10n.registerFieldConfirmPassword),
                       const SizedBox(height: AppSpace.space2),
                       TextFormField(
                         controller: _confirmController,
@@ -233,7 +234,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                           ),
                         ),
                         validator: (v) => v != _passwordController.text
-                            ? 'Пароли не совпадают'
+                            ? context.l10n.registerPasswordMismatchError
                             : null,
                       ),
 
@@ -270,7 +271,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                           const SizedBox(width: AppSpace.space3),
                           Expanded(
                             child: Text(
-                              'Согласен на обработку данных и уведомления о записи',
+                              context.l10n.registerTermsConsent,
                               style: AppText.bodySm.copyWith(color: inkMuted),
                             ),
                           ),
@@ -280,7 +281,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                         Padding(
                           padding: const EdgeInsets.only(top: AppSpace.space2),
                           child: Text(
-                            'Нужно согласие на обработку данных',
+                            context.l10n.registerTermsError,
                             style: AppText.caption.copyWith(color: context.c.error),
                           ),
                         ),
@@ -319,7 +320,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                       onPressed: authState.isLoading ? null : _register,
                       child: authState.isLoading
                           ? const SizedBox(width: 20, height: 20)
-                          : const Text('СОЗДАТЬ АККАУНТ'),
+                          : Text(context.l10n.registerButton),
                     ),
                   ),
                 ],

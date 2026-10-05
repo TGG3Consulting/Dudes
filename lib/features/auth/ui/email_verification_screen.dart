@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../../../core/locale/l10n_extension.dart';
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_metrics.dart';
 import '../../../theme/app_text.dart';
@@ -96,7 +97,7 @@ class _EmailVerificationScreenState
                     const SizedBox(height: AppSpace.space4 + AppSpace.space2),
 
                     Text(
-                      'ПРОВЕРЬТЕ ПОЧТУ',
+                      context.l10n.emailVerificationHeading,
                       style: AppText.headingMd.copyWith(color: ink),
                     ),
 
@@ -106,14 +107,12 @@ class _EmailVerificationScreenState
                       text: TextSpan(
                         style: AppText.bodyMd.copyWith(color: inkMuted),
                         children: [
-                          const TextSpan(text: 'Письмо ушло на '),
+                          TextSpan(text: context.l10n.emailVerificationBody1),
                           TextSpan(
                             text: widget.email,
                             style: AppText.bodyMd.copyWith(color: ink),
                           ),
-                          const TextSpan(
-                              text:
-                                  '. Перейдите по ссылке в письме — и аккаунт готов.'),
+                          TextSpan(text: context.l10n.emailVerificationBody2),
                         ],
                       ),
                     ),
@@ -136,7 +135,7 @@ class _EmailVerificationScreenState
                           const SizedBox(width: AppSpace.space3),
                           Expanded(
                             child: Text(
-                              'Письма нет? Загляните в «Промоакции» и «Спам» — иногда оно там.',
+                              context.l10n.emailVerificationSpamHint,
                               style:
                                   AppText.bodySm.copyWith(color: inkMuted),
                             ),
@@ -151,7 +150,7 @@ class _EmailVerificationScreenState
                     Row(
                       children: [
                         Text(
-                          'Отправить повторно через',
+                          context.l10n.emailVerificationResendCountdown,
                           style:
                               AppText.bodySm.copyWith(color: inkMuted),
                         ),
@@ -191,7 +190,7 @@ class _EmailVerificationScreenState
                     width: double.infinity,
                     child: OutlinedButton(
                       onPressed: _countdown > 0 ? null : _resend,
-                      child: const Text('ОТПРАВИТЬ ПОВТОРНО'),
+                      child: Text(context.l10n.emailVerificationResendButton),
                     ),
                   ),
                   const SizedBox(height: AppSpace.space2),
@@ -200,7 +199,7 @@ class _EmailVerificationScreenState
                     child: TextButton(
                       onPressed: () => context.go('/login'),
                       child: Text(
-                        'Уже подтвердил — войти',
+                        context.l10n.emailVerificationAlreadyConfirmed,
                         style:
                             AppText.bodySm.copyWith(color: inkMuted),
                       ),

@@ -1,6 +1,7 @@
 ﻿import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../../../core/locale/l10n_extension.dart';
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_metrics.dart';
 import '../../../theme/app_text.dart';
@@ -81,14 +82,14 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
                       // Heading
                       Text(
-                        'С ВОЗВРАЩЕНИЕМ',
+                        context.l10n.loginHeading,
                         style: AppText.headingLg.copyWith(color: ink),
                       ),
 
                       const SizedBox(height: AppSpace.space5),
 
                       // Email field
-                      _FieldLabel('Email'),
+                      _FieldLabel(context.l10n.loginFieldEmail),
                       const SizedBox(height: AppSpace.space2),
                       TextFormField(
                         controller: _emailController,
@@ -97,16 +98,16 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         style: AppText.bodyMd.copyWith(color: ink),
                         decoration: InputDecoration(
                           prefixIcon: Icon(Icons.mail_outline, size: 20, color: inkMuted),
-                          hintText: 'name@mail.com',
+                          hintText: context.l10n.loginEmailHint,
                         ),
                         validator: (v) =>
-                            v == null || !v.contains('@') ? 'Введите корректный email' : null,
+                            v == null || !v.contains('@') ? context.l10n.loginEmailError : null,
                       ),
 
                       const SizedBox(height: AppSpace.space5),
 
                       // Password field
-                      _FieldLabel('Пароль'),
+                      _FieldLabel(context.l10n.loginFieldPassword),
                       const SizedBox(height: AppSpace.space2),
                       TextFormField(
                         controller: _passwordController,
@@ -129,7 +130,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           ),
                         ),
                         validator: (v) =>
-                            v == null || v.isEmpty ? 'Введите пароль' : null,
+                            v == null || v.isEmpty ? context.l10n.loginPasswordError : null,
                       ),
 
                       const SizedBox(height: AppSpace.space5),
@@ -140,7 +141,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         child: GestureDetector(
                           onTap: () => context.push('/forgot-password'),
                           child: Text(
-                            'Забыли пароль?',
+                            context.l10n.loginForgotPassword,
                             style: AppText.bodySm.copyWith(
                               color: accentInk,
                               fontWeight: FontWeight.w600,
@@ -187,7 +188,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       onPressed: authState.isLoading ? null : _login,
                       child: authState.isLoading
                           ? const SizedBox(width: 20, height: 20)
-                          : const Text('ВОЙТИ'),
+                          : Text(context.l10n.loginButton),
                     ),
                   ),
                   const SizedBox(height: 10),
@@ -195,14 +196,14 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Text(
-                        'Нет аккаунта?',
+                        context.l10n.loginNoAccount,
                         style: AppText.bodySm.copyWith(color: inkMuted),
                       ),
                       const SizedBox(width: 6),
                       GestureDetector(
                         onTap: () => context.push('/register'),
                         child: Text(
-                          'Зарегистрироваться',
+                          context.l10n.loginRegisterLink,
                           style: AppText.bodySm.copyWith(
                             color: accentInk,
                             fontWeight: FontWeight.w700,

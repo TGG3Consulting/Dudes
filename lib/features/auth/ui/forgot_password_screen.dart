@@ -1,6 +1,7 @@
 ﻿import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../../../core/locale/l10n_extension.dart';
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_metrics.dart';
 import '../../../theme/app_text.dart';
@@ -68,9 +69,9 @@ class _FormView extends StatelessWidget {
 
     return Scaffold(
       resizeToAvoidBottomInset: true,
-      appBar: const DudesAppBar(
-        leading: DudesBackButton(),
-        titleText: 'ПАРОЛЬ',
+      appBar: DudesAppBar(
+        leading: const DudesBackButton(),
+        titleText: context.l10n.forgotPasswordTitle,
       ),
       body: SafeArea(
         top: false,
@@ -90,20 +91,20 @@ class _FormView extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'ВОССТАНОВИМ\nДОСТУП',
+                        context.l10n.forgotPasswordHeading,
                         style: AppText.headingMd.copyWith(color: ink),
                       ),
 
                       const SizedBox(height: AppSpace.space4),
 
                       Text(
-                        'Укажите почту, на которую регистрировались. Пришлём ссылку для нового пароля.',
+                        context.l10n.forgotPasswordBody,
                         style: AppText.bodyMd.copyWith(color: inkMuted),
                       ),
 
                       const SizedBox(height: AppSpace.space5),
 
-                      _FieldLabel('Email'),
+                      _FieldLabel(context.l10n.forgotPasswordFieldEmail),
                       const SizedBox(height: AppSpace.space2),
                       TextFormField(
                         controller: emailController,
@@ -113,10 +114,10 @@ class _FormView extends StatelessWidget {
                         decoration: InputDecoration(
                           prefixIcon: Icon(Icons.mail_outline,
                               size: 20, color: inkMuted),
-                          hintText: 'name@mail.com',
+                          hintText: context.l10n.forgotPasswordEmailHint,
                         ),
                         validator: (v) => v == null || !v.contains('@')
-                            ? 'Введите корректный email'
+                            ? context.l10n.forgotPasswordEmailError
                             : null,
                       ),
                     ],
@@ -143,7 +144,7 @@ class _FormView extends StatelessWidget {
                   onPressed: authState.isLoading ? null : onSend,
                   child: authState.isLoading
                       ? const SizedBox(width: 20, height: 20)
-                      : const Text('ОТПРАВИТЬ ССЫЛКУ'),
+                      : Text(context.l10n.forgotPasswordSendButton),
                 ),
               ),
             ),
@@ -213,7 +214,7 @@ class _SuccessView extends StatelessWidget {
                       const SizedBox(height: AppSpace.space5),
 
                       Text(
-                        'ПИСЬМО\nОТПРАВЛЕНО',
+                        context.l10n.forgotPasswordSuccessHeading,
                         textAlign: TextAlign.center,
                         style: AppText.headingMd.copyWith(color: ink),
                       ),
@@ -221,7 +222,7 @@ class _SuccessView extends StatelessWidget {
                       const SizedBox(height: AppSpace.space4),
 
                       Text(
-                        'Ссылка действует час. Если не пришло — проверьте адрес и попробуйте снова.',
+                        context.l10n.forgotPasswordSuccessBody,
                         textAlign: TextAlign.center,
                         style: AppText.bodyMd.copyWith(color: inkMuted),
                       ),
@@ -250,7 +251,7 @@ class _SuccessView extends StatelessWidget {
                     width: double.infinity,
                     child: ElevatedButton(
                       onPressed: () => context.go('/login'),
-                      child: const Text('ВЕРНУТЬСЯ КО ВХОДУ'),
+                      child: Text(context.l10n.forgotPasswordBackToLogin),
                     ),
                   ),
                   const SizedBox(height: AppSpace.space2),
@@ -259,7 +260,7 @@ class _SuccessView extends StatelessWidget {
                     child: TextButton(
                       onPressed: () => context.go('/forgot-password'),
                       child: Text(
-                        'Отправить ещё раз',
+                        context.l10n.forgotPasswordSendAgain,
                         style: AppText.bodySm.copyWith(color: inkMuted),
                       ),
                     ),
