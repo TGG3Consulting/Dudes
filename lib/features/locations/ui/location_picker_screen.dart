@@ -7,6 +7,7 @@ import '../../../theme/app_metrics.dart';
 import '../../../widgets/dudes_app_bar.dart';
 import '../../../widgets/theme_toggle_button.dart' show ThemeToggleButton;
 import '../domain/location_provider.dart';
+import '../../../core/locale/l10n_extension.dart';
 
 class LocationPickerScreen extends ConsumerWidget {
   const LocationPickerScreen({super.key});
@@ -19,7 +20,7 @@ class LocationPickerScreen extends ConsumerWidget {
     return Scaffold(
       appBar: DudesAppBar(
         leading: const DudesBackButton(),
-        titleText: 'САЛОН',
+        titleText: context.l10n.locationPickerTitle,
         actions: [
           Image.asset(
             Theme.of(context).brightness == Brightness.dark
@@ -41,7 +42,7 @@ class LocationPickerScreen extends ConsumerWidget {
               Icon(Icons.error_outline, size: 48, color: context.c.error),
               const SizedBox(height: AppSpace.space3),
               Text(
-                'Не удалось загрузить список салонов',
+                context.l10n.locationPickerLoadError,
                 style: AppText.bodyMd.copyWith(color: context.c.ink),
                 textAlign: TextAlign.center,
               ),
@@ -57,7 +58,7 @@ class LocationPickerScreen extends ConsumerWidget {
               const SizedBox(height: AppSpace.space4),
               ElevatedButton(
                 onPressed: () => ref.refresh(locationsProvider),
-                child: const Text('ПОВТОРИТЬ'),
+                child: Text(context.l10n.locationPickerRetryButton),
               ),
             ],
           ),
@@ -69,7 +70,7 @@ class LocationPickerScreen extends ConsumerWidget {
           ),
           children: [
             Text(
-              'Расписание, мастера и самовывоз заказов — из выбранного салона.',
+              context.l10n.locationPickerDescription,
               style: AppText.bodyMd.copyWith(color: context.c.inkMuted),
             ),
             const SizedBox(height: AppSpace.space4),
@@ -144,7 +145,7 @@ class LocationPickerScreen extends ConsumerWidget {
                                           Icon(Icons.check, size: 12, color: context.c.onAccent),
                                           const SizedBox(width: 3),
                                           Text(
-                                            'Выбран',
+                                            context.l10n.locationPickerSelectedBadge,
                                             style: AppText.caption.copyWith(color: context.c.onAccent),
                                           ),
                                         ],

@@ -5,6 +5,7 @@ import '../../../theme/app_metrics.dart';
 import '../../../theme/app_text.dart';
 import '../../../widgets/dudes_app_bar.dart';
 import '../../../widgets/theme_toggle_button.dart' show ThemeToggleButton;
+import '../../../core/locale/l10n_extension.dart';
 
 class BookingSuccessScreen extends StatelessWidget {
   final String serviceName;
@@ -89,7 +90,7 @@ class BookingSuccessScreen extends StatelessWidget {
                     const SizedBox(height: AppSpace.space4 + AppSpace.space2),
 
                     Text(
-                      'ЗАПИСЬ\nСОЗДАНА',
+                      context.l10n.bookingCreatedHeading,
                       textAlign: TextAlign.center,
                       style: AppText.headingLg.copyWith(color: ink),
                     ),
@@ -107,40 +108,40 @@ class BookingSuccessScreen extends StatelessWidget {
                       child: Column(
                         children: [
                           _KvRow(
-                              label: 'Когда',
+                              label: context.l10n.detailLabelWhen,
                               value: formattedDt,
                               isTabular: true,
                               ink: ink,
                               inkMuted: inkMuted,
                               line: line),
                           _KvRow(
-                              label: 'Мастер',
+                              label: context.l10n.detailLabelBarber,
                               value: staffName,
                               ink: ink,
                               inkMuted: inkMuted,
                               line: line),
                           _KvRow(
-                              label: 'Услуга',
+                              label: context.l10n.detailLabelService,
                               value: serviceName,
                               ink: ink,
                               inkMuted: inkMuted,
                               line: line),
                           _KvRow(
-                              label: 'Салон',
+                              label: context.l10n.detailLabelSalon,
                               value: 'Пушкина 21',
                               ink: ink,
                               inkMuted: inkMuted,
                               line: line),
                           if (price != null) ...[
                             _KvRow(
-                                label: 'К оплате на месте',
+                                label: context.l10n.detailLabelPayOnSite,
                                 value: '${price!.toInt()} ֏',
                                 isAmount: true,
                                 ink: ink,
                                 inkMuted: inkMuted,
                                 line: line),
                             _KvRow(
-                              label: 'Начислим бонусов',
+                              label: context.l10n.detailLabelBonusCredit,
                               value: '+$bonus',
                               isOrange: true,
                               isLast: true,
@@ -150,7 +151,7 @@ class BookingSuccessScreen extends StatelessWidget {
                             ),
                           ] else
                             _KvRow(
-                              label: 'Начислим бонусов',
+                              label: context.l10n.detailLabelBonusCredit,
                               value: '+$bonus',
                               isOrange: true,
                               isLast: true,
@@ -173,7 +174,7 @@ class BookingSuccessScreen extends StatelessWidget {
                         const SizedBox(width: AppSpace.space2),
                         Expanded(
                           child: Text(
-                            'Напомним за день, за 3 часа и за 30 минут до визита',
+                            context.l10n.bookingReminderHint,
                             style:
                                 AppText.bodySm.copyWith(color: inkMuted),
                           ),
@@ -204,7 +205,7 @@ class BookingSuccessScreen extends StatelessWidget {
                     width: double.infinity,
                     child: ElevatedButton(
                       onPressed: () => context.go('/my-bookings'),
-                      child: const Text('МОИ ЗАПИСИ'),
+                      child: Text(context.l10n.buttonMyBookings),
                     ),
                   ),
                   const SizedBox(height: AppSpace.space2),
@@ -213,7 +214,7 @@ class BookingSuccessScreen extends StatelessWidget {
                     child: TextButton(
                       onPressed: () => context.go('/home'),
                       child: Text(
-                        'На главную',
+                        context.l10n.buttonGoHome,
                         style: AppText.bodySm.copyWith(color: inkMuted),
                       ),
                     ),

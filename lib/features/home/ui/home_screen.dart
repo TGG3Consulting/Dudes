@@ -15,6 +15,7 @@ import '../../bonuses/domain/bonus_provider.dart';
 import '../../bonuses/domain/bonus_models.dart';
 import '../../notifications/domain/notification_provider.dart';
 import '../../booking/ui/my_bookings_screen.dart';
+import '../../../core/locale/l10n_extension.dart';
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -263,7 +264,7 @@ class HomeScreen extends ConsumerWidget {
                               fit: FlexFit.loose,
                               child: tierData != null
                                   ? _TierBadge(tierData.name, accent: tierData.minVisits > 0)
-                                  : const _TierBadge('Новичок', accent: false),
+                                  : _TierBadge(context.l10n.defaultTierName, accent: false),
                             ),
                           ],
                         ),
@@ -287,7 +288,7 @@ class HomeScreen extends ConsumerWidget {
                     if (nearest != null) ...[
                       const SizedBox(height: 8), // mt2: доп. отступ к g4
                       Text(
-                        'БЛИЖАЙШАЯ ЗАПИСЬ',
+                        context.l10n.homeNearestBookingLabel,
                         style: AppText.caption.copyWith(color: inkMuted),
                       ),
                       const SizedBox(height: AppSpace.space4),
@@ -306,7 +307,7 @@ class HomeScreen extends ConsumerWidget {
                           height: 20,
                           colorFilter: ColorFilter.mode(context.c.onAccent, BlendMode.srcIn),
                         ),
-                        label: const Text('ЗАПИСАТЬСЯ'),
+                        label: Text(context.l10n.homeBookButton),
                       ),
                     ] else ...[
                       // Empty state
@@ -385,10 +386,10 @@ class _LoyaltyCard extends StatelessWidget {
     return ((visitCount - current) / (next - current)).clamp(0.0, 1.0);
   }
 
-  String _progressText() {
-    if (nextTier == null) return 'Максимальный уровень!';
+  String _progressText(BuildContext context) {
+    if (nextTier == null) return context.l10n.homeLoyaltyMaxLevel;
     if (tier == null) {
-      return 'Первый визит откроет уровень «Свой»';
+      return context.l10n.homeLoyaltyFirstVisit;
     }
     return '$visitCount визитов из ${nextTier!.minVisits} до «${nextTier!.name}»';
   }
@@ -415,7 +416,7 @@ class _LoyaltyCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'БОНУСЫ',
+                      context.l10n.homeLoyaltyCardLabel,
                       style: AppText.caption.copyWith(
                         color: (context.c.inkInverse)
                             .withAlpha(166),
@@ -455,7 +456,7 @@ class _LoyaltyCard extends StatelessWidget {
               ),
               Flexible(
                 fit: FlexFit.loose,
-                child: _AccentBadge('${percent.toInt()}% с визита'),
+                child: _AccentBadge(context.l10n.homeBonusPercent(percent.toInt())),
               ),
             ],
           ),
@@ -483,7 +484,7 @@ class _LoyaltyCard extends StatelessWidget {
           ),
           SizedBox(height: AppSpace.space2),
           Text(
-            _progressText(),
+            _progressText(context),
             style: AppText.bodySm.copyWith(
               color: (context.c.inkInverse)
                   .withAlpha(191),
@@ -537,13 +538,13 @@ class _BookingCard extends StatelessWidget {
   final AltegioRecord booking;
   const _BookingCard({required this.booking});
 
-  String _dateLabel(DateTime dt) {
+  String _dateLabel(BuildContext context, DateTime dt) {
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
     final bookingDay = DateTime(dt.year, dt.month, dt.day);
     final diff = bookingDay.difference(today).inDays;
-    if (diff == 0) return 'Сегодня · ${DateFormat('d MMMM', 'ru').format(dt)}';
-    if (diff == 1) return 'Завтра · ${DateFormat('d MMMM', 'ru').format(dt)}';
+    if (diff == 0) return context.l10n.homeBookingDateToday(DateFormat('d MMMM', 'ru').format(dt));
+    if (diff == 1) return context.l10n.homeBookingDateTomorrow(DateFormat('d MMMM', 'ru').format(dt));
     return DateFormat('EEEE, d MMMM', 'ru').format(dt);
   }
 
@@ -551,7 +552,7 @@ class _BookingCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final dt = booking.datetime;
     final timeStr = DateFormat('HH:mm').format(dt);
-    final service = booking.serviceName ?? 'Услуга';
+    final service = booking.serviceName ?? context.l10n.homeServiceFallback;
     final staff = booking.staffName;
     final initials = staff != null ? _initials(staff) : '?';
 
@@ -573,7 +574,7 @@ class _BookingCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      _dateLabel(dt).toUpperCase(),
+                      _dateLabel(context, dt).toUpperCase(),
                       style: AppText.caption.copyWith(
                         color: context.c.accentInk,
                       ),
@@ -638,7 +639,7 @@ class _BookingCard extends StatelessWidget {
               ),
               padding: const EdgeInsets.symmetric(horizontal: AppSpace.space4),
             ),
-            child: const Text('ПОДРОБНЕЕ'),
+            child: Text(context.l10n.homeBookingDetailsButton),
           ),
         ],
       ),
@@ -686,12 +687,12 @@ class _EmptyBookingBlock extends StatelessWidget {
           ),
           const SizedBox(height: AppSpace.space4),
           Text(
-            'ЗАПИСЕЙ ПОКА НЕТ',
+            context.l10n.homeEmptyBookingHeading,
             style: AppText.bodyLg.copyWith(color: context.c.ink),
           ),
           const SizedBox(height: AppSpace.space2),
           Text(
-            'Выберите услугу и мастера —\nзаймёт полминуты',
+            context.l10n.homeEmptyBookingBody,
             textAlign: TextAlign.center,
             style: AppText.bodySm.copyWith(color: context.c.inkMuted),
           ),
@@ -704,7 +705,7 @@ class _EmptyBookingBlock extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 16),
               textStyle: AppText.label.copyWith(fontSize: 13),
             ),
-            child: const Text('ЗАПИСАТЬСЯ'),
+            child: Text(context.l10n.homeBookButton),
           ),
         ],
       ),
@@ -833,7 +834,7 @@ class _ShopQuickLink extends StatelessWidget {
                   children: [
                     // .p--s: 15px/w600
                     Text(
-                      'Магазин ухода',
+                      context.l10n.homeShopLinkTitle,
                       style: AppText.bodyMd.copyWith(
                         fontWeight: FontWeight.w600,
                         color: context.c.ink,
@@ -841,7 +842,7 @@ class _ShopQuickLink extends StatelessWidget {
                     ),
                     // .c muted: 13px/w500/inkMuted
                     Text(
-                      'Помады, масла, машинки',
+                      context.l10n.homeShopLinkSubtitle,
                       style: AppText.bodySm.copyWith(color: context.c.inkMuted),
                     ),
                   ],
@@ -878,7 +879,7 @@ class _PromoBannersSection extends StatelessWidget {
           children: [
             Expanded(
               child: Text(
-                'АКЦИИ',
+                context.l10n.homePromoSectionLabel,
                 style: AppText.caption.copyWith(color: inkMuted),
               ),
             ),
@@ -890,7 +891,7 @@ class _PromoBannersSection extends StatelessWidget {
                 tapTargetSize: MaterialTapTargetSize.shrinkWrap,
               ),
               child: Text(
-                'Все',
+                context.l10n.homePromoSeeAll,
                 style: AppText.bodySm.copyWith(
                   color: accentInk,
                   fontWeight: FontWeight.w600,

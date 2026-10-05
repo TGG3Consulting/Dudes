@@ -6,6 +6,7 @@ import '../../../../theme/app_text.dart';
 import '../../domain/booking_models.dart';
 import '../../domain/booking_provider.dart';
 import 'booking_widgets.dart';
+import '../../../../core/locale/l10n_extension.dart';
 
 class ServiceSelectionStep extends ConsumerStatefulWidget {
   final String companyId;
@@ -99,6 +100,7 @@ class _ServiceSelectionStepState extends ConsumerState<ServiceSelectionStep> {
                 itemBuilder: (context, i) {
                   final name = categoryNames[i];
                   final isOn = _filter == name;
+                  final displayName = i == 0 ? context.l10n.filterChipAll : name;
                   return GestureDetector(
                     onTap: () => setState(() => _filter = name),
                     child: Container(
@@ -113,7 +115,7 @@ class _ServiceSelectionStepState extends ConsumerState<ServiceSelectionStep> {
                             BorderRadius.circular(AppRadius.radiusPill),
                       ),
                       child: Text(
-                        name,
+                        displayName,
                         style: AppText.bodySm.copyWith(
                           color: isOn ? context.c.onAccent : inkMuted,
                           fontWeight: FontWeight.w600,

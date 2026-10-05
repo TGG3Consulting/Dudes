@@ -9,6 +9,7 @@ import '../../../widgets/dudes_app_bar.dart';
 import '../../../widgets/theme_toggle_button.dart' show ThemeToggleButton;
 import '../domain/booking_provider.dart' show cancelBeforeMinutesProvider;
 import '../../locations/domain/location_provider.dart';
+import '../../../core/locale/l10n_extension.dart';
 
 // Model for Altegio booking record
 class AltegioRecord {
@@ -159,7 +160,7 @@ class _MyBookingsScreenState extends ConsumerState<MyBookingsScreen> {
     return Scaffold(
       appBar: DudesAppBar(
         leading: const DudesBackButton(),
-        titleText: 'МОИ ЗАПИСИ',
+        titleText: context.l10n.myBookingsTitle,
       ),
       body: bookingsAsync.when(
         loading: () => const Center(child: SizedBox.shrink()),
@@ -211,13 +212,13 @@ class _MyBookingsScreenState extends ConsumerState<MyBookingsScreen> {
                           child: Row(
                             children: [
                               _SegItem(
-                                label: 'Предстоящие',
+                                label: context.l10n.tabUpcoming,
                                 isActive: _tab == 0,
                                 onTap: () => setState(() => _tab = 0),
                                 isDark: isDark,
                               ),
                               _SegItem(
-                                label: 'История',
+                                label: context.l10n.tabHistory,
                                 isActive: _tab == 1,
                                 onTap: () => setState(() => _tab = 1),
                                 isDark: isDark,
@@ -312,7 +313,7 @@ class _MyBookingsScreenState extends ConsumerState<MyBookingsScreen> {
       if (d.year == tomorrow.year &&
           d.month == tomorrow.month &&
           d.day == tomorrow.day) {
-        key = 'Завтра';
+        key = context.l10n.groupLabelTomorrow;
       } else {
         const months = [
           '', 'января', 'февраля', 'марта', 'апреля', 'мая', 'июня',
@@ -432,17 +433,17 @@ class _UpcomingCardState extends ConsumerState<_UpcomingCard> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Отменить запись?'),
-        content: Text('Запись на $_timeStr будет отменена.'),
+        title: Text(context.l10n.cancelBookingDialogTitle),
+        content: Text(context.l10n.cancelBookingDialogBody(_timeStr)),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(false),
-            child: const Text('Назад'),
+            child: Text(context.l10n.cancelDialogButtonBack),
           ),
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(true),
             style: TextButton.styleFrom(foregroundColor: ctx.c.error),
-            child: const Text('Отменить запись'),
+            child: Text(context.l10n.cancelDialogButtonConfirm),
           ),
         ],
       ),
@@ -460,13 +461,13 @@ class _UpcomingCardState extends ConsumerState<_UpcomingCard> {
         ref.invalidate(myBookingsProvider);
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Не удалось отменить запись')),
+          SnackBar(content: Text(context.l10n.snackbarCancelFailed)),
         );
       }
     } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Ошибка соединения')),
+          SnackBar(content: Text(context.l10n.snackbarConnectionError)),
         );
       }
     } finally {
@@ -538,7 +539,7 @@ class _UpcomingCardState extends ConsumerState<_UpcomingCard> {
                 Expanded(
                   child: OutlinedButton(
                     onPressed: _reschedule,
-                    child: const Text('Перенести'),
+                    child: Text(context.l10n.buttonReschedule),
                   ),
                 ),
                 const SizedBox(width: AppSpace.space2),
@@ -553,7 +554,7 @@ class _UpcomingCardState extends ConsumerState<_UpcomingCard> {
                       : TextButton(
                           onPressed: _cancel,
                           child: Text(
-                            'Отменить',
+                            context.l10n.buttonCancel,
                             style: AppText.bodySm.copyWith(color: context.c.error),
                           ),
                         ),
@@ -562,7 +563,7 @@ class _UpcomingCardState extends ConsumerState<_UpcomingCard> {
             )
           else
             Text(
-              'Изменение недоступно: менее ${widget.cancelBeforeMinutes ~/ 60} ч до записи',
+              context.l10n.modifyUnavailableHint(widget.cancelBeforeMinutes ~/ 60),
               style: AppText.caption.copyWith(color: inkMuted),
             ),
         ],
@@ -656,7 +657,7 @@ class _HistoryItem extends StatelessWidget {
                           color: context.c.success),
                       SizedBox(width: 4),
                       Text(
-                        'Визит подтверждён · $bonus',
+                        context.l10n.visitConfirmedWithBonus(bonus),
                         style: AppText.bodySm.copyWith(
                             color: context.c.success,
                             fontWeight: FontWeight.w600),
@@ -670,7 +671,7 @@ class _HistoryItem extends StatelessWidget {
                           color: context.c.error),
                       SizedBox(width: 4),
                       Text(
-                        'Не пришёл · без бонусов',
+                        context.l10n.noShowNoBonuses,
                         style: AppText.bodySm
                             .copyWith(color: context.c.error),
                       ),
@@ -710,7 +711,7 @@ class _EmptyBookings extends StatelessWidget {
           Icon(Icons.calendar_today_outlined, size: 48, color: inkMuted),
           const SizedBox(height: AppSpace.space4),
           Text(
-            'Записей пока нет',
+            context.l10n.emptyBookingsLabel,
             style: AppText.bodyMd
                 .copyWith(color: inkMuted, fontWeight: FontWeight.w600),
           ),
@@ -760,7 +761,7 @@ class _NewBookingCard extends StatelessWidget {
             const SizedBox(width: AppSpace.space3),
             Expanded(
               child: Text(
-                'Новая запись',
+                context.l10n.newBookingCard,
                 style: AppText.bodyMd.copyWith(
                     color: ink, fontWeight: FontWeight.w600),
               ),
@@ -789,22 +790,22 @@ class _StatusBadge extends StatelessWidget {
       case 2:
         bg = context.c.accent.withValues(alpha: 0.15);
         fg = context.c.accent;
-        label = 'Подтверждена';
+        label = context.l10n.statusConfirmed;
         break;
       case 1:
         bg = context.c.success.withValues(alpha: 0.15);
         fg = context.c.success;
-        label = 'Пришёл';
+        label = context.l10n.statusCame;
         break;
       case -1:
         bg = context.c.error.withValues(alpha: 0.15);
         fg = context.c.error;
-        label = 'Не пришёл';
+        label = context.l10n.statusNoShow;
         break;
       default:
         bg = (context.c.bgOverlay);
         fg = context.c.inkMuted;
-        label = 'Ожидает';
+        label = context.l10n.statusWaiting;
     }
 
     return Container(

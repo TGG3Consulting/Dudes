@@ -7,6 +7,7 @@ import '../../../../theme/app_metrics.dart';
 import '../../../../theme/app_text.dart';
 import '../../domain/booking_provider.dart';
 import '../my_bookings_screen.dart' show myBookingsProvider;
+import '../../../../core/locale/l10n_extension.dart';
 
 class ConfirmStep extends ConsumerStatefulWidget {
   final String companyId;
@@ -313,13 +314,13 @@ class _ConfirmStepState extends ConsumerState<ConfirmStep> {
                   ),
                   child: Column(
                     children: [
-                      _KvRow(label: 'Салон', value: 'Dude\'s на Пушкина',
+                      _KvRow(label: context.l10n.detailLabelSalon, value: 'Dude\'s на Пушкина',
                           ink: ink, inkMuted: inkMuted, line: line),
-                      _KvRow(label: 'Мастер', value: staff?.name ?? 'Любой мастер',
+                      _KvRow(label: context.l10n.detailLabelBarber, value: staff?.name ?? 'Любой мастер',
                           ink: ink, inkMuted: inkMuted, line: line),
-                      _KvRow(label: 'Услуга', value: service?.name ?? '—',
+                      _KvRow(label: context.l10n.detailLabelService, value: service?.name ?? '—',
                           ink: ink, inkMuted: inkMuted, line: line),
-                      _KvRow(label: 'Когда', value: whenStr,
+                      _KvRow(label: context.l10n.detailLabelWhen, value: whenStr,
                           isTabular: true, ink: ink, inkMuted: inkMuted, line: line),
                       _KvRow(label: 'Длительность',
                           value: service != null

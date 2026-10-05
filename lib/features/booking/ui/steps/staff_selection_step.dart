@@ -6,6 +6,7 @@ import '../../../../theme/app_metrics.dart';
 import '../../../../theme/app_text.dart';
 import '../../domain/booking_provider.dart';
 import 'booking_widgets.dart';
+import '../../../../core/locale/l10n_extension.dart';
 
 class StaffSelectionStep extends ConsumerWidget {
   final String companyId;

@@ -9,6 +9,7 @@ import '../../../widgets/dudes_app_bar.dart';
 import '../../../widgets/theme_toggle_button.dart' show ThemeToggleButton;
 import '../../locations/domain/location_provider.dart';
 import 'my_bookings_screen.dart';
+import '../../../core/locale/l10n_extension.dart';
 
 class BookingDetailScreen extends ConsumerStatefulWidget {
   final String id;
@@ -76,9 +77,9 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
     final companyId = selectedLocation?.altegioBranchId?.toString() ?? '40432';
 
     return Scaffold(
-      appBar: const DudesAppBar(
-        leading: DudesBackButton(),
-        titleText: 'ЗАПИСЬ',
+      appBar: DudesAppBar(
+        leading: const DudesBackButton(),
+        titleText: context.l10n.bookingDetailTitle,
       ),
       body: bookingsAsync.when(
         loading: () => const SizedBox.shrink(),
@@ -143,7 +144,7 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        'Завтра · $dateStr',
+                                        context.l10n.detailHeaderTomorrow(dateStr),
                                         style: AppText.caption.copyWith(
                                           color: context.c.accent,
                                           fontWeight: FontWeight.w700,
@@ -175,26 +176,26 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
                             child: Column(
                               children: [
                                 _KvRow(
-                                    label: 'Услуга',
+                                    label: context.l10n.detailLabelService,
                                     value: r.serviceName ?? '—',
                                     line: line,
                                     ink: ink,
                                     inkMuted: inkMuted),
                                 _KvRow(
-                                    label: 'Мастер',
+                                    label: context.l10n.detailLabelBarber,
                                     value: r.staffName ?? '—',
                                     line: line,
                                     ink: ink,
                                     inkMuted: inkMuted),
                                 _KvRow(
-                                    label: 'Длительность',
+                                    label: context.l10n.detailLabelDuration,
                                     value: '45 мин',
                                     line: line,
                                     ink: ink,
                                     inkMuted: inkMuted,
                                     isTabular: true),
                                 _KvRow(
-                                    label: 'Цена',
+                                    label: context.l10n.detailLabelPrice,
                                     value: r.servicePrice != null
                                         ? '${r.servicePrice!.toInt()} ֏'
                                         : '—',
@@ -228,14 +229,14 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        'Пушкина 21, Ереван',
+                                        context.l10n.locationAddress,
                                         style: AppText.bodyMd.copyWith(
                                             color: ink,
                                             fontWeight: FontWeight.w600),
                                       ),
                                       const SizedBox(height: 2),
                                       Text(
-                                        'Открыть в картах',
+                                        context.l10n.locationOpenInMaps,
                                         style: AppText.bodySm
                                             .copyWith(color: inkMuted),
                                       ),
@@ -282,7 +283,7 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
                               onPressed: _cancelling ? null : () =>
                                   setState(() => _showCancelDialog = true),
                               child: Text(
-                                'Отменить запись',
+                                context.l10n.buttonCancelBookingDetail,
                                 style: AppText.bodySm.copyWith(color: inkMuted),
                               ),
                             ),
@@ -317,12 +318,12 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Отменить запись?',
+                            context.l10n.cancelBookingDialogTitle,
                             style: AppText.headingMd.copyWith(color: ink),
                           ),
                           const SizedBox(height: AppSpace.space2),
                           Text(
-                            '$dateStr, $timeStr. Время освободится для других клиентов.',
+                            context.l10n.bookingCancelDialogBody(dateStr, timeStr),
                             style: AppText.bodyMd.copyWith(color: inkMuted),
                           ),
                           const SizedBox(height: AppSpace.space4),
@@ -344,7 +345,7 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
                                 const SizedBox(width: AppSpace.space3),
                                 Expanded(
                                   child: Text(
-                                    'Отмена позже чем за 2 часа засчитывается как пропуск',
+                                    context.l10n.cancelWarning,
                                     style: AppText.bodySm
                                         .copyWith(color: context.c.error),
                                   ),
@@ -365,7 +366,7 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
                                       width: 18,
                                       child: CircularProgressIndicator(strokeWidth: 2),
                                     )
-                                  : const Text('ОТМЕНИТЬ ЗАПИСЬ'),
+                                  : Text(context.l10n.buttonConfirmCancel),
                             ),
                           ),
                           const SizedBox(height: AppSpace.space2),
@@ -375,7 +376,7 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
                               onPressed: () =>
                                   setState(() => _showCancelDialog = false),
                               child: Text(
-                                'Оставить',
+                                context.l10n.buttonKeepBooking,
                                 style: AppText.bodyMd.copyWith(color: inkMuted),
                               ),
                             ),
@@ -462,22 +463,22 @@ class _StatusBadge extends StatelessWidget {
       case 2:
         bg = context.c.accent.withValues(alpha: 0.15);
         fg = context.c.accent;
-        label = 'Подтверждена';
+        label = context.l10n.statusConfirmed;
         break;
       case 1:
         bg = context.c.success.withValues(alpha: 0.15);
         fg = context.c.success;
-        label = 'Пришёл';
+        label = context.l10n.statusCame;
         break;
       case -1:
         bg = context.c.error.withValues(alpha: 0.15);
         fg = context.c.error;
-        label = 'Не пришёл';
+        label = context.l10n.statusNoShow;
         break;
       default:
         bg = context.c.bgOverlay;
         fg = context.c.inkMuted;
-        label = 'Ожидает';
+        label = context.l10n.statusWaiting;
     }
 
     return Container(

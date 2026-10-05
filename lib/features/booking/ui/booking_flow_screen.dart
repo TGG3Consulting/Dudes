@@ -10,6 +10,7 @@ import '../../../theme/app_colors.dart';
 import '../../../theme/app_metrics.dart';
 import '../../../widgets/dudes_app_bar.dart';
 import '../../../widgets/theme_toggle_button.dart' show ThemeToggleButton;
+import '../../../core/locale/l10n_extension.dart';
 
 class BookingFlowScreen extends ConsumerStatefulWidget {
   final int? rescheduleRecordId;
@@ -53,9 +54,10 @@ class _BookingFlowScreenState extends ConsumerState<BookingFlowScreen> {
           );
 
     final isReschedule = widget.rescheduleRecordId != null;
+    final l10n = context.l10n;
     final titles = isReschedule
-        ? ['УСЛУГА', 'МАСТЕР', 'ВРЕМЯ', 'ИЗМЕНИТЬ ЗАПИСЬ']
-        : ['УСЛУГА', 'МАСТЕР', 'ВРЕМЯ', 'ПРОВЕРЬТЕ ЗАПИСЬ'];
+        ? [l10n.stepTitleService, l10n.stepTitleBarber, l10n.stepTitleTime, l10n.stepTitleReschedule]
+        : [l10n.stepTitleService, l10n.stepTitleBarber, l10n.stepTitleTime, l10n.stepTitleConfirm];
 
     return Scaffold(
       appBar: DudesAppBar(
