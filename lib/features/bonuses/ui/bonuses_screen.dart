@@ -194,9 +194,12 @@ class _BalanceCard extends StatelessWidget {
                   children: [
                     Icon(Icons.star, size: 12, color: context.c.accent),
                     const SizedBox(width: AppSpace.space1),
-                    Text(
-                      currentTier?.name ?? 'Новичок',
-                      style: AppText.caption.copyWith(color: context.c.accent),
+                    Flexible(
+                      child: Text(
+                        currentTier?.name ?? 'Новичок',
+                        style: AppText.caption.copyWith(color: context.c.accent),
+                        overflow: TextOverflow.ellipsis,
+                      ),
                     ),
                   ],
                 ),

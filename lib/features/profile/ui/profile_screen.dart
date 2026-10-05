@@ -162,10 +162,13 @@ class ProfileScreen extends ConsumerWidget {
                             children: [
                               Icon(Icons.star, size: 12, color: context.c.accent),
                               const SizedBox(width: AppSpace.space1),
-                              Text(
-                                currentTier?.name ?? context.l10n.defaultTierName,
-                                style: AppText.caption
-                                    .copyWith(color: context.c.accent),
+                              Flexible(
+                                child: Text(
+                                  currentTier?.name ?? context.l10n.defaultTierName,
+                                  style: AppText.caption
+                                      .copyWith(color: context.c.accent),
+                                  overflow: TextOverflow.ellipsis,
+                                ),
                               ),
                             ],
                           ),
@@ -181,10 +184,13 @@ class ProfileScreen extends ConsumerWidget {
                                   .copyWith(color: context.c.inkInverse),
                             ),
                             const SizedBox(width: AppSpace.space2),
-                            Text(
-                              context.l10n.bonusesLabel,
-                              style: AppText.bodySm.copyWith(
-                                color: context.c.inkInverse.withValues(alpha: 0.65),
+                            Flexible(
+                              child: Text(
+                                context.l10n.bonusesLabel,
+                                style: AppText.bodySm.copyWith(
+                                  color: context.c.inkInverse.withValues(alpha: 0.65),
+                                ),
+                                overflow: TextOverflow.ellipsis,
                               ),
                             ),
                           ],
