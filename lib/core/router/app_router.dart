@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_metrics.dart';
 import '../../theme/app_text.dart';
+import '../locale/l10n_extension.dart';
 
 import '../../features/auth/ui/splash_screen.dart';
 import '../../features/auth/ui/onboarding_screen.dart';
@@ -244,7 +245,6 @@ const _kTabSvgs = [
       '</svg>',
 ];
 
-const _kTabLabels = ['Главная', 'Запись', 'Магазин', 'Бонусы', 'Профиль'];
 
 class MainShell extends ConsumerWidget {
   final Widget child;
@@ -256,11 +256,20 @@ class MainShell extends ConsumerWidget {
     final idx = _indexFor(location);
     final c = context.c;
 
+    final labels = [
+      context.l10n.tabHome,
+      context.l10n.tabBooking,
+      context.l10n.tabShop,
+      context.l10n.tabBonuses,
+      context.l10n.tabProfile,
+    ];
+
     return Scaffold(
       body: child,
       bottomNavigationBar: _DudesTabBar(
         currentIndex: idx,
         onTap: (i) => _navigate(context, i),
+        labels: labels,
         activeColor: c.accentInk,
         inactiveColor: c.inkFaint,
         borderColor: c.line,
@@ -294,6 +303,7 @@ class MainShell extends ConsumerWidget {
 class _DudesTabBar extends StatelessWidget {
   final int currentIndex;
   final ValueChanged<int> onTap;
+  final List<String> labels;
   final Color activeColor;
   final Color inactiveColor;
   final Color borderColor;
@@ -302,6 +312,7 @@ class _DudesTabBar extends StatelessWidget {
   const _DudesTabBar({
     required this.currentIndex,
     required this.onTap,
+    required this.labels,
     required this.activeColor,
     required this.inactiveColor,
     required this.borderColor,
@@ -334,7 +345,7 @@ class _DudesTabBar extends StatelessWidget {
                   SvgPicture.string(svg, width: 24, height: 24),
                   const SizedBox(height: 5),
                   Text(
-                    _kTabLabels[i],
+                    labels[i],
                     style: AppText.caption.copyWith(color: color),
                   ),
                 ],
