@@ -49,3 +49,13 @@ dart_defines/
 
 # OS
 Thumbs.db
+
+# Claude Code session files
+.claude/
+
+# Dev server logs
+serve_err.txt
+serve_out.txt
+
+# Supabase temp
+supabase/.temp/

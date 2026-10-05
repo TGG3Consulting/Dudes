@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1077250951822",
+    "project_id": "dudes-2a9f3",
+    "storage_bucket": "dudes-2a9f3.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1077250951822:android:85200d20af8fdc40e217df",
+        "android_client_info": {
+          "package_name": "com.dudesbarber.dudes_barber"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBAcNEuxlxC4OE2X1OQjcXQe6LBFdClMYU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
