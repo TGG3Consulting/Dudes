@@ -14,7 +14,11 @@ import 'features/auth/domain/auth_provider.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await initializeDateFormatting('ru');
+  await Future.wait([
+    initializeDateFormatting('ru'),
+    initializeDateFormatting('hy'),
+    initializeDateFormatting('en'),
+  ]);
 
   await Supabase.initialize(
     url: const String.fromEnvironment(

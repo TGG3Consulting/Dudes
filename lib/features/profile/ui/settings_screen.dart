@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import '../../../core/providers/theme_provider.dart';
 import '../../../core/locale/locale_provider.dart';
 import '../../../theme/app_colors.dart';
@@ -8,10 +9,30 @@ import '../../../theme/app_text.dart';
 import '../../../widgets/dudes_app_bar.dart';
 import '../../../core/locale/l10n_extension.dart';
 
-final _notifBookingProvider = StateProvider<bool>((ref) => true);
-final _notifPromoProvider = StateProvider<bool>((ref) => true);
-final _notifOrdersProvider = StateProvider<bool>((ref) => true);
-final _notifBonusProvider = StateProvider<bool>((ref) => false);
+class _NotifNotifier extends StateNotifier<bool> {
+  final String _key;
+  _NotifNotifier(this._key, bool defaultVal) : super(defaultVal) {
+    _load(defaultVal);
+  }
+  Future<void> _load(bool defaultVal) async {
+    final prefs = await SharedPreferences.getInstance();
+    state = prefs.getBool(_key) ?? defaultVal;
+  }
+  Future<void> set(bool value) async {
+    state = value;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_key, value);
+  }
+}
+
+final _notifBookingProvider =
+    StateNotifierProvider<_NotifNotifier, bool>((ref) => _NotifNotifier('notif_booking', true));
+final _notifPromoProvider =
+    StateNotifierProvider<_NotifNotifier, bool>((ref) => _NotifNotifier('notif_promo', true));
+final _notifOrdersProvider =
+    StateNotifierProvider<_NotifNotifier, bool>((ref) => _NotifNotifier('notif_orders', true));
+final _notifBonusProvider =
+    StateNotifierProvider<_NotifNotifier, bool>((ref) => _NotifNotifier('notif_bonus', false));
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -101,20 +122,17 @@ class SettingsScreen extends ConsumerWidget {
                 _SegItem(
                   label: context.l10n.themeLightOption,
                   selected: themeMode == ThemeMode.light,
-                  onTap: () => ref.read(themeModeProvider.notifier).state =
-                      ThemeMode.light,
+                  onTap: () => ref.read(themeModeProvider.notifier).setTheme(ThemeMode.light),
                 ),
                 _SegItem(
                   label: context.l10n.themeDarkOption,
                   selected: themeMode == ThemeMode.dark,
-                  onTap: () => ref.read(themeModeProvider.notifier).state =
-                      ThemeMode.dark,
+                  onTap: () => ref.read(themeModeProvider.notifier).setTheme(ThemeMode.dark),
                 ),
                 _SegItem(
                   label: context.l10n.themeSystemOption,
                   selected: themeMode == ThemeMode.system,
-                  onTap: () => ref.read(themeModeProvider.notifier).state =
-                      ThemeMode.system,
+                  onTap: () => ref.read(themeModeProvider.notifier).setTheme(ThemeMode.system),
                 ),
               ],
             ),
@@ -140,32 +158,28 @@ class SettingsScreen extends ConsumerWidget {
                   title: context.l10n.notifBookingTitle,
                   subtitle: context.l10n.notifBookingSubtitle,
                   value: notifBooking,
-                  onChanged: (v) =>
-                      ref.read(_notifBookingProvider.notifier).state = v,
+                  onChanged: (v) => ref.read(_notifBookingProvider.notifier).set(v),
                   isLast: false,
                 ),
                 _ToggleRow(
                   title: context.l10n.notifPromoTitle,
                   subtitle: context.l10n.notifPromoSubtitle,
                   value: notifPromo,
-                  onChanged: (v) =>
-                      ref.read(_notifPromoProvider.notifier).state = v,
+                  onChanged: (v) => ref.read(_notifPromoProvider.notifier).set(v),
                   isLast: false,
                 ),
                 _ToggleRow(
                   title: context.l10n.notifOrdersTitle,
                   subtitle: context.l10n.notifOrdersSubtitle,
                   value: notifOrders,
-                  onChanged: (v) =>
-                      ref.read(_notifOrdersProvider.notifier).state = v,
+                  onChanged: (v) => ref.read(_notifOrdersProvider.notifier).set(v),
                   isLast: false,
                 ),
                 _ToggleRow(
                   title: context.l10n.notifBonusTitle,
                   subtitle: context.l10n.notifBonusSubtitle,
                   value: notifBonus,
-                  onChanged: (v) =>
-                      ref.read(_notifBonusProvider.notifier).state = v,
+                  onChanged: (v) => ref.read(_notifBonusProvider.notifier).set(v),
                   isLast: true,
                 ),
               ],

@@ -32,7 +32,7 @@ class ThemeToggleButton extends ConsumerWidget {
             ),
             onPressed: () {
               final next = mode == ThemeMode.dark ? ThemeMode.light : ThemeMode.dark;
-              ref.read(themeModeProvider.notifier).state = next;
+              ref.read(themeModeProvider.notifier).setTheme(next);
             },
           ),
         ),
