@@ -6,6 +6,7 @@ import '../../../theme/app_metrics.dart';
 import '../../../theme/app_text.dart';
 import '../../../widgets/dudes_app_bar.dart';
 import '../../../widgets/theme_toggle_button.dart' show ThemeToggleButton;
+import '../../../core/locale/l10n_extension.dart';
 
 class ChangePasswordScreen extends StatefulWidget {
   const ChangePasswordScreen({super.key});
@@ -48,9 +49,9 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const DudesAppBar(
-        leading: DudesBackButton(),
-        titleText: 'ПАРОЛЬ',
+      appBar: DudesAppBar(
+        leading: const DudesBackButton(),
+        titleText: context.l10n.changePasswordTitle,
       ),
       body: Column(
         children: [
@@ -61,7 +62,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                 vertical: AppSpace.space4,
               ),
               children: [
-                _FieldLabel(label: 'Текущий пароль'),
+                _FieldLabel(label: context.l10n.currentPasswordLabel),
                 const SizedBox(height: AppSpace.space2),
                 _PasswordField(
                   controller: _currentCtrl,
@@ -71,7 +72,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                 ),
                 const SizedBox(height: AppSpace.space4),
 
-                _FieldLabel(label: 'Новый пароль'),
+                _FieldLabel(label: context.l10n.newPasswordLabel),
                 const SizedBox(height: AppSpace.space2),
                 _PasswordField(
                   controller: _newCtrl,
@@ -80,12 +81,12 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                 ),
                 const SizedBox(height: AppSpace.space1),
                 Text(
-                  'Минимум 8 знаков, буквы и цифры',
+                  context.l10n.newPasswordHint,
                   style: AppText.caption.copyWith(color: context.c.inkMuted),
                 ),
                 const SizedBox(height: AppSpace.space4),
 
-                _FieldLabel(label: 'Повторите новый'),
+                _FieldLabel(label: context.l10n.confirmPasswordLabel),
                 const SizedBox(height: AppSpace.space2),
                 _PasswordField(
                   controller: _confirmCtrl,
@@ -111,7 +112,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                       const SizedBox(width: AppSpace.space3),
                       Expanded(
                         child: Text(
-                          'После смены пароля выйдет из аккаунта на других устройствах.',
+                          context.l10n.passwordChangeInfoNote,
                           style: AppText.bodySm
                               .copyWith(color: context.c.inkMuted),
                         ),
@@ -138,7 +139,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
               width: double.infinity,
               child: ElevatedButton(
                 onPressed: _saving ? null : _save,
-                child: const Text('СОХРАНИТЬ'),
+                child: Text(context.l10n.saveButton),
               ),
             ),
           ),

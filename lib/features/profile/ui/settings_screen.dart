@@ -6,6 +6,7 @@ import '../../../theme/app_colors.dart';
 import '../../../theme/app_metrics.dart';
 import '../../../theme/app_text.dart';
 import '../../../widgets/dudes_app_bar.dart';
+import '../../../core/locale/l10n_extension.dart';
 
 final _notifBookingProvider = StateProvider<bool>((ref) => true);
 final _notifPromoProvider = StateProvider<bool>((ref) => true);
@@ -26,9 +27,9 @@ class SettingsScreen extends ConsumerWidget {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
-      appBar: const DudesAppBar(
-        leading: DudesBackButton(),
-        titleText: 'НАСТРОЙКИ',
+      appBar: DudesAppBar(
+        leading: const DudesBackButton(),
+        titleText: context.l10n.settingsTitle,
       ),
       body: ListView(
         padding: const EdgeInsets.symmetric(
@@ -38,7 +39,7 @@ class SettingsScreen extends ConsumerWidget {
         children: [
           // Language section
           Text(
-            'ЯЗЫК',
+            context.l10n.languageSectionHeader,
             style: AppText.caption.copyWith(color: context.c.inkMuted),
           ),
           const SizedBox(height: AppSpace.space3),
@@ -51,21 +52,21 @@ class SettingsScreen extends ConsumerWidget {
             child: Column(
               children: [
                 _RadioRow(
-                  label: 'Հայerен',
+                  label: context.l10n.languageArmenian,
                   selected: lang == 'hy',
                   isLast: false,
                   onTap: () =>
                       ref.read(localeProvider.notifier).setLocale('hy'),
                 ),
                 _RadioRow(
-                  label: 'Русский',
+                  label: context.l10n.languageRussian,
                   selected: lang == 'ru',
                   isLast: false,
                   onTap: () =>
                       ref.read(localeProvider.notifier).setLocale('ru'),
                 ),
                 _RadioRow(
-                  label: 'English',
+                  label: context.l10n.languageEnglish,
                   selected: lang == 'en',
                   isLast: true,
                   onTap: () =>
@@ -76,7 +77,7 @@ class SettingsScreen extends ConsumerWidget {
           ),
           const SizedBox(height: AppSpace.space2),
           Text(
-            'На этом языке приходят и уведомления',
+            context.l10n.languageNotifHint,
             style: AppText.caption.copyWith(color: context.c.inkMuted),
           ),
 
@@ -84,7 +85,7 @@ class SettingsScreen extends ConsumerWidget {
 
           // Theme section
           Text(
-            'ОФОРМЛЕНИЕ',
+            context.l10n.themeSectionHeader,
             style: AppText.caption.copyWith(color: context.c.inkMuted),
           ),
           const SizedBox(height: AppSpace.space3),
@@ -98,19 +99,19 @@ class SettingsScreen extends ConsumerWidget {
             child: Row(
               children: [
                 _SegItem(
-                  label: 'Светлая',
+                  label: context.l10n.themeLightOption,
                   selected: themeMode == ThemeMode.light,
                   onTap: () => ref.read(themeModeProvider.notifier).state =
                       ThemeMode.light,
                 ),
                 _SegItem(
-                  label: 'Тёмная',
+                  label: context.l10n.themeDarkOption,
                   selected: themeMode == ThemeMode.dark,
                   onTap: () => ref.read(themeModeProvider.notifier).state =
                       ThemeMode.dark,
                 ),
                 _SegItem(
-                  label: 'Как в системе',
+                  label: context.l10n.themeSystemOption,
                   selected: themeMode == ThemeMode.system,
                   onTap: () => ref.read(themeModeProvider.notifier).state =
                       ThemeMode.system,
@@ -123,7 +124,7 @@ class SettingsScreen extends ConsumerWidget {
 
           // Notifications section
           Text(
-            'УВЕДОМЛЕНИЯ',
+            context.l10n.notificationsSectionHeader,
             style: AppText.caption.copyWith(color: context.c.inkMuted),
           ),
           const SizedBox(height: AppSpace.space3),
@@ -136,32 +137,32 @@ class SettingsScreen extends ConsumerWidget {
             child: Column(
               children: [
                 _ToggleRow(
-                  title: 'О записи',
-                  subtitle: 'Напоминания до визита',
+                  title: context.l10n.notifBookingTitle,
+                  subtitle: context.l10n.notifBookingSubtitle,
                   value: notifBooking,
                   onChanged: (v) =>
                       ref.read(_notifBookingProvider.notifier).state = v,
                   isLast: false,
                 ),
                 _ToggleRow(
-                  title: 'Акции',
-                  subtitle: 'Не чаще двух раз в месяц',
+                  title: context.l10n.notifPromoTitle,
+                  subtitle: context.l10n.notifPromoSubtitle,
                   value: notifPromo,
                   onChanged: (v) =>
                       ref.read(_notifPromoProvider.notifier).state = v,
                   isLast: false,
                 ),
                 _ToggleRow(
-                  title: 'Заказы',
-                  subtitle: 'Смена статуса',
+                  title: context.l10n.notifOrdersTitle,
+                  subtitle: context.l10n.notifOrdersSubtitle,
                   value: notifOrders,
                   onChanged: (v) =>
                       ref.read(_notifOrdersProvider.notifier).state = v,
                   isLast: false,
                 ),
                 _ToggleRow(
-                  title: 'Бонусы',
-                  subtitle: 'Начисление и сгорание',
+                  title: context.l10n.notifBonusTitle,
+                  subtitle: context.l10n.notifBonusSubtitle,
                   value: notifBonus,
                   onChanged: (v) =>
                       ref.read(_notifBonusProvider.notifier).state = v,
@@ -183,12 +184,12 @@ class SettingsScreen extends ConsumerWidget {
             child: Column(
               children: [
                 _LinkRow(
-                  label: 'Политика конфиденциальности',
+                  label: context.l10n.privacyPolicyLink,
                   isLast: false,
                   onTap: () {},
                 ),
                 _LinkRow(
-                  label: 'Условия использования',
+                  label: context.l10n.termsOfUseLink,
                   isLast: true,
                   onTap: () {},
                 ),

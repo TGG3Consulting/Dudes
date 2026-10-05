@@ -10,6 +10,7 @@ import '../../auth/domain/auth_provider.dart';
 import '../../bonuses/domain/bonus_provider.dart';
 import '../../bonuses/domain/bonus_models.dart';
 import '../../shop/domain/shop_provider.dart';
+import '../../../core/locale/l10n_extension.dart';
 
 class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});
@@ -69,7 +70,7 @@ class ProfileScreen extends ConsumerWidget {
         ),
         title: Center(
           child: Text(
-            'ПРОФИЛЬ',
+            context.l10n.profileTitle,
             style: AppText.headingSm.copyWith(color: context.c.ink),
           ),
         ),
@@ -162,7 +163,7 @@ class ProfileScreen extends ConsumerWidget {
                               Icon(Icons.star, size: 12, color: context.c.accent),
                               const SizedBox(width: AppSpace.space1),
                               Text(
-                                currentTier?.name ?? 'Новичок',
+                                currentTier?.name ?? context.l10n.defaultTierName,
                                 style: AppText.caption
                                     .copyWith(color: context.c.accent),
                               ),
@@ -181,7 +182,7 @@ class ProfileScreen extends ConsumerWidget {
                             ),
                             const SizedBox(width: AppSpace.space2),
                             Text(
-                              'бонусов',
+                              context.l10n.bonusesLabel,
                               style: AppText.bodySm.copyWith(
                                 color: context.c.inkInverse.withValues(alpha: 0.65),
                               ),
@@ -212,13 +213,13 @@ class ProfileScreen extends ConsumerWidget {
               children: [
                 _NavRow(
                   icon: Icons.calendar_today_outlined,
-                  label: 'Мои записи',
+                  label: context.l10n.myBookingsNavLabel,
                   onTap: () => context.push('/my-bookings'),
                   line: context.c.line,
                 ),
                 _NavRow(
                   icon: Icons.shopping_bag_outlined,
-                  label: 'Мои заказы',
+                  label: context.l10n.myOrdersNavLabel,
                   onTap: () => context.push('/orders'),
                   line: context.c.line,
                   trailing: readyOrdersCount > 0
@@ -240,13 +241,13 @@ class ProfileScreen extends ConsumerWidget {
                 ),
                 _NavRow(
                   icon: Icons.monetization_on_outlined,
-                  label: 'Бонусы',
+                  label: context.l10n.bonusesNavLabel,
                   onTap: () => context.go('/bonuses'),
                   line: context.c.line,
                 ),
                 _NavRow(
                   icon: Icons.location_on_outlined,
-                  label: 'Салон',
+                  label: context.l10n.salonNavLabel,
                   onTap: () => context.push('/locations'),
                   line: context.c.line,
                   trailing: Text(
@@ -256,13 +257,13 @@ class ProfileScreen extends ConsumerWidget {
                 ),
                 _NavRow(
                   icon: Icons.tune_outlined,
-                  label: 'Настройки',
+                  label: context.l10n.settingsNavLabel,
                   onTap: () => context.push('/profile/settings'),
                   line: context.c.line,
                 ),
                 _NavRow(
                   icon: Icons.notifications_outlined,
-                  label: 'Уведомления',
+                  label: context.l10n.notificationsNavLabel,
                   onTap: () => context.push('/notifications'),
                   line: context.c.line,
                   trailing: Container(
@@ -309,14 +310,14 @@ class ProfileScreen extends ConsumerWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Панель администратора',
+                            context.l10n.adminPanelTitle,
                             style: AppText.bodySm.copyWith(
                                 color: context.c.ink,
                                 fontWeight: FontWeight.w600),
                           ),
                           const SizedBox(height: 2),
                           Text(
-                            'Видна только роли «Администратор»',
+                            context.l10n.adminPanelSubtitle,
                             style: AppText.caption
                                 .copyWith(color: context.c.inkMuted),
                           ),
@@ -338,7 +339,7 @@ class ProfileScreen extends ConsumerWidget {
                 await ref.read(authNotifierProvider.notifier).signOut();
               },
               child: Text(
-                'Выйти из аккаунта',
+                context.l10n.signOutButton,
                 style: AppText.bodySm.copyWith(color: context.c.inkMuted),
               ),
             ),

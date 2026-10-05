@@ -10,6 +10,7 @@ import '../../../widgets/dudes_app_bar.dart';
 import '../../../widgets/theme_toggle_button.dart' show ThemeToggleButton;
 import '../../notifications/domain/notification_models.dart';
 import '../../notifications/domain/notification_provider.dart';
+import '../../../core/locale/l10n_extension.dart';
 
 class NotificationCenterScreen extends ConsumerWidget {
   const NotificationCenterScreen({super.key});
@@ -22,7 +23,7 @@ class NotificationCenterScreen extends ConsumerWidget {
       // ThemeToggleButton is rendered automatically via DudesAppBar(withThemeToggle: true)
       appBar: DudesAppBar(
         leading: const DudesBackButton(),
-        titleText: 'УВЕДОМЛЕНИЯ',
+        titleText: context.l10n.notificationCenterTitle,
         actions: [
           notifAsync.maybeWhen(
             data: (list) {
@@ -36,7 +37,7 @@ class NotificationCenterScreen extends ConsumerWidget {
                   ref.invalidate(notificationsProvider);
                 },
                 child: Text(
-                  'Прочитать все',
+                  context.l10n.markAllReadButton,
                   style: AppText.bodySm.copyWith(color: context.c.accent),
                 ),
               );
@@ -53,7 +54,7 @@ class NotificationCenterScreen extends ConsumerWidget {
             children: [
               Icon(Icons.error_outline, size: 48, color: context.c.error),
               const SizedBox(height: AppSpace.space3),
-              const Text('Не удалось загрузить уведомления'),
+              Text(context.l10n.notificationsLoadError),
               const SizedBox(height: AppSpace.space3),
               ElevatedButton(
                 onPressed: () => ref.invalidate(notificationsProvider),
@@ -110,14 +111,14 @@ class NotificationCenterScreen extends ConsumerWidget {
                   const SizedBox(height: AppSpace.space4),
                   Center(
                     child: Text(
-                      'Пустой список',
+                      context.l10n.emptyNotificationsTitle,
                       style: AppText.headingSm.copyWith(color: context.c.ink),
                     ),
                   ),
                   const SizedBox(height: AppSpace.space2),
                   Center(
                     child: Text(
-                      'Уведомления появятся после\nпервой записи или заказа',
+                      context.l10n.emptyNotificationsBody,
                       textAlign: TextAlign.center,
                       style: AppText.bodyMd.copyWith(color: context.c.inkMuted),
                     ),

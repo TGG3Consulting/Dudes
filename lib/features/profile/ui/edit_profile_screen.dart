@@ -8,6 +8,7 @@ import '../../../theme/app_text.dart';
 import '../../../widgets/dudes_app_bar.dart';
 import '../../../widgets/theme_toggle_button.dart' show ThemeToggleButton;
 import '../../auth/domain/auth_provider.dart';
+import '../../../core/locale/l10n_extension.dart';
 
 class EditProfileScreen extends ConsumerStatefulWidget {
   const EditProfileScreen({super.key});
@@ -81,9 +82,9 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
     final initials = _initials(_nameCtrl.text.isNotEmpty ? _nameCtrl.text : '?');
 
     return Scaffold(
-      appBar: const DudesAppBar(
-        leading: DudesBackButton(),
-        titleText: 'ПРОФИЛЬ',
+      appBar: DudesAppBar(
+        leading: const DudesBackButton(),
+        titleText: context.l10n.editProfileTitle,
       ),
       body: Column(
         children: [
@@ -115,13 +116,13 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
                 const SizedBox(height: AppSpace.space5),
 
                 // Full name field
-                _FieldLabel(label: 'Фамилия, имя, отчество'),
+                _FieldLabel(label: context.l10n.fullNameFieldLabel),
                 const SizedBox(height: AppSpace.space2),
                 TextField(
                   controller: _nameCtrl,
                   style: AppText.bodyMd.copyWith(color: context.c.ink),
                   decoration: InputDecoration(
-                    hintText: 'Введите ФИО',
+                    hintText: context.l10n.fullNameHint,
                     hintStyle:
                         AppText.bodyMd.copyWith(color: context.c.inkMuted),
                     filled: true,
@@ -184,7 +185,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
                 const SizedBox(height: AppSpace.space4),
 
                 // Age field
-                _FieldLabel(label: 'Возраст'),
+                _FieldLabel(label: context.l10n.ageFieldLabel),
                 const SizedBox(height: AppSpace.space2),
                 TextField(
                   controller: _ageCtrl,
@@ -219,7 +220,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
                 const SizedBox(height: AppSpace.space4),
 
                 // Email field (locked)
-                _FieldLabel(label: 'Email'),
+                _FieldLabel(label: context.l10n.emailFieldLabel),
                 const SizedBox(height: AppSpace.space2),
                 Container(
                   padding: const EdgeInsets.symmetric(
@@ -248,7 +249,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
                 ),
                 const SizedBox(height: AppSpace.space2),
                 Text(
-                  'Почту меняет администратор — напишите в салон',
+                  context.l10n.emailChangeHint,
                   style: AppText.caption.copyWith(color: context.c.inkMuted),
                 ),
               ],
@@ -270,7 +271,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
               width: double.infinity,
               child: ElevatedButton(
                 onPressed: _saving ? null : _save,
-                child: const Text('СОХРАНИТЬ'),
+                child: Text(context.l10n.saveButton),
               ),
             ),
           ),
