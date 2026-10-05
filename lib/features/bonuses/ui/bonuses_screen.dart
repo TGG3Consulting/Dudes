@@ -28,16 +28,16 @@ class BonusesScreen extends ConsumerWidget {
             icon: Icon(Icons.info_outline, size: 20, color: context.c.ink),
             onPressed: () => showDialog(
               context: context,
-              builder: (_) => AlertDialog(
-                title: Text('Бонусы', style: AppText.headingMd),
+              builder: (ctx) => AlertDialog(
+                title: Text(context.l10n.bonusesInfoTitle, style: AppText.headingMd),
                 content: Text(
                   context.l10n.bonusesInfoContent,
                   style: AppText.bodyMd,
                 ),
                 actions: [
                   TextButton(
-                    onPressed: () => Navigator.of(context).pop(),
-                    child: const Text('ОК'),
+                    onPressed: () => Navigator.of(ctx).pop(),
+                    child: Text(context.l10n.ok),
                   ),
                 ],
               ),
