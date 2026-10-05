@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../theme/app_colors.dart';
+import '../../widgets/dudes_app_bar.dart';
 
 class PlaceholderScreen extends StatelessWidget {
   final String screenId;
@@ -13,7 +15,7 @@ class PlaceholderScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('$screenId · $screenName')),
+      appBar: DudesAppBar(titleText: '$screenId · $screenName'),
       body: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -22,7 +24,7 @@ class PlaceholderScreen extends StatelessWidget {
             const SizedBox(height: 8),
             Text(screenName, style: Theme.of(context).textTheme.bodyMedium),
             const SizedBox(height: 24),
-            const Icon(Icons.construction, size: 48, color: Colors.orange),
+            Icon(Icons.construction, size: 48, color: context.c.accentInk),
             const SizedBox(height: 8),
             Text(
               'Under construction',
