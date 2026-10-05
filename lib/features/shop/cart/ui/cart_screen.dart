@@ -7,6 +7,7 @@ import '../../../../theme/app_metrics.dart';
 import '../../domain/shop_provider.dart';
 import '../../../../widgets/dudes_app_bar.dart';
 import '../../../../widgets/theme_toggle_button.dart' show ThemeToggleButton;
+import '../../../../core/locale/l10n_extension.dart';
 
 class CartScreen extends ConsumerWidget {
   const CartScreen({super.key});
@@ -23,14 +24,14 @@ class CartScreen extends ConsumerWidget {
           icon: Icon(Icons.arrow_back_ios_new, size: 20, color: context.c.ink),
           onPressed: () => context.canPop() ? context.pop() : context.go('/home'),
         ),
-        titleText: 'Корзина',
+        titleText: context.l10n.cartTitle,
         actions: [
           if (items.isNotEmpty)
             TextButton(
               onPressed: () => showDialog(
                 context: context,
                 builder: (_) => AlertDialog(
-                  title: const Text('Очистить корзину?'),
+                  title: Text(context.l10n.clearCartDialogTitle),
                   actions: [
                     TextButton(
                         onPressed: () => Navigator.pop(context),
@@ -40,12 +41,12 @@ class CartScreen extends ConsumerWidget {
                         ref.read(cartProvider.notifier).clear();
                         Navigator.pop(context);
                       },
-                      child: const Text('Очистить'),
+                      child: Text(context.l10n.clearCart),
                     ),
                   ],
                 ),
               ),
-              child: const Text('Очистить'),
+              child: Text(context.l10n.clearCart),
             ),
         ],
       ),
@@ -56,12 +57,12 @@ class CartScreen extends ConsumerWidget {
                 children: [
                   Icon(Icons.shopping_cart_outlined, size: 72, color: context.c.inkMuted),
                   const SizedBox(height: AppSpace.space4),
-                  Text('Корзина пуста',
+                  Text(context.l10n.cartEmpty,
                       style: AppText.bodyMd.copyWith(color: context.c.inkMuted)),
                   const SizedBox(height: AppSpace.space4),
                   ElevatedButton(
                     onPressed: () => context.go('/shop'),
-                    child: const Text('Перейти в магазин'),
+                    child: Text(context.l10n.goToShop),
                   ),
                 ],
               ),
@@ -168,7 +169,7 @@ class CartScreen extends ConsumerWidget {
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('Итого', style: AppText.bodySm),
+                          Text(context.l10n.cartTotal, style: AppText.bodySm),
                           Text('${total.toInt()} AMD', style: AppText.amountMd),
                         ],
                       ),
@@ -176,7 +177,7 @@ class CartScreen extends ConsumerWidget {
                       Expanded(
                         child: ElevatedButton(
                           onPressed: () => context.push('/checkout'),
-                          child: const Text('Оформить заказ'),
+                          child: Text(context.l10n.checkout),
                         ),
                       ),
                     ],

@@ -8,6 +8,7 @@ import '../../domain/shop_provider.dart';
 import '../../domain/shop_models.dart';
 import '../../../../widgets/dudes_app_bar.dart';
 import '../../../../widgets/theme_toggle_button.dart' show ThemeToggleButton;
+import '../../../../core/locale/l10n_extension.dart';
 
 class ProductListScreen extends ConsumerWidget {
   final String categoryId;
@@ -58,10 +59,10 @@ class ProductListScreen extends ConsumerWidget {
             children: [
               const Icon(Icons.error_outline, size: 48),
               const SizedBox(height: AppSpace.space2),
-              Text('Ошибка загрузки товаров', style: AppText.bodyMd),
+              Text(context.l10n.productsLoadError, style: AppText.bodyMd),
               TextButton(
                 onPressed: () => ref.invalidate(productsByCategoryProvider(categoryId)),
-                child: Text('Повторить', style: AppText.bodyMd.copyWith(color: context.c.accent)),
+                child: Text(context.l10n.retry, style: AppText.bodyMd.copyWith(color: context.c.accent)),
               ),
             ],
           ),
@@ -69,7 +70,7 @@ class ProductListScreen extends ConsumerWidget {
         data: (products) {
           if (products.isEmpty) {
             return Center(
-              child: Text('В этой категории пока нет товаров',
+              child: Text(context.l10n.categoryEmpty,
                   style: AppText.bodyMd.copyWith(color: context.c.inkMuted)),
             );
           }
@@ -145,7 +146,7 @@ class _ProductCard extends ConsumerWidget {
                       ),
                       onPressed: () =>
                           ref.read(cartProvider.notifier).add(product),
-                      child: Text(inCart ? '+ ЕЩЁ' : 'В КОРЗИНУ'),
+                      child: Text(inCart ? context.l10n.addMoreToCart : context.l10n.addToCart),
                     )
                   else
                     // badge--out: нет в наличии
@@ -161,7 +162,7 @@ class _ProductCard extends ConsumerWidget {
                               BorderRadius.circular(AppRadius.radiusPill),
                         ),
                         child: Text(
-                          'НЕТ В НАЛИЧИИ',
+                          context.l10n.outOfStock,
                           style: AppText.caption
                               .copyWith(color: context.c.inkMuted),
                         ),

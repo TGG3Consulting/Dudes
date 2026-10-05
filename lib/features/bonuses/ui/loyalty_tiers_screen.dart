@@ -6,6 +6,7 @@ import '../../../theme/app_metrics.dart';
 import '../../../theme/app_text.dart';
 import '../../../widgets/dudes_app_bar.dart';
 import '../../../widgets/theme_toggle_button.dart' show ThemeToggleButton;
+import '../../../core/locale/l10n_extension.dart';
 import '../domain/bonus_provider.dart';
 import '../domain/bonus_models.dart';
 
@@ -20,9 +21,9 @@ class LoyaltyTiersScreen extends ConsumerWidget {
     final nextTierAsync = ref.watch(nextTierProvider);
 
     return Scaffold(
-      appBar: const DudesAppBar(
-        leading: DudesBackButton(),
-        titleText: 'УРОВНИ',
+      appBar: DudesAppBar(
+        leading: const DudesBackButton(),
+        titleText: context.l10n.tiersTitle,
       ),
       body: tiersAsync.when(
         loading: () => const SizedBox.shrink(),
@@ -32,7 +33,7 @@ class LoyaltyTiersScreen extends ConsumerWidget {
             children: [
               const Icon(Icons.error_outline, size: 48),
               const SizedBox(height: AppSpace.space3),
-              const Text('Не удалось загрузить уровни'),
+              Text(context.l10n.tiersLoadError),
               const SizedBox(height: AppSpace.space3),
               ElevatedButton(
                 onPressed: () => ref.invalidate(loyaltyTiersProvider),
@@ -56,7 +57,7 @@ class LoyaltyTiersScreen extends ConsumerWidget {
                   ),
                   children: [
                     Text(
-                      'Чем больше визитов, тем выше процент возврата. Уровень пересчитывается автоматически.',
+                      context.l10n.tiersDescription,
                       style: AppText.bodyMd.copyWith(color: context.c.inkMuted),
                     ),
                     const SizedBox(height: AppSpace.space4),
@@ -96,7 +97,7 @@ class LoyaltyTiersScreen extends ConsumerWidget {
                           const SizedBox(width: AppSpace.space3),
                           Expanded(
                             child: Text(
-                              '1 балл = 1 ֏ скидки на стрижку. Списать можно на кассе, сказав администратору сумму.',
+                              context.l10n.tiersInfoNote,
                               style: AppText.bodySm
                                   .copyWith(color: context.c.inkMuted),
                             ),
@@ -166,7 +167,7 @@ class LoyaltyTiersScreen extends ConsumerWidget {
                   width: double.infinity,
                   child: ElevatedButton(
                     onPressed: () => context.push('/booking'),
-                    child: const Text('ЗАПИСАТЬСЯ'),
+                    child: Text(context.l10n.bookAppointment),
                   ),
                 ),
               ),
@@ -240,7 +241,7 @@ class _TierRow extends StatelessWidget {
               const SizedBox(height: 2),
               Text(
                 tier.minVisits == 0
-                    ? 'С первого визита'
+                    ? context.l10n.fromFirstVisit
                     : 'от ${tier.minVisits} визитов',
                 style: AppText.caption.copyWith(color: context.c.inkMuted),
               ),
@@ -266,7 +267,7 @@ class _TierRow extends StatelessWidget {
                   border: Border.all(color: context.c.accent),
                 ),
                 child: Text(
-                  'Ваш',
+                  context.l10n.yourTierBadge,
                   style:
                       AppText.caption.copyWith(color: context.c.accent),
                 ),

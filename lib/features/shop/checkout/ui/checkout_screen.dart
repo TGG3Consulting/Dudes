@@ -8,6 +8,7 @@ import '../../../../theme/app_metrics.dart';
 import '../../domain/shop_provider.dart';
 import '../../../../widgets/dudes_app_bar.dart';
 import '../../../../widgets/theme_toggle_button.dart' show ThemeToggleButton;
+import '../../../../core/locale/l10n_extension.dart';
 
 class CheckoutScreen extends ConsumerStatefulWidget {
   const CheckoutScreen({super.key});
@@ -77,7 +78,7 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
         if (mounted) {
           final msg = e.message.contains('Недостаточно')
               ? e.message
-              : 'Не удалось оформить заказ. Попробуйте ещё раз.';
+              : context.l10n.orderErrorMessage;
           _showError(msg);
         }
         return;
@@ -91,7 +92,7 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
 
       if (mounted) context.go('/order/success');
     } catch (e) {
-      if (mounted) _showError('Не удалось оформить заказ. Попробуйте ещё раз.');
+      if (mounted) _showError(context.l10n.orderErrorMessage);
     } finally {
       if (mounted) setState(() => _loading = false);
     }
@@ -133,7 +134,7 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
             icon: Icon(Icons.arrow_back_ios_new, size: 20, color: context.c.ink),
             onPressed: () => context.canPop() ? context.pop() : context.go('/home'),
           ),
-          titleText: 'Оформление заказа',
+          titleText: context.l10n.checkoutTitle,
         ),
         body: Center(
           child: Column(
@@ -160,7 +161,7 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
           icon: Icon(Icons.arrow_back_ios_new, size: 20, color: context.c.ink),
           onPressed: () => context.canPop() ? context.pop() : context.go('/home'),
         ),
-        titleText: 'Оформление заказа',
+        titleText: context.l10n.checkoutTitle,
       ),
       body: Column(
         children: [
@@ -172,7 +173,7 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Ваш заказ', style: AppText.bodyLg),
+                    Text(context.l10n.yourOrder, style: AppText.bodyLg),
                     const SizedBox(height: AppSpace.space3),
                     ...items.map((item) => Padding(
                           padding: const EdgeInsets.only(bottom: AppSpace.space2),
@@ -197,26 +198,26 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text('Итого', style: AppText.label),
+                        Text(context.l10n.checkoutTotal, style: AppText.label),
                         Text('${total.toInt()} AMD',
                             style:
                                 AppText.label.copyWith(color: context.c.accent)),
                       ],
                     ),
                     const SizedBox(height: AppSpace.space6),
-                    Text('Контактные данные', style: AppText.bodyLg),
+                    Text(context.l10n.contactDetails, style: AppText.bodyLg),
                     const SizedBox(height: AppSpace.space3),
                     TextFormField(
                       controller: _phoneCtrl,
                       keyboardType: TextInputType.phone,
-                      decoration: const InputDecoration(
-                        labelText: 'Телефон',
-                        hintText: '+37499000000',
-                        prefixIcon: Icon(Icons.phone_outlined),
+                      decoration: InputDecoration(
+                        labelText: context.l10n.phoneLabel,
+                        hintText: context.l10n.phoneHint,
+                        prefixIcon: const Icon(Icons.phone_outlined),
                       ),
                       validator: (v) {
                         if (v == null || v.trim().isEmpty) {
-                          return 'Введите номер телефона';
+                          return context.l10n.phoneValidationError;
                         }
                         return null;
                       },
@@ -225,10 +226,10 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
                     TextFormField(
                       controller: _noteCtrl,
                       maxLines: 3,
-                      decoration: const InputDecoration(
-                        labelText: 'Комментарий (необязательно)',
-                        hintText: 'Любые пожелания...',
-                        prefixIcon: Icon(Icons.notes_outlined),
+                      decoration: InputDecoration(
+                        labelText: context.l10n.commentLabel,
+                        hintText: context.l10n.commentHint,
+                        prefixIcon: const Icon(Icons.notes_outlined),
                         alignLabelWithHint: true,
                       ),
                     ),
@@ -258,7 +259,7 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
                         width: 20,
                         child: CircularProgressIndicator(strokeWidth: 2),
                       )
-                    : const Text('Подтвердить заказ'),
+                    : Text(context.l10n.confirmOrder),
               ),
             ),
           ),

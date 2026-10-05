@@ -7,6 +7,7 @@ import '../../../../theme/app_metrics.dart';
 import '../../domain/shop_provider.dart';
 import '../../../../widgets/dudes_app_bar.dart';
 import '../../../../widgets/theme_toggle_button.dart' show ThemeToggleButton;
+import '../../../../core/locale/l10n_extension.dart';
 
 class ShopHomeScreen extends ConsumerWidget {
   const ShopHomeScreen({super.key});
@@ -26,7 +27,7 @@ class ShopHomeScreen extends ConsumerWidget {
           fit: BoxFit.contain,
           errorBuilder: (_, __, ___) => const SizedBox.shrink(),
         ),
-        titleText: 'МАГАЗИН',
+        titleText: context.l10n.shopTitle,
         actions: [
           Stack(
             children: [
@@ -64,12 +65,12 @@ class ShopHomeScreen extends ConsumerWidget {
             children: [
               const Icon(Icons.wifi_off_rounded, size: 48),
               const SizedBox(height: AppSpace.space2),
-              Text('Не удалось загрузить магазин', style: AppText.bodyMd),
+              Text(context.l10n.shopLoadError, style: AppText.bodyMd),
               const SizedBox(height: AppSpace.space2),
               TextButton(
                 onPressed: () => ref.invalidate(productCategoriesProvider),
                 child: Text(
-                  'Повторить',
+                  context.l10n.retry,
                   style: AppText.bodyMd.copyWith(color: context.c.accent),
                 ),
               ),
@@ -80,7 +81,7 @@ class ShopHomeScreen extends ConsumerWidget {
           if (categories.isEmpty) {
             return Center(
               child: Text(
-                'Товары скоро появятся',
+                context.l10n.shopComingSoon,
                 style: AppText.bodyMd.copyWith(color: context.c.inkMuted),
               ),
             );

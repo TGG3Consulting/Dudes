@@ -9,6 +9,7 @@ import '../../domain/shop_provider.dart';
 import '../../domain/shop_models.dart';
 import '../../../../widgets/dudes_app_bar.dart';
 import '../../../../widgets/theme_toggle_button.dart' show ThemeToggleButton;
+import '../../../../core/locale/l10n_extension.dart';
 
 class OrderDetailScreen extends ConsumerWidget {
   final String orderId;
@@ -35,10 +36,10 @@ class OrderDetailScreen extends ConsumerWidget {
             children: [
               const Icon(Icons.error_outline, size: 48),
               const SizedBox(height: AppSpace.space2),
-              Text('Не удалось загрузить заказ', style: AppText.bodyMd),
+              Text(context.l10n.orderLoadError, style: AppText.bodyMd),
               TextButton(
                 onPressed: () => ref.invalidate(orderDetailProvider(orderId)),
-                child: Text('Повторить',
+                child: Text(context.l10n.retry,
                     style: AppText.bodyMd.copyWith(color: context.c.accent)),
               ),
             ],
@@ -107,7 +108,7 @@ class _OrderDetailBody extends StatelessWidget {
             ),
           ],
           const SizedBox(height: AppSpace.space4),
-          Text('Состав заказа', style: AppText.bodyLg),
+          Text(context.l10n.orderComposition, style: AppText.bodyLg),
           const SizedBox(height: AppSpace.space3),
           if (order.items.isEmpty)
             Text('Нет товаров', style: AppText.bodyMd.copyWith(color: context.c.inkMuted))
@@ -130,7 +131,7 @@ class _OrderDetailBody extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('Итого', style: AppText.label),
+              Text(context.l10n.orderDetailTotal, style: AppText.label),
               Text('${order.total.toInt()} AMD',
                   style: AppText.label.copyWith(color: context.c.accent)),
             ],

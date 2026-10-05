@@ -9,6 +9,7 @@ import '../../domain/shop_provider.dart';
 import '../../domain/shop_models.dart';
 import '../../../../widgets/dudes_app_bar.dart';
 import '../../../../widgets/theme_toggle_button.dart' show ThemeToggleButton;
+import '../../../../core/locale/l10n_extension.dart';
 
 class OrderHistoryScreen extends ConsumerWidget {
   const OrderHistoryScreen({super.key});
@@ -24,7 +25,7 @@ class OrderHistoryScreen extends ConsumerWidget {
           icon: Icon(Icons.arrow_back_ios_new, size: 20, color: context.c.ink),
           onPressed: () => context.canPop() ? context.pop() : context.go('/home'),
         ),
-        titleText: 'Мои заказы',
+        titleText: context.l10n.myOrdersTitle,
       ),
       body: ordersAsync.when(
         loading: () => const Center(child: SizedBox.shrink()),
@@ -34,10 +35,10 @@ class OrderHistoryScreen extends ConsumerWidget {
             children: [
               const Icon(Icons.error_outline, size: 48),
               const SizedBox(height: AppSpace.space2),
-              Text('Не удалось загрузить заказы', style: AppText.bodyMd),
+              Text(context.l10n.ordersLoadError, style: AppText.bodyMd),
               TextButton(
                 onPressed: () => ref.invalidate(myOrdersProvider),
-                child: Text('Повторить',
+                child: Text(context.l10n.retry,
                     style: AppText.bodyMd.copyWith(color: context.c.accent)),
               ),
             ],
@@ -51,12 +52,12 @@ class OrderHistoryScreen extends ConsumerWidget {
                 children: [
                   Icon(Icons.receipt_long_outlined, size: 72, color: context.c.inkMuted),
                   const SizedBox(height: AppSpace.space4),
-                  Text('Заказов ещё нет',
+                  Text(context.l10n.noOrdersYet,
                       style: AppText.bodyMd.copyWith(color: context.c.inkMuted)),
                   const SizedBox(height: AppSpace.space4),
                   ElevatedButton(
                     onPressed: () => context.go('/shop'),
-                    child: const Text('Перейти в магазин'),
+                    child: Text(context.l10n.goToShop),
                   ),
                 ],
               ),

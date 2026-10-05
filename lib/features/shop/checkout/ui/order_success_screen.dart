@@ -5,6 +5,7 @@ import '../../../../theme/app_text.dart';
 import '../../../../theme/app_metrics.dart';
 import '../../../../widgets/dudes_app_bar.dart';
 import '../../../../widgets/theme_toggle_button.dart' show ThemeToggleButton;
+import '../../../../core/locale/l10n_extension.dart';
 
 class OrderSuccessScreen extends StatelessWidget {
   final String? orderId;
@@ -57,7 +58,7 @@ class OrderSuccessScreen extends StatelessWidget {
                     const SizedBox(height: AppSpace.space5),
 
                     Text(
-                      'ЗАКАЗ\nПРИНЯТ',
+                      context.l10n.orderAccepted,
                       textAlign: TextAlign.center,
                       style: AppText.headingLg.copyWith(color: ink),
                     ),
@@ -102,7 +103,7 @@ class OrderSuccessScreen extends StatelessWidget {
                                 ),
                                 const SizedBox(height: 2),
                                 Text(
-                                  'Напишем, когда заказ соберут',
+                                  context.l10n.orderCollectNotice,
                                   style: AppText.bodySm.copyWith(color: inkMuted),
                                 ),
                               ],
@@ -135,7 +136,7 @@ class OrderSuccessScreen extends StatelessWidget {
                     width: double.infinity,
                     child: ElevatedButton(
                       onPressed: () => context.go('/orders'),
-                      child: const Text('МОИ ЗАКАЗЫ'),
+                      child: Text(context.l10n.myOrders),
                     ),
                   ),
                   const SizedBox(height: AppSpace.space2),
@@ -144,7 +145,7 @@ class OrderSuccessScreen extends StatelessWidget {
                     child: TextButton(
                       onPressed: () => context.go('/shop'),
                       child: Text(
-                        'Продолжить покупки',
+                        context.l10n.continueShopping,
                         style: AppText.bodySm.copyWith(color: inkMuted),
                       ),
                     ),

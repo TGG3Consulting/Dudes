@@ -8,6 +8,7 @@ import '../../domain/shop_provider.dart';
 import '../../domain/shop_models.dart';
 import '../../../../widgets/dudes_app_bar.dart';
 import '../../../../widgets/theme_toggle_button.dart' show ThemeToggleButton;
+import '../../../../core/locale/l10n_extension.dart';
 
 class ProductDetailScreen extends ConsumerWidget {
   final String productId;
@@ -36,10 +37,10 @@ class ProductDetailScreen extends ConsumerWidget {
             children: [
               const Icon(Icons.error_outline, size: 48),
               const SizedBox(height: AppSpace.space2),
-              Text('Не удалось загрузить товар', style: AppText.bodyMd),
+              Text(context.l10n.productLoadError, style: AppText.bodyMd),
               TextButton(
                 onPressed: () => ref.invalidate(productProvider(productId)),
-                child: Text('Повторить',
+                child: Text(context.l10n.retry,
                     style: AppText.bodyMd.copyWith(color: context.c.accent)),
               ),
             ],
@@ -106,8 +107,8 @@ class _ProductDetailState extends ConsumerState<_ProductDetail> {
                       ],
                       Text(
                         widget.product.inStock
-                            ? 'В наличии: ${widget.product.stock} шт.'
-                            : 'Нет в наличии',
+                            ? context.l10n.inStockCount(widget.product.stock)
+                            : context.l10n.outOfStockLabel,
                         style: AppText.bodyMd.copyWith(
                           color: widget.product.inStock
                               ? context.c.success
@@ -166,7 +167,7 @@ class _ProductDetailState extends ConsumerState<_ProductDetail> {
                         ref.read(cartProvider.notifier).add(widget.product);
                       }
                     },
-                    child: Text(inCart ? 'Добавить ещё' : 'В корзину'),
+                    child: Text(inCart ? context.l10n.addMoreToCartFull : context.l10n.addToCartFull),
                   ),
                 ),
               ],

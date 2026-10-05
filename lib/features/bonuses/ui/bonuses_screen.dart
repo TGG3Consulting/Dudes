@@ -6,6 +6,7 @@ import '../../../theme/app_text.dart';
 import '../../../theme/app_metrics.dart';
 import '../../../widgets/dudes_app_bar.dart';
 import '../../../widgets/theme_toggle_button.dart' show ThemeToggleButton;
+import '../../../core/locale/l10n_extension.dart';
 import '../domain/bonus_provider.dart';
 import '../domain/bonus_models.dart';
 
@@ -21,7 +22,7 @@ class BonusesScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: DudesAppBar(
-        titleText: 'БОНУСЫ',
+        titleText: context.l10n.bonusesTitle,
         actions: [
           IconButton(
             icon: Icon(Icons.info_outline, size: 20, color: context.c.ink),
@@ -30,7 +31,7 @@ class BonusesScreen extends ConsumerWidget {
               builder: (_) => AlertDialog(
                 title: Text('Бонусы', style: AppText.headingMd),
                 content: Text(
-                  '1 балл = 1 ֏ скидки на стрижку. Бонусы начисляются после подтверждения визита администратором.',
+                  context.l10n.bonusesInfoContent,
                   style: AppText.bodyMd,
                 ),
                 actions: [
@@ -52,7 +53,7 @@ class BonusesScreen extends ConsumerWidget {
             children: [
               Icon(Icons.error_outline, size: 48, color: context.c.error),
               const SizedBox(height: AppSpace.space3),
-              Text('Ошибка загрузки',
+              Text(context.l10n.bonusesLoadError,
                   style: AppText.bodyMd.copyWith(color: context.c.error)),
               const SizedBox(height: AppSpace.space3),
               ElevatedButton(
@@ -91,7 +92,7 @@ class BonusesScreen extends ConsumerWidget {
                 children: [
                   Expanded(
                     child: Text(
-                      'ИСТОРИЯ ОПЕРАЦИЙ',
+                      context.l10n.transactionHistory,
                       style: AppText.caption.copyWith(color: context.c.inkMuted),
                     ),
                   ),
@@ -105,7 +106,7 @@ class BonusesScreen extends ConsumerWidget {
               txAsync.when(
                 loading: () => const SizedBox.shrink(),
                 error: (_, __) => Text(
-                  'Не удалось загрузить историю',
+                  context.l10n.transactionHistoryLoadError,
                   style: AppText.bodyMd.copyWith(color: context.c.error),
                 ),
                 data: (txList) {
@@ -309,14 +310,14 @@ class _EmptyTransactions extends StatelessWidget {
         ),
         const SizedBox(height: AppSpace.space2),
         Text(
-          'Бонусы придут после первого визита —\nкогда администратор его подтвердит',
+          context.l10n.noTransactionsHint,
           textAlign: TextAlign.center,
           style: AppText.bodySm.copyWith(color: context.c.inkMuted),
         ),
         const SizedBox(height: AppSpace.space5),
         ElevatedButton(
           onPressed: () => context.go('/booking'),
-          child: const Text('ЗАПИСАТЬСЯ'),
+          child: Text(context.l10n.bookAppointment),
         ),
         const SizedBox(height: AppSpace.space6),
       ],
