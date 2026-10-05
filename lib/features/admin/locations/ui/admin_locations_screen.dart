@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../../../../core/locale/l10n_extension.dart';
 import '../../../../theme/app_colors.dart';
 import '../../../../theme/app_metrics.dart';
 import '../../../../theme/app_text.dart';
@@ -57,7 +58,7 @@ class AdminLocationsScreen extends ConsumerWidget {
         title: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text('САЛОНЫ',
+            Text(context.l10n.locationsTitle,
                 style: AppText.headingSm.copyWith(color: context.c.ink)),
             const SizedBox(width: AppSpace.space2),
             adminBadge,
@@ -119,7 +120,7 @@ class AdminLocationsScreen extends ConsumerWidget {
                                             ),
                                           ),
                                           child: Text(
-                                            loc.isActive ? 'Активен' : 'Выключен',
+                                            loc.isActive ? context.l10n.locationActiveStatus : context.l10n.locationInactiveStatus,
                                             style: AppText.caption.copyWith(
                                               color: loc.isActive
                                                   ? context.c.success
@@ -136,7 +137,7 @@ class AdminLocationsScreen extends ConsumerWidget {
                                     Text(
                                       loc.altegioId != null
                                           ? 'Altegio ID ${loc.altegioId}'
-                                          : 'Altegio ID не указан',
+                                          : context.l10n.altegioIdNotSet,
                                       style: AppText.caption.copyWith(
                                         color: loc.altegioId != null
                                             ? context.c.inkFaint
@@ -198,7 +199,7 @@ class AdminLocationsScreen extends ConsumerWidget {
               child: ElevatedButton.icon(
                 onPressed: () => context.push('/admin/locations/new'),
                 icon: const Icon(Icons.add),
-                label: const Text('Добавить салон'),
+                label: Text(context.l10n.addSalonButton),
               ),
             ),
           ),

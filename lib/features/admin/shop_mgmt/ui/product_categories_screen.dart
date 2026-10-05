@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import '../../../../core/locale/l10n_extension.dart';
 import '../../../../theme/app_colors.dart';
 import '../../../../theme/app_metrics.dart';
 import '../../../../theme/app_text.dart';
@@ -44,7 +45,7 @@ class _ProductCategoriesScreenState
     if ((count as List).isNotEmpty) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-          content: Text('Нельзя удалить — в категории есть товары'),
+          content: Text(context.l10n.cannotDeleteCategoryHasProducts),
           backgroundColor: context.c.error,
         ));
       }
@@ -86,7 +87,7 @@ class _ProductCategoriesScreenState
         title: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text('КАТЕГОРИИ',
+            Text(context.l10n.categoriesTitle,
                 style: AppText.headingSm.copyWith(color: context.c.ink)),
             const SizedBox(width: AppSpace.space2),
             Container(
@@ -128,13 +129,13 @@ class _ProductCategoriesScreenState
                         Icon(Icons.category_outlined,
                             size: 48, color: context.c.inkMuted),
                         const SizedBox(height: AppSpace.space3),
-                        Text('Нет категорий',
+                        Text(context.l10n.noCategoriesEmpty,
                             style: AppText.bodyMd
                                 .copyWith(color: context.c.inkMuted)),
                         const SizedBox(height: AppSpace.space3),
                         ElevatedButton(
                           onPressed: () => _showForm(),
-                          child: const Text('Добавить первую'),
+                          child: Text(context.l10n.addFirstCategoryButton),
                         ),
                       ],
                     ),
@@ -153,7 +154,7 @@ class _ProductCategoriesScreenState
                               size: 16, color: context.c.inkMuted),
                           const SizedBox(width: AppSpace.space2),
                           Text(
-                            'Перетащите чтобы изменить порядок в каталоге',
+                            context.l10n.reorderHint,
                             style:
                                 AppText.caption.copyWith(color: context.c.inkMuted),
                           ),
@@ -271,7 +272,7 @@ class _ProductCategoriesScreenState
               child: ElevatedButton.icon(
                 onPressed: () => _showForm(),
                 icon: const Icon(Icons.add, size: 18),
-                label: const Text('Добавить категорию'),
+                label: Text(context.l10n.addCategoryButton),
               ),
             ),
           ),
@@ -284,18 +285,18 @@ class _ProductCategoriesScreenState
     showDialog(
       context: context,
       builder: (_) => AlertDialog(
-        title: const Text('Удалить категорию?'),
+        title: Text(context.l10n.deleteCategoryDialogTitle),
         content: Text('«${cat.name}» будет удалена без возможности восстановления.'),
         actions: [
           TextButton(
               onPressed: () => Navigator.pop(context),
-              child: const Text('Отмена')),
+              child: Text(context.l10n.cancelButton)),
           TextButton(
             onPressed: () {
               Navigator.pop(context);
               _delete(cat);
             },
-            child: Text('Удалить',
+            child: Text(context.l10n.deleteButton,
                 style: TextStyle(color: context.c.error)),
           ),
         ],
@@ -338,7 +339,7 @@ class _CategoryFormSheetState extends State<_CategoryFormSheet> {
   Future<void> _save() async {
     final name = _nameCtrl.text.trim();
     if (name.isEmpty) {
-      setState(() => _error = 'Введите название');
+      setState(() => _error = context.l10n.emptyNameError);
       return;
     }
     setState(() { _saving = true; _error = null; });
@@ -393,7 +394,7 @@ class _CategoryFormSheetState extends State<_CategoryFormSheet> {
             Row(
               children: [
                 Text(
-                  isEdit ? 'Редактировать категорию' : 'Новая категория',
+                  isEdit ? context.l10n.editCategorySheetTitle : context.l10n.newCategorySheetTitle,
                   style: AppText.bodyLg,
                 ),
                 const Spacer(),
@@ -436,7 +437,7 @@ class _CategoryFormSheetState extends State<_CategoryFormSheet> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Фото категории (URL)',
+                      Text(context.l10n.categoryPhotoLabel,
                           style: AppText.caption.copyWith(color: context.c.inkMuted)),
                       const SizedBox(height: AppSpace.space1),
                       TextField(
@@ -476,7 +477,7 @@ class _CategoryFormSheetState extends State<_CategoryFormSheet> {
             const SizedBox(height: AppSpace.space4),
 
             // Name
-            Text('Название',
+            Text(context.l10n.categoryNameLabel,
                 style: AppText.caption.copyWith(color: context.c.inkMuted)),
             const SizedBox(height: AppSpace.space2),
             TextField(
@@ -484,7 +485,7 @@ class _CategoryFormSheetState extends State<_CategoryFormSheet> {
               autofocus: true,
               style: AppText.bodyMd,
               decoration: InputDecoration(
-                hintText: 'Например: Средства для укладки',
+                hintText: context.l10n.categoryNameHint,
                 hintStyle: AppText.bodyMd.copyWith(color: context.c.inkMuted),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(AppRadius.radiusMd),
@@ -519,7 +520,7 @@ class _CategoryFormSheetState extends State<_CategoryFormSheet> {
                     ? const SizedBox(
                         width: 20, height: 20,
                         child: CircularProgressIndicator(strokeWidth: 2))
-                    : Text(isEdit ? 'Сохранить' : 'Создать'),
+                    : Text(isEdit ? context.l10n.save : context.l10n.create),
               ),
             ),
           ],

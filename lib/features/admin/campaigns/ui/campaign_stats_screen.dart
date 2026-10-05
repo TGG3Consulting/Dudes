@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../../../../core/locale/l10n_extension.dart';
 import '../../../../theme/app_colors.dart';
 import '../../../../theme/app_metrics.dart';
 import '../../../../theme/app_text.dart';
@@ -35,7 +36,7 @@ class CampaignStatsScreen extends ConsumerWidget {
         title: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text('РАССЫЛКА',
+            Text(context.l10n.campaignStatsTitle,
                 style: AppText.headingSm.copyWith(color: context.c.ink)),
             const SizedBox(width: AppSpace.space2),
             adminBadge,
@@ -76,12 +77,12 @@ class CampaignStatsScreen extends ConsumerWidget {
                   children: [
                     Expanded(
                       child: _StatCard(
-                          label: 'Отправлено', value: '342'),
+                          label: context.l10n.statSent, value: '342'),
                     ),
                     const SizedBox(width: AppSpace.space3),
                     Expanded(
                       child: _StatCard(
-                          label: 'Доставлено', value: '331'),
+                          label: context.l10n.statDelivered, value: '331'),
                     ),
                   ],
                 ),
@@ -90,12 +91,12 @@ class CampaignStatsScreen extends ConsumerWidget {
                   children: [
                     Expanded(
                       child: _StatCard(
-                          label: 'Открыли', value: '96'),
+                          label: context.l10n.statOpened, value: '96'),
                     ),
                     const SizedBox(width: AppSpace.space3),
                     Expanded(
                       child: _StatCard(
-                          label: 'Записались',
+                          label: context.l10n.statBooked,
                           value: '41',
                           sub: '12%'),
                     ),
@@ -165,7 +166,7 @@ class CampaignStatsScreen extends ConsumerWidget {
               child: ElevatedButton.icon(
                 onPressed: () => context.push('/admin/campaigns/new'),
                 icon: const Icon(Icons.repeat),
-                label: const Text('Повторить рассылку'),
+                label: Text(context.l10n.repeatCampaignButton),
               ),
             ),
           ),

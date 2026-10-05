@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../../../../core/locale/l10n_extension.dart';
 import '../../../../theme/app_colors.dart';
 import '../../../../theme/app_metrics.dart';
 import '../../../../theme/app_text.dart';
@@ -70,7 +71,7 @@ class CampaignsListScreen extends ConsumerWidget {
         title: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text('РАССЫЛКИ',
+            Text(context.l10n.campaignsTitle,
                 style: AppText.headingSm.copyWith(color: context.c.ink)),
             const SizedBox(width: AppSpace.space2),
             adminBadge,
@@ -108,7 +109,7 @@ class CampaignsListScreen extends ConsumerWidget {
               child: ElevatedButton.icon(
                 onPressed: () => context.push('/admin/campaigns/new'),
                 icon: const Icon(Icons.add),
-                label: const Text('Создать рассылку'),
+                label: Text(context.l10n.createCampaignButton),
               ),
             ),
           ),
@@ -132,25 +133,25 @@ class _CampaignCard extends StatelessWidget {
         bg = context.c.accentWash;
         border = context.c.accent;
         text = context.c.accent;
-        label = 'Запланирована';
+        label = context.l10n.campaignStatusScheduled;
         break;
       case _CampaignStatus.draft:
         bg = context.c.bgRaised;
         border = context.c.line;
         text = context.c.inkMuted;
-        label = 'Черновик';
+        label = context.l10n.campaignStatusDraft;
         break;
       case _CampaignStatus.sent:
         bg = context.c.successWash;
         border = context.c.success;
         text = context.c.success;
-        label = 'Отправлена';
+        label = context.l10n.campaignStatusSent;
         break;
       case _CampaignStatus.error:
         bg = context.c.errorWash;
         border = context.c.error;
         text = context.c.error;
-        label = 'Ошибка';
+        label = context.l10n.campaignStatusError;
         break;
     }
     return Container(
@@ -211,9 +212,9 @@ class _CampaignCard extends StatelessWidget {
             const SizedBox(height: AppSpace.space3),
             Row(
               children: [
-                _Stat(label: 'Доставлено', value: '${campaign.delivered}'),
-                _Stat(label: 'Открыли', value: '${campaign.opened}'),
-                _Stat(label: 'Записались', value: '${campaign.booked}'),
+                _Stat(label: context.l10n.statDelivered, value: '${campaign.delivered}'),
+                _Stat(label: context.l10n.statOpened, value: '${campaign.opened}'),
+                _Stat(label: context.l10n.statBooked, value: '${campaign.booked}'),
               ],
             ),
           ],

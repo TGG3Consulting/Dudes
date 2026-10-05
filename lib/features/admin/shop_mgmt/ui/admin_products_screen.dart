@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import '../../../../core/locale/l10n_extension.dart';
 import '../../../../theme/app_colors.dart';
 import '../../../../theme/app_metrics.dart';
 import '../../../../theme/app_text.dart';
@@ -82,7 +83,7 @@ class _AdminProductsScreenState extends ConsumerState<AdminProductsScreen> {
         title: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text('ТОВАРЫ', style: AppText.headingSm.copyWith(color: context.c.ink)),
+            Text(context.l10n.adminProductsTitle, style: AppText.headingSm.copyWith(color: context.c.ink)),
             const SizedBox(width: AppSpace.space2),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: AppSpace.space2, vertical: 2),
@@ -100,7 +101,7 @@ class _AdminProductsScreenState extends ConsumerState<AdminProductsScreen> {
             onTap: () => context.push('/admin/categories'),
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: AppSpace.space3),
-              child: Text('Категории',
+              child: Text(context.l10n.categoriesNavLink,
                   style: AppText.caption.copyWith(color: context.c.accent)),
             ),
           ),
@@ -126,7 +127,7 @@ class _AdminProductsScreenState extends ConsumerState<AdminProductsScreen> {
                     child: TextField(
                       style: AppText.bodyMd.copyWith(color: context.c.ink),
                       decoration: InputDecoration(
-                        hintText: 'Поиск по названию',
+                        hintText: context.l10n.searchByNameHint,
                         hintStyle: AppText.bodyMd.copyWith(color: context.c.inkMuted),
                         prefixIcon: Icon(Icons.search, size: 20, color: context.c.inkMuted),
                         border: InputBorder.none,
@@ -144,7 +145,7 @@ class _AdminProductsScreenState extends ConsumerState<AdminProductsScreen> {
                       scrollDirection: Axis.horizontal,
                       child: Row(
                         children: [
-                          _chip(context, 'Все', _filterCategoryId == null,
+                          _chip(context, context.l10n.filterChipAll, _filterCategoryId == null,
                               () => setState(() => _filterCategoryId = null)),
                           ...categories.map((c) => _chip(
                                 context,
@@ -193,8 +194,8 @@ class _AdminProductsScreenState extends ConsumerState<AdminProductsScreen> {
                           const SizedBox(height: AppSpace.space3),
                           Text(
                             allProducts.isEmpty
-                                ? 'Нажмите «Синхронизировать» чтобы загрузить товары из Altegio'
-                                : 'Ничего не найдено',
+                                ? context.l10n.syncPromptEmpty
+                                : context.l10n.nothingFound,
                             style: AppText.bodySm.copyWith(color: context.c.inkMuted),
                             textAlign: TextAlign.center,
                           ),
@@ -301,8 +302,7 @@ class _AdminProductsScreenState extends ConsumerState<AdminProductsScreen> {
                         const SizedBox(width: AppSpace.space2),
                         Expanded(
                           child: Text(
-                            'Переключатель скрывает/показывает товар в магазине. '
-                            'Категория определяет рубрику в каталоге.',
+                            context.l10n.productVisibilityHint,
                             style: AppText.caption.copyWith(color: context.c.inkMuted),
                           ),
                         ),
@@ -334,7 +334,7 @@ class _AdminProductsScreenState extends ConsumerState<AdminProductsScreen> {
                         width: 18, height: 18,
                         child: CircularProgressIndicator(strokeWidth: 2))
                     : const Icon(Icons.sync, size: 18),
-                label: Text(_syncing ? 'Синхронизация...' : 'Синхронизировать из Altegio'),
+                label: Text(_syncing ? context.l10n.syncInProgress : context.l10n.syncFromAltegioButton),
               ),
             ),
           ),
@@ -385,7 +385,7 @@ class _CategoryPicker extends StatelessWidget {
       itemBuilder: (_) => [
         PopupMenuItem<String?>(
           value: null,
-          child: Text('Без категории',
+          child: Text(context.l10n.noCategoryOption,
               style: AppText.caption.copyWith(color: context.c.inkMuted)),
         ),
         ...categories.map((c) => PopupMenuItem<String?>(
@@ -405,7 +405,7 @@ class _CategoryPicker extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              selected?.name ?? 'Без категории',
+              selected?.name ?? context.l10n.noCategoryOption,
               style: AppText.caption.copyWith(
                 color: selected != null ? context.c.ink : context.c.inkMuted,
               ),

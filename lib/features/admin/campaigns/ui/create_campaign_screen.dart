@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../../../../core/locale/l10n_extension.dart';
 import '../../../../theme/app_colors.dart';
 import '../../../../theme/app_metrics.dart';
 import '../../../../theme/app_text.dart';
@@ -73,7 +74,7 @@ class _CreateCampaignScreenState extends ConsumerState<CreateCampaignScreen> {
         title: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text('РАССЫЛКА',
+            Text(context.l10n.createCampaignTitle,
                 style: AppText.headingSm.copyWith(color: context.c.ink)),
             const SizedBox(width: AppSpace.space2),
             adminBadge,
@@ -137,7 +138,7 @@ class _CreateCampaignScreenState extends ConsumerState<CreateCampaignScreen> {
         const SizedBox(height: AppSpace.space4),
 
         // Campaign name
-        Text('Название для себя',
+        Text(context.l10n.campaignInternalNameLabel,
             style: AppText.caption.copyWith(color: context.c.inkMuted)),
         const SizedBox(height: AppSpace.space2),
         Container(
@@ -205,7 +206,7 @@ class _CreateCampaignScreenState extends ConsumerState<CreateCampaignScreen> {
         Row(
           children: [
             Expanded(
-                child: Text('Заголовок',
+                child: Text(context.l10n.titleFieldLabel,
                     style: AppText.caption
                         .copyWith(color: context.c.inkMuted))),
             Text('$titleLen / 40',
@@ -238,7 +239,7 @@ class _CreateCampaignScreenState extends ConsumerState<CreateCampaignScreen> {
         Row(
           children: [
             Expanded(
-                child: Text('Текст',
+                child: Text(context.l10n.bodyFieldLabel,
                     style: AppText.caption
                         .copyWith(color: context.c.inkMuted))),
             Text('$bodyLen / 60',
@@ -273,7 +274,7 @@ class _CreateCampaignScreenState extends ConsumerState<CreateCampaignScreen> {
         const SizedBox(height: AppSpace.space4),
 
         // Preview card
-        Text('Как придёт на телефон',
+        Text(context.l10n.phonePreviewLabel,
             style: AppText.caption.copyWith(color: context.c.inkMuted)),
         const SizedBox(height: AppSpace.space2),
         Container(
@@ -347,7 +348,7 @@ class _CreateCampaignScreenState extends ConsumerState<CreateCampaignScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Все клиенты',
+                    Text(context.l10n.allClientsLabel,
                         style:
                             AppText.bodySm.copyWith(color: context.c.ink)),
                     Text('1 482 человека',
@@ -419,7 +420,7 @@ class _CreateCampaignScreenState extends ConsumerState<CreateCampaignScreen> {
         const SizedBox(height: AppSpace.space4),
 
         // When to send
-        Text('Когда',
+        Text(context.l10n.whenLabel,
             style: AppText.caption.copyWith(color: context.c.inkMuted)),
         const SizedBox(height: AppSpace.space2),
         Container(
@@ -431,14 +432,14 @@ class _CreateCampaignScreenState extends ConsumerState<CreateCampaignScreen> {
           child: Column(
             children: [
               _RadioRow(
-                label: 'Сейчас',
+                label: context.l10n.sendNowOption,
                 value: false,
                 groupValue: _scheduleEnabled,
                 onTap: () => setState(() => _scheduleEnabled = false),
               ),
               Container(height: 1, color: context.c.line),
               _RadioRow(
-                label: 'Запланировать',
+                label: context.l10n.scheduleOption,
                 value: true,
                 groupValue: _scheduleEnabled,
                 onTap: () => setState(() => _scheduleEnabled = true),
@@ -496,7 +497,7 @@ class _CreateCampaignScreenState extends ConsumerState<CreateCampaignScreen> {
               const SizedBox(width: AppSpace.space2),
               Expanded(
                 child: Text(
-                  'Тихие часы 22:00–10:00 — не беспокоим',
+                  context.l10n.quietHoursNote,
                   style: AppText.caption.copyWith(color: context.c.inkMuted),
                 ),
               ),
@@ -533,7 +534,7 @@ class _CreateCampaignScreenState extends ConsumerState<CreateCampaignScreen> {
                 }
               },
               child: Text(
-                  _step == 0 ? 'Выбрать аудиторию' : 'Запланировать на 6 июня'),
+                  _step == 0 ? context.l10n.selectAudienceButton : 'Запланировать на 6 июня'),
             ),
           ),
           const SizedBox(height: AppSpace.space2),
@@ -541,7 +542,7 @@ class _CreateCampaignScreenState extends ConsumerState<CreateCampaignScreen> {
             width: double.infinity,
             child: TextButton(
               onPressed: () => context.pop(),
-              child: Text('Сохранить черновик',
+              child: Text(context.l10n.saveDraftButton,
                   style: AppText.bodySm
                       .copyWith(color: context.c.inkMuted)),
             ),

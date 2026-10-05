@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../../../../core/locale/l10n_extension.dart';
 import '../../../../theme/app_colors.dart';
 import '../../../../theme/app_metrics.dart';
 import '../../../../theme/app_text.dart';
@@ -49,7 +50,7 @@ class _LocationFormScreenState extends ConsumerState<LocationFormScreen> {
         backgroundColor: ctx.c.bgRaised,
         shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(AppRadius.radiusLg)),
-        title: Text('Удалить салон?',
+        title: Text(ctx.l10n.deleteLocationDialogTitle,
             style: AppText.headingSm.copyWith(color: ctx.c.ink)),
         content: Column(
           mainAxisSize: MainAxisSize.min,
@@ -89,13 +90,13 @@ class _LocationFormScreenState extends ConsumerState<LocationFormScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(),
-            child: Text('Отмена',
+            child: Text(ctx.l10n.cancelButton,
                 style: AppText.bodySm
                     .copyWith(color: ctx.c.inkMuted)),
           ),
           TextButton(
             onPressed: null,
-            child: Text('Удалить',
+            child: Text(ctx.l10n.deleteButton,
                 style: AppText.bodySm
                     .copyWith(color: ctx.c.error.withOpacity(0.4))),
           ),
@@ -127,7 +128,7 @@ class _LocationFormScreenState extends ConsumerState<LocationFormScreen> {
         title: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text('САЛОН',
+            Text(context.l10n.locationFormTitle,
                 style: AppText.headingSm.copyWith(color: context.c.ink)),
             const SizedBox(width: AppSpace.space2),
             adminBadge,
@@ -151,18 +152,18 @@ class _LocationFormScreenState extends ConsumerState<LocationFormScreen> {
                   child: Column(
                     children: [
                       _FieldRow(
-                        label: 'Название',
+                        label: context.l10n.locationFieldName,
                         controller: _nameCtrl,
                         hasFocus: true,
                       ),
                       Container(height: 1, color: context.c.line),
                       _FieldRow(
-                        label: 'Адрес',
+                        label: context.l10n.locationFieldAddress,
                         controller: _addressCtrl,
                       ),
                       Container(height: 1, color: context.c.line),
                       _FieldRow(
-                        label: 'Телефон',
+                        label: context.l10n.locationFieldPhone,
                         controller: _phoneCtrl,
                         keyboardType: TextInputType.phone,
                         isLast: true,
@@ -203,7 +204,7 @@ class _LocationFormScreenState extends ConsumerState<LocationFormScreen> {
                 const SizedBox(height: AppSpace.space4),
 
                 // Working hours
-                Text('Часы работы',
+                Text(context.l10n.workingHoursLabel,
                     style: AppText.caption
                         .copyWith(color: context.c.inkMuted)),
                 const SizedBox(height: AppSpace.space2),
@@ -255,7 +256,7 @@ class _LocationFormScreenState extends ConsumerState<LocationFormScreen> {
                 const SizedBox(height: AppSpace.space4),
 
                 // Photo placeholder
-                Text('Фото',
+                Text(context.l10n.locationPhotoLabel,
                     style: AppText.caption
                         .copyWith(color: context.c.inkMuted)),
                 const SizedBox(height: AppSpace.space2),
@@ -305,7 +306,7 @@ class _LocationFormScreenState extends ConsumerState<LocationFormScreen> {
                   child: Row(
                     children: [
                       Expanded(
-                        child: Text('Активен',
+                        child: Text(context.l10n.locationActiveToggle,
                             style: AppText.bodySm
                                 .copyWith(color: context.c.ink)),
                       ),
@@ -338,7 +339,7 @@ class _LocationFormScreenState extends ConsumerState<LocationFormScreen> {
                   width: double.infinity,
                   child: ElevatedButton(
                     onPressed: () => context.pop(),
-                    child: const Text('Сохранить'),
+                    child: Text(context.l10n.saveLocationButton),
                   ),
                 ),
                 if (widget.locationId != null) ...[
@@ -349,7 +350,7 @@ class _LocationFormScreenState extends ConsumerState<LocationFormScreen> {
                       onPressed: _showDeleteDialog,
                       icon: Icon(Icons.delete_outline,
                           size: 16, color: context.c.error),
-                      label: Text('Удалить салон',
+                      label: Text(context.l10n.deleteLocationButton,
                           style: AppText.bodySm
                               .copyWith(color: context.c.error)),
                     ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../../../../core/locale/l10n_extension.dart';
 import '../../../../theme/app_colors.dart';
 import '../../../../theme/app_metrics.dart';
 import '../../../../theme/app_text.dart';
@@ -12,33 +13,33 @@ import '../../domain/admin_provider.dart';
 enum _OrderStatus { pending, confirmed, ready, issued, cancelled }
 
 extension _OrderStatusExt on _OrderStatus {
-  String get label {
+  String label(BuildContext context) {
     switch (this) {
       case _OrderStatus.pending:
-        return 'Ожидает';
+        return context.l10n.orderStatusPending;
       case _OrderStatus.confirmed:
-        return 'Подтверждён';
+        return context.l10n.orderStatusConfirmed;
       case _OrderStatus.ready:
-        return 'Готов';
+        return context.l10n.orderStatusReady;
       case _OrderStatus.issued:
-        return 'Выдан';
+        return context.l10n.orderStatusIssued;
       case _OrderStatus.cancelled:
-        return 'Отменён';
+        return context.l10n.orderStatusCancelled;
     }
   }
 
-  String get filterLabel {
+  String filterLabel(BuildContext context) {
     switch (this) {
       case _OrderStatus.pending:
-        return 'Ожидают';
+        return context.l10n.filterLabelPending;
       case _OrderStatus.confirmed:
-        return 'Подтверждены';
+        return context.l10n.filterLabelConfirmed;
       case _OrderStatus.ready:
-        return 'Готовы';
+        return context.l10n.filterLabelReady;
       case _OrderStatus.issued:
-        return 'Выданы';
+        return context.l10n.filterLabelIssued;
       case _OrderStatus.cancelled:
-        return 'Отменены';
+        return context.l10n.filterLabelCancelled;
     }
   }
 
@@ -112,7 +113,7 @@ class _AdminOrdersScreenState extends ConsumerState<AdminOrdersScreen> {
         title: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text('ЗАКАЗЫ',
+            Text(context.l10n.adminOrdersTitle,
                 style: AppText.headingSm.copyWith(color: context.c.ink)),
             const SizedBox(width: AppSpace.space2),
             countBadge,
@@ -155,7 +156,7 @@ class _AdminOrdersScreenState extends ConsumerState<AdminOrdersScreen> {
                             isOn ? null : Border.all(color: context.c.line),
                       ),
                       child: Text(
-                        '${s.filterLabel}$count',
+                        '${s.filterLabel(context)}$count',
                         style: AppText.caption.copyWith(
                           color:
                               isOn ? context.c.inkInverse : context.c.ink,
@@ -183,7 +184,7 @@ class _AdminOrdersScreenState extends ConsumerState<AdminOrdersScreen> {
             Padding(
               padding:
                   const EdgeInsets.symmetric(vertical: AppSpace.space4),
-              child: Text('Нет заказов',
+              child: Text(context.l10n.noOrders,
                   style:
                       AppText.bodySm.copyWith(color: context.c.inkMuted)),
             )
@@ -239,7 +240,7 @@ class _OrderCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(AppRadius.radiusPill),
         border: Border.all(color: border),
       ),
-      child: Text(status.label, style: AppText.caption.copyWith(color: text)),
+      child: Text(status.label(context), style: AppText.caption.copyWith(color: text)),
     );
   }
 
@@ -346,7 +347,7 @@ class _OrderCard extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(
                           horizontal: AppSpace.space4),
                     ),
-                    child: const Text('Подтвердить'),
+                    child: Text(context.l10n.confirmOrderButton),
                   ),
                 ),
                 const SizedBox(width: AppSpace.space2),
@@ -363,7 +364,7 @@ class _OrderCard extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(
                           horizontal: AppSpace.space4),
                     ),
-                    child: const Text('Открыть'),
+                    child: Text(context.l10n.openOrderButton),
                   ),
                 ),
               ],

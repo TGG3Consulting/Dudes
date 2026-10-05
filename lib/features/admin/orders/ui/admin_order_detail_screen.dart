@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import '../../../../core/locale/l10n_extension.dart';
 import '../../../../theme/app_colors.dart';
 import '../../../../theme/app_metrics.dart';
 import '../../../../theme/app_text.dart';
@@ -10,16 +11,16 @@ import '../../domain/admin_provider.dart';
 enum _OStatus { pending, confirmed, ready, issued }
 
 extension _OStatusExt on _OStatus {
-  String get label {
+  String label(BuildContext context) {
     switch (this) {
       case _OStatus.pending:
-        return 'Ожидает';
+        return context.l10n.orderStatusPending;
       case _OStatus.confirmed:
-        return 'Подтверждён';
+        return context.l10n.orderStatusConfirmed;
       case _OStatus.ready:
-        return 'Готов';
+        return context.l10n.orderStatusReady;
       case _OStatus.issued:
-        return 'Выдан';
+        return context.l10n.orderStatusIssued;
     }
   }
 }
@@ -85,16 +86,16 @@ class _AdminOrderDetailScreenState
     }
   }
 
-  String _nextActionLabel(_OStatus status) {
+  String _nextActionLabel(BuildContext context, _OStatus status) {
     switch (status) {
       case _OStatus.pending:
-        return 'Подтвердить заказ';
+        return context.l10n.nextActionConfirmOrder;
       case _OStatus.confirmed:
-        return 'Готов к выдаче';
+        return context.l10n.nextActionReadyForPickup;
       case _OStatus.ready:
-        return 'Выдан клиенту';
+        return context.l10n.nextActionIssuedToClient;
       case _OStatus.issued:
-        return 'Выдан';
+        return context.l10n.nextActionAlreadyIssued;
     }
   }
 
@@ -102,17 +103,17 @@ class _AdminOrderDetailScreenState
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Отменить заказ?'),
-        content: const Text('Заказ будет отменён.'),
+        title: Text(ctx.l10n.cancelOrderDialogTitle),
+        content: Text(ctx.l10n.cancelOrderDialogContent),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(false),
-            child: const Text('Назад'),
+            child: Text(ctx.l10n.cancelOrderDialogBack),
           ),
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(true),
             style: TextButton.styleFrom(foregroundColor: ctx.c.error),
-            child: const Text('Отменить'),
+            child: Text(ctx.l10n.cancelOrderDialogConfirm),
           ),
         ],
       ),
@@ -151,7 +152,7 @@ class _AdminOrderDetailScreenState
         borderRadius: BorderRadius.circular(AppRadius.radiusPill),
         border: Border.all(color: border),
       ),
-      child: Text(status.label,
+      child: Text(status.label(context),
           style: AppText.caption.copyWith(color: text)),
     );
   }
@@ -184,7 +185,7 @@ class _AdminOrderDetailScreenState
         title: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text('ЗАКАЗ № ${widget.orderId}',
+            Text('${context.l10n.adminOrderDetailTitle} № ${widget.orderId}',
                 style: AppText.headingSm.copyWith(color: context.c.ink)),
             const SizedBox(width: AppSpace.space2),
             adminBadge,
@@ -282,7 +283,7 @@ class _AdminOrderDetailScreenState
                           child: Row(
                             children: [
                               Expanded(
-                                child: Text('Итого',
+                                child: Text(context.l10n.orderTotalLabel,
                                     style: AppText.bodySm
                                         .copyWith(color: context.c.ink)),
                               ),
@@ -313,11 +314,11 @@ class _AdminOrderDetailScreenState
                   ),
                   child: Column(
                     children: [
-                      _KVRow(label: 'Оплата', value: 'На месте'),
-                      _KVRow(label: 'Выдача', value: 'Пушкина 21'),
+                      _KVRow(label: context.l10n.paymentLabel, value: context.l10n.paymentValue),
+                      _KVRow(label: context.l10n.pickupLabel, value: 'Пушкина 21'),
                       if (order != null) ...[
                         _KVRow(
-                            label: 'Создан',
+                            label: context.l10n.createdLabel,
                             value:
                                 '${order.createdAt.day.toString().padLeft(2, '0')}.${order.createdAt.month.toString().padLeft(2, '0')} · ${order.createdAt.hour.toString().padLeft(2, '0')}:${order.createdAt.minute.toString().padLeft(2, '0')}'),
                         _KVRow(
@@ -325,7 +326,7 @@ class _AdminOrderDetailScreenState
                             value: order.note ?? '—',
                             isLast: true),
                       ] else ...[
-                        _KVRow(label: 'Создан', value: '—'),
+                        _KVRow(label: context.l10n.createdLabel, value: '—'),
                         _KVRow(
                             label: 'Комментарий', value: '—', isLast: true),
                       ],
@@ -335,7 +336,7 @@ class _AdminOrderDetailScreenState
                 const SizedBox(height: AppSpace.space4),
 
                 // Status chain
-                Text('СТАТУС',
+                Text(context.l10n.statusSectionHeader,
                     style:
                         AppText.caption.copyWith(color: context.c.inkMuted)),
                 const SizedBox(height: AppSpace.space2),
@@ -373,7 +374,7 @@ class _AdminOrderDetailScreenState
                       const SizedBox(width: AppSpace.space3),
                       Expanded(
                         child: Text(
-                          'На каждое изменение статуса клиенту уходит пуш на его языке.',
+                          context.l10n.pushNoteText,
                           style:
                               AppText.caption.copyWith(color: context.c.inkMuted),
                         ),
@@ -406,7 +407,7 @@ class _AdminOrderDetailScreenState
                       onPressed: _loading ? null : () => _confirmNext(currentStatus),
                       child: _loading
                           ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2))
-                          : Text(_nextActionLabel(currentStatus)),
+                          : Text(_nextActionLabel(context, currentStatus)),
                     ),
                   ),
                   const SizedBox(height: AppSpace.space2),
@@ -425,7 +426,7 @@ class _AdminOrderDetailScreenState
                         padding: const EdgeInsets.symmetric(
                             horizontal: AppSpace.space4),
                       ),
-                      child: const Text('Отменить заказ'),
+                      child: Text(context.l10n.cancelOrderButton),
                     ),
                   ),
                 ] else ...[

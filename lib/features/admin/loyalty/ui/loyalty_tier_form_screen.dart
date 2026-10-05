@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../../../../core/locale/l10n_extension.dart';
 import '../../../../theme/app_colors.dart';
 import '../../../../theme/app_metrics.dart';
 import '../../../../theme/app_text.dart';
@@ -60,7 +61,7 @@ class _LoyaltyTierFormScreenState
         title: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text('УРОВЕНЬ',
+            Text(context.l10n.loyaltyTierFormTitle,
                 style: AppText.headingSm.copyWith(color: context.c.ink)),
             const SizedBox(width: AppSpace.space2),
             adminBadge,
@@ -74,7 +75,7 @@ class _LoyaltyTierFormScreenState
               padding: const EdgeInsets.symmetric(
                   horizontal: AppSpace.space5, vertical: AppSpace.space4),
               children: [
-                Text('Название на трёх языках',
+                Text(context.l10n.tierNameThreeLanguagesLabel,
                     style:
                         AppText.caption.copyWith(color: context.c.inkMuted)),
                 const SizedBox(height: AppSpace.space3),
@@ -91,7 +92,7 @@ class _LoyaltyTierFormScreenState
                           label: 'Հայերեն', controller: _nameHyCtrl),
                       Container(height: 1, color: context.c.line),
                       _LangField(
-                          label: 'Русский', controller: _nameRuCtrl),
+                          label: context.l10n.tierNameRussianLabel, controller: _nameRuCtrl),
                       Container(height: 1, color: context.c.line),
                       _LangField(
                           label: 'English', controller: _nameEnCtrl, isLast: true),
@@ -100,7 +101,7 @@ class _LoyaltyTierFormScreenState
                 ),
                 const SizedBox(height: AppSpace.space4),
 
-                Text('Минимальный чек за месяц, ֏',
+                Text(context.l10n.tierMonthlyThresholdLabel,
                     style:
                         AppText.caption.copyWith(color: context.c.inkMuted)),
                 const SizedBox(height: AppSpace.space2),
@@ -127,7 +128,7 @@ class _LoyaltyTierFormScreenState
                     style: AppText.caption.copyWith(color: context.c.inkMuted)),
                 const SizedBox(height: AppSpace.space4),
 
-                Text('Процент начисления',
+                Text(context.l10n.tierBonusPercentLabel,
                     style:
                         AppText.caption.copyWith(color: context.c.inkMuted)),
                 const SizedBox(height: AppSpace.space3),
@@ -230,7 +231,7 @@ class _LoyaltyTierFormScreenState
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('Активен',
+                            Text(context.l10n.tierActiveLabel,
                                 style: AppText.bodySm
                                     .copyWith(color: context.c.ink)),
                             Text('Сейчас на уровне 187 клиентов',
@@ -292,7 +293,7 @@ class _LoyaltyTierFormScreenState
                   width: double.infinity,
                   child: ElevatedButton(
                     onPressed: () => context.pop(),
-                    child: const Text('Сохранить'),
+                    child: Text(context.l10n.saveTierButton),
                   ),
                 ),
                 if (widget.tierId != null) ...[
@@ -303,7 +304,7 @@ class _LoyaltyTierFormScreenState
                       onPressed: () {},
                       icon: Icon(Icons.delete_outline,
                           size: 16, color: context.c.error),
-                      label: Text('Удалить уровень',
+                      label: Text(context.l10n.deleteTierButton,
                           style: AppText.bodySm
                               .copyWith(color: context.c.error)),
                     ),

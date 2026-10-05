@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../../../../core/locale/l10n_extension.dart';
 import '../../../../theme/app_colors.dart';
 import '../../../../theme/app_metrics.dart';
 import '../../../../theme/app_text.dart';
@@ -66,13 +67,13 @@ class _AppSettingsScreenState extends ConsumerState<AppSettingsScreen> {
       ref.invalidate(appSettingsProvider);
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Настройки сохранены')),
+          SnackBar(content: Text(context.l10n.settingsSavedSnackbar)),
         );
       }
     } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Ошибка сохранения')),
+          SnackBar(content: Text(context.l10n.settingsSaveErrorSnackbar)),
         );
       }
     } finally {
@@ -113,7 +114,7 @@ class _AppSettingsScreenState extends ConsumerState<AppSettingsScreen> {
         title: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text('НАСТРОЙКИ',
+            Text(context.l10n.adminSettingsTitle,
                 style: AppText.headingSm.copyWith(color: context.c.ink)),
             const SizedBox(width: AppSpace.space2),
             adminBadge,
@@ -128,7 +129,7 @@ class _AppSettingsScreenState extends ConsumerState<AppSettingsScreen> {
                   horizontal: AppSpace.space5, vertical: AppSpace.space4),
               children: [
                 // Bonus section
-                _SectionHeader(label: 'Бонусы'),
+                _SectionHeader(label: context.l10n.settingsSectionBonuses),
                 const SizedBox(height: AppSpace.space2),
                 Container(
                   decoration: BoxDecoration(
@@ -154,7 +155,7 @@ class _AppSettingsScreenState extends ConsumerState<AppSettingsScreen> {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text('Курс балла',
+                                  Text(context.l10n.bonusRateLabel,
                                       style: AppText.bodySm
                                           .copyWith(color: context.c.ink)),
                                   Text('Справочно, меняется в коде',
@@ -171,7 +172,7 @@ class _AppSettingsScreenState extends ConsumerState<AppSettingsScreen> {
                       ),
                       // Max spend
                       _SettingsRow(
-                        label: 'Максимум от чека',
+                        label: context.l10n.maxBonusSpendLabel,
                         sub: 'Сколько можно списать за визит',
                         value: '${_maxSpendCtrl.text}%',
                         onTap: () {},
@@ -200,7 +201,7 @@ class _AppSettingsScreenState extends ConsumerState<AppSettingsScreen> {
                 const SizedBox(height: AppSpace.space4),
 
                 // Booking section
-                _SectionHeader(label: 'Запись'),
+                _SectionHeader(label: context.l10n.settingsSectionBooking),
                 const SizedBox(height: AppSpace.space2),
                 Container(
                   decoration: BoxDecoration(
@@ -214,7 +215,7 @@ class _AppSettingsScreenState extends ConsumerState<AppSettingsScreen> {
                     child: Row(
                       children: [
                         Expanded(
-                          child: Text('Отмена/перенос не позже чем за',
+                          child: Text(context.l10n.cancelDeadlineLabel,
                               style: AppText.bodySm.copyWith(color: context.c.ink)),
                         ),
                         SizedBox(
@@ -235,7 +236,7 @@ class _AppSettingsScreenState extends ConsumerState<AppSettingsScreen> {
                 const SizedBox(height: AppSpace.space4),
 
                 // Quiet hours
-                _SectionHeader(label: 'Тихие часы'),
+                _SectionHeader(label: context.l10n.settingsSectionQuietHours),
                 const SizedBox(height: AppSpace.space2),
                 Container(
                   decoration: BoxDecoration(
@@ -244,7 +245,7 @@ class _AppSettingsScreenState extends ConsumerState<AppSettingsScreen> {
                     border: Border.all(color: context.c.line),
                   ),
                   child: _SettingsRow(
-                    label: 'Пуши сдвигаются на утро',
+                    label: context.l10n.quietHoursPushNote,
                     value: '${_quietStartCtrl.text}–${_quietEndCtrl.text}',
                     onTap: () {},
                     isLast: true,
@@ -253,7 +254,7 @@ class _AppSettingsScreenState extends ConsumerState<AppSettingsScreen> {
                 const SizedBox(height: AppSpace.space4),
 
                 // Documents
-                _SectionHeader(label: 'Документы'),
+                _SectionHeader(label: context.l10n.settingsSectionDocuments),
                 const SizedBox(height: AppSpace.space2),
                 Container(
                   decoration: BoxDecoration(
@@ -263,12 +264,12 @@ class _AppSettingsScreenState extends ConsumerState<AppSettingsScreen> {
                   ),
                   child: Column(
                     children: [
-                      _NavRow(label: 'Политика конфиденциальности'),
+                      _NavRow(label: context.l10n.privacyPolicyNavLabel),
                       Container(height: 1, color: context.c.line),
-                      _NavRow(label: 'Условия использования'),
+                      _NavRow(label: context.l10n.termsOfUseNavLabel),
                       Container(height: 1, color: context.c.line),
                       _NavRow(
-                          label: 'Правила бонусной программы', isLast: true),
+                          label: context.l10n.bonusProgramRulesNavLabel, isLast: true),
                     ],
                   ),
                 ),
@@ -286,7 +287,7 @@ class _AppSettingsScreenState extends ConsumerState<AppSettingsScreen> {
                     children: [
                       Row(
                         children: [
-                          Text('Версия приложения',
+                          Text(context.l10n.appVersionLabel,
                               style: AppText.caption
                                   .copyWith(color: context.c.inkMuted)),
                           const Spacer(),
@@ -301,7 +302,7 @@ class _AppSettingsScreenState extends ConsumerState<AppSettingsScreen> {
                           Icon(Icons.check_circle_outline,
                               size: 16, color: context.c.success),
                           const SizedBox(width: AppSpace.space2),
-                          Text('Altegio подключено',
+                          Text(context.l10n.altegioConnectedStatus,
                               style: AppText.caption
                                   .copyWith(color: context.c.inkMuted)),
                         ],
@@ -312,7 +313,7 @@ class _AppSettingsScreenState extends ConsumerState<AppSettingsScreen> {
                           Icon(Icons.check_circle_outline,
                               size: 16, color: context.c.success),
                           const SizedBox(width: AppSpace.space2),
-                          Text('Пуши работают',
+                          Text(context.l10n.pushesWorkingStatus,
                               style: AppText.caption
                                   .copyWith(color: context.c.inkMuted)),
                         ],
@@ -340,7 +341,7 @@ class _AppSettingsScreenState extends ConsumerState<AppSettingsScreen> {
                 onPressed: _saving ? null : _save,
                 child: _saving
                     ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2))
-                    : const Text('Сохранить'),
+                    : Text(context.l10n.saveSettingsButton),
               ),
             ),
           ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../../../../core/locale/l10n_extension.dart';
 import '../../../../theme/app_colors.dart';
 import '../../../../theme/app_metrics.dart';
 import '../../../../theme/app_text.dart';
@@ -34,7 +35,7 @@ class LoyaltyTiersAdminScreen extends ConsumerWidget {
         title: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text('УРОВНИ',
+            Text(context.l10n.loyaltyTiersAdminTitle,
                 style: AppText.headingSm.copyWith(color: context.c.ink)),
             const SizedBox(width: AppSpace.space2),
             adminBadge,
@@ -149,7 +150,7 @@ class LoyaltyTiersAdminScreen extends ConsumerWidget {
               child: ElevatedButton.icon(
                 onPressed: () => context.push('/admin/loyalty/tiers/new'),
                 icon: const Icon(Icons.add),
-                label: const Text('Добавить уровень'),
+                label: Text(context.l10n.addLoyaltyTierButton),
               ),
             ),
           ),

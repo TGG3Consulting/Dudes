@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../../../../core/locale/l10n_extension.dart';
 import '../../../../theme/app_colors.dart';
 import '../../../../theme/app_metrics.dart';
 import '../../../../theme/app_text.dart';
@@ -69,7 +70,7 @@ class _ReminderFormScreenState extends ConsumerState<ReminderFormScreen> {
         title: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text('НАПОМИНАНИЕ',
+            Text(context.l10n.reminderFormTitle,
                 style: AppText.headingSm.copyWith(color: context.c.ink)),
             const SizedBox(width: AppSpace.space2),
             adminBadge,
@@ -83,7 +84,7 @@ class _ReminderFormScreenState extends ConsumerState<ReminderFormScreen> {
               padding: const EdgeInsets.symmetric(
                   horizontal: AppSpace.space5, vertical: AppSpace.space4),
               children: [
-                Text('За сколько до записи',
+                Text(context.l10n.offsetBeforeBookingLabel,
                     style: AppText.caption
                         .copyWith(color: context.c.inkMuted)),
                 const SizedBox(height: AppSpace.space3),
@@ -99,14 +100,14 @@ class _ReminderFormScreenState extends ConsumerState<ReminderFormScreen> {
                   child: Row(
                     children: [
                       _OffsetCol(
-                          label: 'Дней',
+                          label: context.l10n.offsetDaysLabel,
                           value: _days,
                           onDec: () =>
                               setState(() => _days = (_days - 1).clamp(0, 30)),
                           onInc: () => setState(() => _days++)),
                       const SizedBox(width: AppSpace.space2),
                       _OffsetCol(
-                          label: 'Часов',
+                          label: context.l10n.offsetHoursLabel,
                           value: _hours,
                           onDec: () => setState(
                               () => _hours = (_hours - 1).clamp(0, 23)),
@@ -114,7 +115,7 @@ class _ReminderFormScreenState extends ConsumerState<ReminderFormScreen> {
                               () => _hours = (_hours + 1).clamp(0, 23))),
                       const SizedBox(width: AppSpace.space2),
                       _OffsetCol(
-                          label: 'Минут',
+                          label: context.l10n.offsetMinutesLabel,
                           value: _minutes,
                           onDec: () => setState(
                               () => _minutes = (_minutes - 15).clamp(0, 59)),
@@ -189,7 +190,7 @@ class _ReminderFormScreenState extends ConsumerState<ReminderFormScreen> {
                 Row(
                   children: [
                     Expanded(
-                        child: Text('Заголовок',
+                        child: Text(context.l10n.reminderTitleFieldLabel,
                             style: AppText.caption
                                 .copyWith(color: context.c.inkMuted))),
                     Text('${_titleCtrl.text.length} / 40',
@@ -224,7 +225,7 @@ class _ReminderFormScreenState extends ConsumerState<ReminderFormScreen> {
                 Row(
                   children: [
                     Expanded(
-                        child: Text('Текст',
+                        child: Text(context.l10n.reminderBodyFieldLabel,
                             style: AppText.caption
                                 .copyWith(color: context.c.inkMuted))),
                     Text('${_bodyCtrl.text.length} / 60',
@@ -292,7 +293,7 @@ class _ReminderFormScreenState extends ConsumerState<ReminderFormScreen> {
                 const SizedBox(height: AppSpace.space4),
 
                 // Preview card
-                Text('Как придёт',
+                Text(context.l10n.reminderPreviewLabel,
                     style: AppText.caption
                         .copyWith(color: context.c.inkMuted)),
                 const SizedBox(height: AppSpace.space2),
@@ -337,11 +338,11 @@ class _ReminderFormScreenState extends ConsumerState<ReminderFormScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('Активно',
+                            Text(context.l10n.reminderActiveLabel,
                                 style: AppText.bodySm
                                     .copyWith(color: context.c.ink)),
                             Text(
-                                'Выключенное не уходит, но сохраняется',
+                                context.l10n.reminderActiveSubLabel,
                                 style: AppText.caption
                                     .copyWith(color: context.c.inkMuted)),
                           ],
@@ -376,7 +377,7 @@ class _ReminderFormScreenState extends ConsumerState<ReminderFormScreen> {
                   width: double.infinity,
                   child: ElevatedButton(
                     onPressed: () => context.pop(),
-                    child: const Text('Сохранить'),
+                    child: Text(context.l10n.saveReminderButton),
                   ),
                 ),
                 if (widget.reminderId != null) ...[
@@ -387,7 +388,7 @@ class _ReminderFormScreenState extends ConsumerState<ReminderFormScreen> {
                       onPressed: () {},
                       icon: Icon(Icons.delete_outline,
                           size: 16, color: context.c.error),
-                      label: Text('Удалить напоминание',
+                      label: Text(context.l10n.deleteReminderButton,
                           style: AppText.bodySm
                               .copyWith(color: context.c.error)),
                     ),

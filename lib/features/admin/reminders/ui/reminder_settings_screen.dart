@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../../../../core/locale/l10n_extension.dart';
 import '../../../../theme/app_colors.dart';
 import '../../../../theme/app_metrics.dart';
 import '../../../../theme/app_text.dart';
@@ -61,7 +62,7 @@ class ReminderSettingsScreen extends ConsumerWidget {
         title: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text('НАПОМИНАНИЯ',
+            Text(context.l10n.remindersTitle,
                 style: AppText.headingSm.copyWith(color: context.c.ink)),
             const SizedBox(width: AppSpace.space2),
             adminBadge,
@@ -76,7 +77,7 @@ class ReminderSettingsScreen extends ConsumerWidget {
                   horizontal: AppSpace.space5, vertical: AppSpace.space4),
               children: [
                 Text(
-                  'Уходят всем, у кого есть предстоящая запись. Порядок — от дальнего к ближнему, он считается сам.',
+                  context.l10n.remindersDescriptionNote,
                   style: AppText.caption.copyWith(color: context.c.inkMuted),
                 ),
                 const SizedBox(height: AppSpace.space3),
@@ -119,7 +120,7 @@ class ReminderSettingsScreen extends ConsumerWidget {
                                               border: Border.all(
                                                   color: context.c.line),
                                             ),
-                                            child: Text('выкл',
+                                            child: Text(context.l10n.reminderDisabledBadge,
                                                 style: AppText.caption.copyWith(
                                                     color:
                                                         context.c.inkMuted)),
@@ -188,7 +189,7 @@ class ReminderSettingsScreen extends ConsumerWidget {
               child: ElevatedButton.icon(
                 onPressed: () => context.push('/admin/reminders/new'),
                 icon: const Icon(Icons.add),
-                label: const Text('Добавить напоминание'),
+                label: Text(context.l10n.addReminderButton),
               ),
             ),
           ),
