@@ -1,0 +1,30 @@
+const corsHeaders = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+};
+
+Deno.serve(async (req) => {
+  if (req.method === 'OPTIONS') {
+    return new Response('ok', { headers: corsHeaders });
+  }
+
+  const url = new URL(req.url);
+  const companyId = url.searchParams.get('company_id') ?? Deno.env.get('ALTEGIO_COMPANY_ID');
+  const partnerToken = Deno.env.get('ALTEGIO_PARTNER_TOKEN');
+
+  const res = await fetch(
+    `https://api.alteg.io/api/v1/book_services/${companyId}`,
+    {
+      headers: {
+        Authorization: `Bearer ${partnerToken}`,
+        Accept: 'application/json',
+      },
+    }
+  );
+
+  const data = await res.json();
+  return new Response(JSON.stringify(data), {
+    headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+    status: res.status,
+  });
+});
