@@ -103,7 +103,7 @@ class _OrderTile extends StatelessWidget {
               Row(
                 children: [
                   Expanded(
-                    child: Text('Заказ #${order.id.substring(0, 8).toUpperCase()}',
+                    child: Text(context.l10n.orderNumberPrefix(order.id.substring(0, 8).toUpperCase()),
                         style: AppText.bodyMd.copyWith(fontWeight: FontWeight.w700)),
                   ),
                   _StatusChip(status: order.status),
@@ -135,8 +135,13 @@ class _StatusChip extends StatelessWidget {
       'cancelled' => (context.c.errorWash, context.c.error),
       _ => (context.c.statusPendingWash, context.c.statusPending),
     };
-    final label =
-        Order(id: '', status: status, total: 0, createdAt: DateTime.now()).statusLabel;
+    final label = switch (status) {
+      'confirmed' => context.l10n.orderStatusConfirmed,
+      'shipped' => context.l10n.orderStatusShipped,
+      'delivered' => context.l10n.orderStatusDelivered,
+      'cancelled' => context.l10n.orderStatusCancelled,
+      _ => context.l10n.orderStatusPending,
+    };
 
     return Container(
       padding: const EdgeInsets.symmetric(

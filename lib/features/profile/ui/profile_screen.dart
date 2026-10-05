@@ -240,7 +240,9 @@ class ProfileScreen extends ConsumerWidget {
                                 BorderRadius.circular(AppRadius.radiusPill),
                           ),
                           child: Text(
-                            '$readyOrdersCount готов${readyOrdersCount > 1 ? 'ы' : ''}',
+                            readyOrdersCount == 1
+                                ? context.l10n.ordersReadyBadge1
+                                : context.l10n.ordersReadyBadgeN(readyOrdersCount),
                             style: AppText.caption
                                 .copyWith(color: context.c.success),
                           ),
@@ -259,7 +261,7 @@ class ProfileScreen extends ConsumerWidget {
                   onTap: () => context.push('/locations'),
                   line: context.c.line,
                   trailing: Text(
-                    'Пушкина',
+                    context.l10n.salonShortName,
                     style: AppText.bodySm.copyWith(color: context.c.inkMuted),
                   ),
                 ),

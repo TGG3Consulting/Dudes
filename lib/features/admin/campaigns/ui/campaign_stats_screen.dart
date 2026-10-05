@@ -26,7 +26,7 @@ class CampaignStatsScreen extends ConsumerWidget {
         borderRadius: BorderRadius.circular(AppRadius.radiusPill),
         border: Border.all(color: context.c.accent),
       ),
-      child: Text('Admin',
+      child: Text(context.l10n.adminBadgeLabel,
           style: AppText.caption.copyWith(color: context.c.accent)),
     );
 
@@ -61,10 +61,10 @@ class CampaignStatsScreen extends ConsumerWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Вернись к своему мастеру',
+                      Text(context.l10n.campaignDemoTitle,
                           style: AppText.bodyMd.copyWith(color: context.c.ink)),
                       const SizedBox(height: 2),
-                      Text('Отправлена 24 мая в 11:00',
+                      Text(context.l10n.campaignSentAt('24 мая в 11:00'),
                           style: AppText.caption
                               .copyWith(color: context.c.inkMuted)),
                     ],
@@ -104,7 +104,7 @@ class CampaignStatsScreen extends ConsumerWidget {
                 ),
                 const SizedBox(height: AppSpace.space4),
 
-                Text('Аудитория при отправке',
+                Text(context.l10n.campaignAudienceAtSendLabel,
                     style: AppText.caption
                         .copyWith(color: context.c.inkMuted)),
                 const SizedBox(height: AppSpace.space2),
@@ -116,16 +116,16 @@ class CampaignStatsScreen extends ConsumerWidget {
                     border: Border.all(color: context.c.line),
                   ),
                   child: Column(
-                    children: const [
-                      _KVRow(label: 'Не приходил', value: '45 дн'),
-                      _KVRow(label: 'Визитов от', value: '2'),
-                      _KVRow(label: 'Язык', value: 'РУС · ՀԱՅ', isLast: true),
+                    children: [
+                      _KVRow(label: context.l10n.filterLabelNotVisited, value: '45 дн'),
+                      _KVRow(label: context.l10n.filterLabelVisitsFrom, value: '2'),
+                      _KVRow(label: context.l10n.filterLabelLanguage, value: 'РУС · ՀԱՅ', isLast: true),
                     ],
                   ),
                 ),
                 const SizedBox(height: AppSpace.space4),
 
-                Text('Тексты',
+                Text(context.l10n.campaignTextsLabel,
                     style: AppText.caption
                         .copyWith(color: context.c.inkMuted)),
                 const SizedBox(height: AppSpace.space2),

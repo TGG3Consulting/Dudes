@@ -21,27 +21,16 @@ class _CreateCampaignScreenState extends ConsumerState<CreateCampaignScreen> {
   int _step = 0;
   int _langIdx = 1;
 
-  final _nameCtrl =
-      TextEditingController(text: 'Борода −20% до 15 июня');
-  final _titleCtrl =
-      TextEditingController(text: 'Борода со скидкой 20%');
-  final _bodyCtrl = TextEditingController(
-      text: 'Будни до 15:00, запись в приложении. До 15 июня');
+  final _nameCtrl = TextEditingController();
+  final _titleCtrl = TextEditingController();
+  final _bodyCtrl = TextEditingController();
 
   bool _scheduleEnabled = true;
-  String _scheduleDate = '6 июня';
+  String _scheduleDate = '';
   String _scheduleTime = '11:00';
 
   static const _langs = ['ՀԱՅ', 'РУС', 'ENG'];
 
-  static const _audienceFilters = [
-    _Filter(label: 'Язык приложения', value: 'ՀԱՅ · РУС'),
-    _Filter(label: 'Уровень лояльности', value: 'Свой, Красавчик, VIP'),
-    _Filter(label: 'Баланс бонусов', value: 'от 500 до ∞'),
-    _Filter(label: 'Визитов всего', value: 'от 3'),
-    _Filter(label: 'Возраст', value: '18–45'),
-    _Filter(label: 'Не приходил дольше', value: '60 дн'),
-  ];
 
   @override
   void dispose() {
@@ -55,6 +44,14 @@ class _CreateCampaignScreenState extends ConsumerState<CreateCampaignScreen> {
   Widget build(BuildContext context) {
     final clientsAsync = ref.watch(adminClientsProvider);
     final totalClients = clientsAsync.valueOrNull?.length ?? 0;
+    final audienceFilters = [
+      _Filter(label: context.l10n.filterLangApp, value: 'ՀԱՅ · РУС'),
+      _Filter(label: context.l10n.filterLoyaltyLevel, value: 'Свой, Красавчик, VIP'),
+      _Filter(label: context.l10n.filterBonusBalance, value: 'от 500 до ∞'),
+      _Filter(label: context.l10n.filterTotalVisits, value: 'от 3'),
+      _Filter(label: context.l10n.filterAge, value: '18–45'),
+      _Filter(label: context.l10n.filterNotVisitedFor, value: '60 дн'),
+    ];
 
     final adminBadge = Container(
       padding: const EdgeInsets.symmetric(
@@ -64,7 +61,7 @@ class _CreateCampaignScreenState extends ConsumerState<CreateCampaignScreen> {
         borderRadius: BorderRadius.circular(AppRadius.radiusPill),
         border: Border.all(color: context.c.accent),
       ),
-      child: Text('Admin',
+      child: Text(context.l10n.adminBadgeLabel,
           style: AppText.caption.copyWith(color: context.c.accent)),
     );
 
@@ -89,7 +86,7 @@ class _CreateCampaignScreenState extends ConsumerState<CreateCampaignScreen> {
                 horizontal: AppSpace.space5, vertical: AppSpace.space3),
             child: Row(
               children: [
-                Text('Шаг ${_step + 1} из 2',
+                Text(context.l10n.campaignStepIndicator(_step + 1),
                     style:
                         AppText.caption.copyWith(color: context.c.inkMuted)),
                 const SizedBox(width: AppSpace.space3),
@@ -117,7 +114,7 @@ class _CreateCampaignScreenState extends ConsumerState<CreateCampaignScreen> {
             ),
           ),
           Expanded(
-            child: _step == 0 ? _buildStep1(context) : _buildStep2(context),
+            child: _step == 0 ? _buildStep1(context) : _buildStep2(context, audienceFilters),
           ),
           _buildDock(context),
         ],
@@ -133,7 +130,7 @@ class _CreateCampaignScreenState extends ConsumerState<CreateCampaignScreen> {
       padding: const EdgeInsets.symmetric(
           horizontal: AppSpace.space5, vertical: AppSpace.space4),
       children: [
-        Text('Шаг 1 из 2 · Текст',
+        Text(context.l10n.campaignStep1Header,
             style: AppText.caption.copyWith(color: context.c.inkMuted)),
         const SizedBox(height: AppSpace.space4),
 
@@ -314,7 +311,7 @@ class _CreateCampaignScreenState extends ConsumerState<CreateCampaignScreen> {
               const SizedBox(width: AppSpace.space3),
               Expanded(
                 child: Text(
-                  'Без английского рассылка уйдёт только тем, у кого ՀԱՅ или РУС',
+                  context.l10n.campaignNoEngWarning,
                   style: AppText.caption.copyWith(color: context.c.inkMuted),
                 ),
               ),
@@ -325,12 +322,12 @@ class _CreateCampaignScreenState extends ConsumerState<CreateCampaignScreen> {
     );
   }
 
-  Widget _buildStep2(BuildContext context) {
+  Widget _buildStep2(BuildContext context, List<_Filter> audienceFilters) {
     return ListView(
       padding: const EdgeInsets.symmetric(
           horizontal: AppSpace.space5, vertical: AppSpace.space4),
       children: [
-        Text('Шаг 2 из 2 · Аудитория',
+        Text(context.l10n.campaignStep2Header,
             style: AppText.caption.copyWith(color: context.c.inkMuted)),
         const SizedBox(height: AppSpace.space4),
 
@@ -365,7 +362,7 @@ class _CreateCampaignScreenState extends ConsumerState<CreateCampaignScreen> {
         const SizedBox(height: AppSpace.space3),
 
         // Filters
-        ..._audienceFilters.map((f) => Padding(
+        ...audienceFilters.map((f) => Padding(
               padding: const EdgeInsets.only(bottom: AppSpace.space2),
               child: Container(
                 padding: const EdgeInsets.symmetric(
@@ -406,7 +403,7 @@ class _CreateCampaignScreenState extends ConsumerState<CreateCampaignScreen> {
               const SizedBox(width: AppSpace.space3),
               Expanded(
                 child: Text(
-                  'Получателей: пуши разрешены у 128 из 154',
+                  context.l10n.campaignRecipientsInfo,
                   style:
                       AppText.bodySm.copyWith(color: context.c.accent),
                 ),
@@ -454,7 +451,7 @@ class _CreateCampaignScreenState extends ConsumerState<CreateCampaignScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('Дата',
+                            Text(context.l10n.scheduleDateLabel,
                                 style: AppText.caption
                                     .copyWith(color: context.c.inkMuted)),
                             Text(_scheduleDate,
@@ -467,7 +464,7 @@ class _CreateCampaignScreenState extends ConsumerState<CreateCampaignScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('Время',
+                            Text(context.l10n.scheduleTimeLabel,
                                 style: AppText.caption
                                     .copyWith(color: context.c.inkMuted)),
                             Text(_scheduleTime,
@@ -534,7 +531,7 @@ class _CreateCampaignScreenState extends ConsumerState<CreateCampaignScreen> {
                 }
               },
               child: Text(
-                  _step == 0 ? context.l10n.selectAudienceButton : 'Запланировать на 6 июня'),
+                  _step == 0 ? context.l10n.selectAudienceButton : context.l10n.scheduleCampaignButton),
             ),
           ),
           const SizedBox(height: AppSpace.space2),

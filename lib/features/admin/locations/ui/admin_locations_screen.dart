@@ -25,7 +25,7 @@ class AdminLocationsScreen extends ConsumerWidget {
         borderRadius: BorderRadius.circular(AppRadius.radiusPill),
         border: Border.all(color: context.c.accent),
       ),
-      child: Text('Admin',
+      child: Text(context.l10n.adminBadgeLabel,
           style: AppText.caption.copyWith(color: context.c.accent)),
     );
 
@@ -172,7 +172,7 @@ class AdminLocationsScreen extends ConsumerWidget {
                         const SizedBox(width: AppSpace.space3),
                         Expanded(
                           child: Text(
-                            'У «Арабкира» не указан Altegio ID — расписание и записи для него не загрузятся.',
+                            context.l10n.locationMissingAltegioIdWarning('Арабкира'),
                             style: AppText.caption
                                 .copyWith(color: context.c.error),
                           ),

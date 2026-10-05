@@ -57,7 +57,7 @@ class _LocationFormScreenState extends ConsumerState<LocationFormScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              '${_nameCtrl.text}. Записи и заказы останутся в истории, но новые сделать будет нельзя.',
+              ctx.l10n.locationDeleteConfirmContent(_nameCtrl.text),
               style: AppText.bodySm.copyWith(color: ctx.c.inkMuted),
             ),
             const SizedBox(height: AppSpace.space3),
@@ -77,7 +77,7 @@ class _LocationFormScreenState extends ConsumerState<LocationFormScreen> {
                   const SizedBox(width: AppSpace.space2),
                   Expanded(
                     child: Text(
-                      'Сейчас 3 активных заказа на самовывоз — сначала закройте их',
+                      ctx.l10n.locationActiveOrdersWarning(3),
                       style: AppText.caption
                           .copyWith(color: ctx.c.error),
                     ),
@@ -118,7 +118,7 @@ class _LocationFormScreenState extends ConsumerState<LocationFormScreen> {
         borderRadius: BorderRadius.circular(AppRadius.radiusPill),
         border: Border.all(color: context.c.accent),
       ),
-      child: Text('Admin',
+      child: Text(context.l10n.adminBadgeLabel,
           style: AppText.caption.copyWith(color: context.c.accent)),
     );
 
@@ -196,7 +196,7 @@ class _LocationFormScreenState extends ConsumerState<LocationFormScreen> {
                   padding: const EdgeInsets.symmetric(
                       horizontal: AppSpace.space2),
                   child: Text(
-                    'Из него тянутся услуги, мастера и свободные слоты',
+                    context.l10n.altegioIdFieldHint,
                     style: AppText.caption
                         .copyWith(color: context.c.inkMuted),
                   ),

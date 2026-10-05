@@ -25,33 +25,33 @@ class ReminderSettingsScreen extends ConsumerWidget {
         borderRadius: BorderRadius.circular(AppRadius.radiusPill),
         border: Border.all(color: context.c.accent),
       ),
-      child: Text('Admin',
+      child: Text(context.l10n.adminBadgeLabel,
           style: AppText.caption.copyWith(color: context.c.accent)),
     );
 
-    const reminders = [
+    final reminders = [
       _Reminder(
-        offset: 'За 1 день',
-        preview: 'Завтра в 14:30 ждём у Ашота',
-        sendsAt: 'уйдёт 4 июня в 14:30',
+        offset: context.l10n.reminderOffset1,
+        preview: context.l10n.reminderPreview1,
+        sendsAt: context.l10n.reminderSendsAt1,
         enabled: true,
       ),
       _Reminder(
-        offset: 'За 3 часа',
-        preview: 'Сегодня в 14:30, Пушкина 21',
-        sendsAt: 'уйдёт 5 июня в 11:30',
+        offset: context.l10n.reminderOffset2,
+        preview: context.l10n.reminderPreview2,
+        sendsAt: context.l10n.reminderSendsAt2,
         enabled: true,
       ),
       _Reminder(
-        offset: 'За 30 минут',
-        preview: 'Выходите, Ашот готовит кресло',
-        sendsAt: 'уйдёт 5 июня в 14:00',
+        offset: context.l10n.reminderOffset3,
+        preview: context.l10n.reminderPreview3,
+        sendsAt: context.l10n.reminderSendsAt3,
         enabled: true,
       ),
       _Reminder(
-        offset: 'За 15 минут',
-        preview: 'Мы готовы, ждём вас',
-        sendsAt: 'выключено',
+        offset: context.l10n.reminderOffset4,
+        preview: context.l10n.reminderPreview4,
+        sendsAt: context.l10n.reminderSendsAt4,
         enabled: false,
       ),
     ];
@@ -162,7 +162,7 @@ class ReminderSettingsScreen extends ConsumerWidget {
                       const SizedBox(width: AppSpace.space3),
                       Expanded(
                         child: Text(
-                          'Напоминание, попавшее в тихие часы, уйдёт в 10:00. Если до визита меньше часа — не уйдёт совсем.',
+                          context.l10n.reminderQuietHoursNote,
                           style: AppText.caption
                               .copyWith(color: context.c.inkMuted),
                         ),

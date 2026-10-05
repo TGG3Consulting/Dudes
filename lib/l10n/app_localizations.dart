@@ -3081,6 +3081,1014 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Сохранить'**
   String get saveSettingsButton;
+
+  /// No description provided for @adminBadgeLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Admin'**
+  String get adminBadgeLabel;
+
+  /// No description provided for @defaultClientName.
+  ///
+  /// In ru, this message translates to:
+  /// **'Клиент'**
+  String get defaultClientName;
+
+  /// No description provided for @errorWithDetails.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ошибка: {details}'**
+  String errorWithDetails(Object details);
+
+  /// No description provided for @underConstruction.
+  ///
+  /// In ru, this message translates to:
+  /// **'В разработке'**
+  String get underConstruction;
+
+  /// No description provided for @greetingHello.
+  ///
+  /// In ru, this message translates to:
+  /// **'ПРИВЕТ, {name}'**
+  String greetingHello(Object name);
+
+  /// No description provided for @loyaltyProgressText.
+  ///
+  /// In ru, this message translates to:
+  /// **'{visitCount} из {to} визитов до «{tier}»'**
+  String loyaltyProgressText(Object visitCount, Object to, Object tier);
+
+  /// No description provided for @promoCard1Title.
+  ///
+  /// In ru, this message translates to:
+  /// **'Борода −20%'**
+  String get promoCard1Title;
+
+  /// No description provided for @promoCard1Subtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Будни до 15:00'**
+  String get promoCard1Subtitle;
+
+  /// No description provided for @promoCard2Title.
+  ///
+  /// In ru, this message translates to:
+  /// **'Помада в подарок'**
+  String get promoCard2Title;
+
+  /// No description provided for @promoCard2Subtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'От 15 000 ֏'**
+  String get promoCard2Subtitle;
+
+  /// No description provided for @salonShortName.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пушкина'**
+  String get salonShortName;
+
+  /// No description provided for @salonFullName.
+  ///
+  /// In ru, this message translates to:
+  /// **'Dude\'s на Пушкина'**
+  String get salonFullName;
+
+  /// No description provided for @salonAddressShort.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пушкина 21'**
+  String get salonAddressShort;
+
+  /// No description provided for @selectServiceFirst.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сначала выберите услугу'**
+  String get selectServiceFirst;
+
+  /// No description provided for @step1Subtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Шаг 1 из 3 · Dude\'s на Пушкина'**
+  String get step1Subtitle;
+
+  /// No description provided for @step2SubtitleTemplate.
+  ///
+  /// In ru, this message translates to:
+  /// **'Шаг 2 из 3 · {service}, {duration} мин'**
+  String step2SubtitleTemplate(Object service, Object duration);
+
+  /// No description provided for @step3SubtitleTemplate.
+  ///
+  /// In ru, this message translates to:
+  /// **'Шаг 3 из 3 · {staffName}'**
+  String step3SubtitleTemplate(Object staffName);
+
+  /// No description provided for @step3SubtitleAnyStaff.
+  ///
+  /// In ru, this message translates to:
+  /// **'Шаг 3 из 3 · Любой мастер'**
+  String get step3SubtitleAnyStaff;
+
+  /// No description provided for @anyAvailableStaff.
+  ///
+  /// In ru, this message translates to:
+  /// **'Любой свободный мастер'**
+  String get anyAvailableStaff;
+
+  /// No description provided for @anyStaffSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Подберём по времени — обычно быстрее'**
+  String get anyStaffSubtitle;
+
+  /// No description provided for @anyStaff.
+  ///
+  /// In ru, this message translates to:
+  /// **'Любой мастер'**
+  String get anyStaff;
+
+  /// No description provided for @nextAvailableSlot.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ближайшее окно {slot}'**
+  String nextAvailableSlot(Object slot);
+
+  /// No description provided for @slotsLoadError.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не удалось загрузить время'**
+  String get slotsLoadError;
+
+  /// No description provided for @noSlotsForDay.
+  ///
+  /// In ru, this message translates to:
+  /// **'На этот день нет свободного времени'**
+  String get noSlotsForDay;
+
+  /// No description provided for @periodMorning.
+  ///
+  /// In ru, this message translates to:
+  /// **'Утро'**
+  String get periodMorning;
+
+  /// No description provided for @periodDay.
+  ///
+  /// In ru, this message translates to:
+  /// **'День'**
+  String get periodDay;
+
+  /// No description provided for @periodEvening.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вечер'**
+  String get periodEvening;
+
+  /// No description provided for @slotAvailable.
+  ///
+  /// In ru, this message translates to:
+  /// **'свободно'**
+  String get slotAvailable;
+
+  /// No description provided for @slotOccupied.
+  ///
+  /// In ru, this message translates to:
+  /// **'занято'**
+  String get slotOccupied;
+
+  /// No description provided for @bookingStepNextButton.
+  ///
+  /// In ru, this message translates to:
+  /// **'ДАЛЕЕ'**
+  String get bookingStepNextButton;
+
+  /// No description provided for @emptyResponse.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пустой ответ'**
+  String get emptyResponse;
+
+  /// No description provided for @durationMinutesValue.
+  ///
+  /// In ru, this message translates to:
+  /// **'{count} мин'**
+  String durationMinutesValue(Object count);
+
+  /// No description provided for @slotAlreadyTaken.
+  ///
+  /// In ru, this message translates to:
+  /// **'Это время уже занято.\nВыберите другой слот.'**
+  String get slotAlreadyTaken;
+
+  /// No description provided for @noFreeStaffForTime.
+  ///
+  /// In ru, this message translates to:
+  /// **'Нет свободных мастеров на это время.\nВыберите другое время.'**
+  String get noFreeStaffForTime;
+
+  /// No description provided for @invalidPhoneFormat.
+  ///
+  /// In ru, this message translates to:
+  /// **'Неверный формат номера телефона.\nВведите в формате +374XXXXXXXX.'**
+  String get invalidPhoneFormat;
+
+  /// No description provided for @bookingUnavailableForPhone.
+  ///
+  /// In ru, this message translates to:
+  /// **'Бронирование недоступно для этого номера телефона.'**
+  String get bookingUnavailableForPhone;
+
+  /// No description provided for @timeOverlap.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выбранное время пересекается с другой записью.\nВыберите другое время.'**
+  String get timeOverlap;
+
+  /// No description provided for @authError.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ошибка авторизации. Попробуйте позже.'**
+  String get authError;
+
+  /// No description provided for @bookingCreateError.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не удалось создать запись. Попробуйте ещё раз.'**
+  String get bookingCreateError;
+
+  /// No description provided for @bookingFailedTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не получилось'**
+  String get bookingFailedTitle;
+
+  /// No description provided for @chooseAnotherTime.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выбрать другое время'**
+  String get chooseAnotherTime;
+
+  /// No description provided for @understood.
+  ///
+  /// In ru, this message translates to:
+  /// **'Понятно'**
+  String get understood;
+
+  /// No description provided for @commentToMasterLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'КОММЕНТАРИЙ МАСТЕРУ · НЕОБЯЗАТЕЛЬНО'**
+  String get commentToMasterLabel;
+
+  /// No description provided for @commentToMasterHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Например: виски короче, чем в прошлый раз'**
+  String get commentToMasterHint;
+
+  /// No description provided for @bonusWillBeEarned.
+  ///
+  /// In ru, this message translates to:
+  /// **'За этот визит начислим'**
+  String get bonusWillBeEarned;
+
+  /// No description provided for @bonusEstimateText.
+  ///
+  /// In ru, this message translates to:
+  /// **'+{estimate} бонусов'**
+  String bonusEstimateText(Object estimate);
+
+  /// No description provided for @rescheduleNote.
+  ///
+  /// In ru, this message translates to:
+  /// **'Старая запись будет отменена, как только новая подтверждена.'**
+  String get rescheduleNote;
+
+  /// No description provided for @paymentAndCancelPolicy.
+  ///
+  /// In ru, this message translates to:
+  /// **'Оплата на месте. Отмена — не позже чем за 2 часа до визита.'**
+  String get paymentAndCancelPolicy;
+
+  /// No description provided for @editBookingButton.
+  ///
+  /// In ru, this message translates to:
+  /// **'ИЗМЕНИТЬ ЗАПИСЬ'**
+  String get editBookingButton;
+
+  /// No description provided for @confirmBookingButton.
+  ///
+  /// In ru, this message translates to:
+  /// **'ПОДТВЕРДИТЬ ЗАПИСЬ'**
+  String get confirmBookingButton;
+
+  /// No description provided for @phoneNotInProfile.
+  ///
+  /// In ru, this message translates to:
+  /// **'Телефон не указан в профиле. Добавьте его в Профиле → Редактировать.'**
+  String get phoneNotInProfile;
+
+  /// No description provided for @noConnectionError.
+  ///
+  /// In ru, this message translates to:
+  /// **'Нет соединения. Проверьте интернет и попробуйте снова.'**
+  String get noConnectionError;
+
+  /// No description provided for @cancelOldBookingError.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не удалось отменить старую запись. Попробуйте ещё раз.'**
+  String get cancelOldBookingError;
+
+  /// No description provided for @oldCancelledNewFailed.
+  ///
+  /// In ru, this message translates to:
+  /// **'Старая запись отменена, но создать новую не удалось...'**
+  String get oldCancelledNewFailed;
+
+  /// No description provided for @untilNextTierLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'ДО {tier} ОСТАЛОСЬ'**
+  String untilNextTierLabel(Object tier);
+
+  /// No description provided for @visitsRemainingCount.
+  ///
+  /// In ru, this message translates to:
+  /// **'{count} визитов'**
+  String visitsRemainingCount(Object count);
+
+  /// No description provided for @bonusExchangeRateShort.
+  ///
+  /// In ru, this message translates to:
+  /// **'1 балл = 1 ֏ скидки на стрижку'**
+  String get bonusExchangeRateShort;
+
+  /// No description provided for @bonusPercentPerVisit.
+  ///
+  /// In ru, this message translates to:
+  /// **'{percent}% с визита'**
+  String bonusPercentPerVisit(Object percent);
+
+  /// No description provided for @allLoyaltyLevelsButton.
+  ///
+  /// In ru, this message translates to:
+  /// **'Все уровни программы'**
+  String get allLoyaltyLevelsButton;
+
+  /// No description provided for @updateStatusError.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ошибка обновления статуса'**
+  String get updateStatusError;
+
+  /// No description provided for @bonusesAccruedPushTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Бонусы начислены'**
+  String get bonusesAccruedPushTitle;
+
+  /// No description provided for @bonusesAccruedPushBody.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вам начислено {amount} бонусов. Причина: {reason}'**
+  String bonusesAccruedPushBody(Object amount, Object reason);
+
+  /// No description provided for @bonusesDeductedPushTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Бонусы списаны'**
+  String get bonusesDeductedPushTitle;
+
+  /// No description provided for @bonusesDeductedPushBody.
+  ///
+  /// In ru, this message translates to:
+  /// **'Списано {amount} бонусов. Причина: {reason}'**
+  String bonusesDeductedPushBody(Object amount, Object reason);
+
+  /// No description provided for @visitsCountLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Визитов {count}'**
+  String visitsCountLabel(Object count);
+
+  /// No description provided for @totalVisitsAmount.
+  ///
+  /// In ru, this message translates to:
+  /// **'на {amount} ֏'**
+  String totalVisitsAmount(Object amount);
+
+  /// No description provided for @visitAmountFromAltegio.
+  ///
+  /// In ru, this message translates to:
+  /// **'· из Altegio, можно поправить'**
+  String get visitAmountFromAltegio;
+
+  /// No description provided for @availableBonusesForDeduction.
+  ///
+  /// In ru, this message translates to:
+  /// **'Доступно {available} · максимум {max} ֏'**
+  String availableBonusesForDeduction(Object available, Object max);
+
+  /// No description provided for @defaultVisitDescription.
+  ///
+  /// In ru, this message translates to:
+  /// **'Визит в барбершоп'**
+  String get defaultVisitDescription;
+
+  /// No description provided for @outOfTotal.
+  ///
+  /// In ru, this message translates to:
+  /// **'из {total}'**
+  String outOfTotal(Object total);
+
+  /// No description provided for @oldestOrderWaitingDays.
+  ///
+  /// In ru, this message translates to:
+  /// **'Самый старый ждёт {days} дн.'**
+  String oldestOrderWaitingDays(Object days);
+
+  /// No description provided for @oldestOrderWaitingHours.
+  ///
+  /// In ru, this message translates to:
+  /// **'Самый старый ждёт {hours} ч'**
+  String oldestOrderWaitingHours(Object hours);
+
+  /// No description provided for @justReceived.
+  ///
+  /// In ru, this message translates to:
+  /// **'Только что поступил'**
+  String get justReceived;
+
+  /// No description provided for @pendingOrdersAlertText.
+  ///
+  /// In ru, this message translates to:
+  /// **'{count} заказов без подтверждения'**
+  String pendingOrdersAlertText(Object count);
+
+  /// No description provided for @productFormTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'ТОВАР'**
+  String get productFormTitle;
+
+  /// No description provided for @productFormPhotosSection.
+  ///
+  /// In ru, this message translates to:
+  /// **'ФОТО'**
+  String get productFormPhotosSection;
+
+  /// No description provided for @productFormNameLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Название'**
+  String get productFormNameLabel;
+
+  /// No description provided for @productFormDescriptionLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Описание'**
+  String get productFormDescriptionLabel;
+
+  /// No description provided for @productFormCategoryLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Категория'**
+  String get productFormCategoryLabel;
+
+  /// No description provided for @productFormPriceLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Цена, ֏'**
+  String get productFormPriceLabel;
+
+  /// No description provided for @productFormAvailableToggle.
+  ///
+  /// In ru, this message translates to:
+  /// **'В наличии'**
+  String get productFormAvailableToggle;
+
+  /// No description provided for @productFormAvailableHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выключенный товар виден, но не заказывается'**
+  String get productFormAvailableHint;
+
+  /// No description provided for @productFormDeleteButton.
+  ///
+  /// In ru, this message translates to:
+  /// **'Удалить товар'**
+  String get productFormDeleteButton;
+
+  /// No description provided for @productPriceStockFormat.
+  ///
+  /// In ru, this message translates to:
+  /// **'{price} ֏ · остаток: {stock}'**
+  String productPriceStockFormat(Object price, Object stock);
+
+  /// No description provided for @categoryImageUrlHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'https://...'**
+  String get categoryImageUrlHint;
+
+  /// No description provided for @langLabelHy.
+  ///
+  /// In ru, this message translates to:
+  /// **'Հայ'**
+  String get langLabelHy;
+
+  /// No description provided for @langLabelRu.
+  ///
+  /// In ru, this message translates to:
+  /// **'Рус'**
+  String get langLabelRu;
+
+  /// No description provided for @langLabelEn.
+  ///
+  /// In ru, this message translates to:
+  /// **'Eng'**
+  String get langLabelEn;
+
+  /// No description provided for @tierThresholdHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Между «Свой» (20 000) и VIP (50 000)'**
+  String get tierThresholdHint;
+
+  /// No description provided for @tierBonusPreviewPrefix.
+  ///
+  /// In ru, this message translates to:
+  /// **'Стрижка 6 000 ֏ → '**
+  String get tierBonusPreviewPrefix;
+
+  /// No description provided for @tierClientsCountHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сейчас на уровне {count} клиентов'**
+  String tierClientsCountHint(Object count);
+
+  /// No description provided for @tierPercentChangeNote.
+  ///
+  /// In ru, this message translates to:
+  /// **'Изменение процента действует со следующего визита. Уже начисленные баллы не пересчитываются.'**
+  String get tierPercentChangeNote;
+
+  /// No description provided for @tierSaveError.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ошибка сохранения'**
+  String get tierSaveError;
+
+  /// No description provided for @settingsBonusRateReadonlyNote.
+  ///
+  /// In ru, this message translates to:
+  /// **'Справочно, меняется в коде'**
+  String get settingsBonusRateReadonlyNote;
+
+  /// No description provided for @settingsMaxSpendSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сколько можно списать за визит'**
+  String get settingsMaxSpendSubtitle;
+
+  /// No description provided for @settingsBurnLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сгорание'**
+  String get settingsBurnLabel;
+
+  /// No description provided for @settingsBurnValueFormat.
+  ///
+  /// In ru, this message translates to:
+  /// **'Без визитов {months} мес'**
+  String settingsBurnValueFormat(Object months);
+
+  /// No description provided for @langNameHy.
+  ///
+  /// In ru, this message translates to:
+  /// **'Հայerեн'**
+  String get langNameHy;
+
+  /// No description provided for @langNameEn.
+  ///
+  /// In ru, this message translates to:
+  /// **'English'**
+  String get langNameEn;
+
+  /// No description provided for @ordersReadyBadge1.
+  ///
+  /// In ru, this message translates to:
+  /// **'1 готов'**
+  String get ordersReadyBadge1;
+
+  /// No description provided for @ordersReadyBadgeN.
+  ///
+  /// In ru, this message translates to:
+  /// **'{count} готовы'**
+  String ordersReadyBadgeN(Object count);
+
+  /// No description provided for @bookingLoadFailed.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не удалось загрузить запись'**
+  String get bookingLoadFailed;
+
+  /// No description provided for @bookingCancelFailed.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не удалось отменить запись'**
+  String get bookingCancelFailed;
+
+  /// No description provided for @rescheduleButton.
+  ///
+  /// In ru, this message translates to:
+  /// **'ПЕРЕНЕСТИ'**
+  String get rescheduleButton;
+
+  /// No description provided for @campaignStepIndicator.
+  ///
+  /// In ru, this message translates to:
+  /// **'Шаг {step} из 2'**
+  String campaignStepIndicator(Object step);
+
+  /// No description provided for @campaignStep1Header.
+  ///
+  /// In ru, this message translates to:
+  /// **'Шаг 1 из 2 · Текст'**
+  String get campaignStep1Header;
+
+  /// No description provided for @campaignNoEngWarning.
+  ///
+  /// In ru, this message translates to:
+  /// **'Без английского рассылка уйдёт только тем, у кого ՀԱՅ или РУС'**
+  String get campaignNoEngWarning;
+
+  /// No description provided for @campaignStep2Header.
+  ///
+  /// In ru, this message translates to:
+  /// **'Шаг 2 из 2 · Аудитория'**
+  String get campaignStep2Header;
+
+  /// No description provided for @scheduleCampaignButton.
+  ///
+  /// In ru, this message translates to:
+  /// **'ЗАПЛАНИРОВАТЬ'**
+  String get scheduleCampaignButton;
+
+  /// No description provided for @campaignAudienceAtSendLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Аудитория при отправке'**
+  String get campaignAudienceAtSendLabel;
+
+  /// No description provided for @campaignTextsLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Тексты'**
+  String get campaignTextsLabel;
+
+  /// No description provided for @locationMissingAltegioIdWarning.
+  ///
+  /// In ru, this message translates to:
+  /// **'У «{name}» не указан Altegio ID — расписание и записи для него не загрузятся.'**
+  String locationMissingAltegioIdWarning(Object name);
+
+  /// No description provided for @locationDeleteConfirmContent.
+  ///
+  /// In ru, this message translates to:
+  /// **'{name}. Записи и заказы останутся в истории, но новые сделать будет нельзя.'**
+  String locationDeleteConfirmContent(Object name);
+
+  /// No description provided for @locationActiveOrdersWarning.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сейчас {count} активных заказа на самовывоз — сначала закройте их'**
+  String locationActiveOrdersWarning(Object count);
+
+  /// No description provided for @clientsFoundText.
+  ///
+  /// In ru, this message translates to:
+  /// **'Найдено {found} из {total}'**
+  String clientsFoundText(Object found, Object total);
+
+  /// No description provided for @clearSearchButton.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сбросить'**
+  String get clearSearchButton;
+
+  /// No description provided for @sendCampaignToFilteredButton.
+  ///
+  /// In ru, this message translates to:
+  /// **'Рассылка этим {count}'**
+  String sendCampaignToFilteredButton(Object count);
+
+  /// No description provided for @okButton.
+  ///
+  /// In ru, this message translates to:
+  /// **'OK'**
+  String get okButton;
+
+  /// No description provided for @emptyCartMessage.
+  ///
+  /// In ru, this message translates to:
+  /// **'Корзина пуста'**
+  String get emptyCartMessage;
+
+  /// No description provided for @backToShopButton.
+  ///
+  /// In ru, this message translates to:
+  /// **'В магазин'**
+  String get backToShopButton;
+
+  /// No description provided for @orderNumberPrefix.
+  ///
+  /// In ru, this message translates to:
+  /// **'Заказ #{id}'**
+  String orderNumberPrefix(Object id);
+
+  /// No description provided for @orderStatusUpdateError.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ошибка обновления статуса'**
+  String get orderStatusUpdateError;
+
+  /// No description provided for @firstNameHintExample.
+  ///
+  /// In ru, this message translates to:
+  /// **'Тигран'**
+  String get firstNameHintExample;
+
+  /// No description provided for @orderNoteLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Комментарий'**
+  String get orderNoteLabel;
+
+  /// No description provided for @pushOrderStatusTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Статус заказа обновлён'**
+  String get pushOrderStatusTitle;
+
+  /// No description provided for @pushBookingReminderTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Напоминание о записи'**
+  String get pushBookingReminderTitle;
+
+  /// No description provided for @campaignDemoTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вернись к своему мастеру'**
+  String get campaignDemoTitle;
+
+  /// No description provided for @campaignSentAt.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отправлена {dateTime}'**
+  String campaignSentAt(Object dateTime);
+
+  /// No description provided for @failedToLoadServices.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не удалось загрузить услуги'**
+  String get failedToLoadServices;
+
+  /// No description provided for @orderStatusShipped.
+  ///
+  /// In ru, this message translates to:
+  /// **'В пути'**
+  String get orderStatusShipped;
+
+  /// No description provided for @orderStatusDelivered.
+  ///
+  /// In ru, this message translates to:
+  /// **'Доставлен'**
+  String get orderStatusDelivered;
+
+  /// No description provided for @filterLabelNotVisited.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не приходил'**
+  String get filterLabelNotVisited;
+
+  /// No description provided for @filterLabelVisitsFrom.
+  ///
+  /// In ru, this message translates to:
+  /// **'Визитов от'**
+  String get filterLabelVisitsFrom;
+
+  /// No description provided for @filterLabelLanguage.
+  ///
+  /// In ru, this message translates to:
+  /// **'Язык'**
+  String get filterLabelLanguage;
+
+  /// No description provided for @filterNotVisitedFor.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не приходил дольше'**
+  String get filterNotVisitedFor;
+
+  /// No description provided for @campaignListTitle1.
+  ///
+  /// In ru, this message translates to:
+  /// **'Борода −20% до 15 июня'**
+  String get campaignListTitle1;
+
+  /// No description provided for @campaignListDate1.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отправка 6 июня · 11:00'**
+  String get campaignListDate1;
+
+  /// No description provided for @campaignListAudience1.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не был 60 дн · Бонусов >500'**
+  String get campaignListAudience1;
+
+  /// No description provided for @campaignListTitle2.
+  ///
+  /// In ru, this message translates to:
+  /// **'День рождения — 500 бонусов'**
+  String get campaignListTitle2;
+
+  /// No description provided for @campaignListAudience2.
+  ///
+  /// In ru, this message translates to:
+  /// **'Текст есть только на РУС'**
+  String get campaignListAudience2;
+
+  /// No description provided for @campaignListDate3.
+  ///
+  /// In ru, this message translates to:
+  /// **'24 мая · 11:00'**
+  String get campaignListDate3;
+
+  /// No description provided for @campaignListTitle4.
+  ///
+  /// In ru, this message translates to:
+  /// **'Новая машинка в продаже'**
+  String get campaignListTitle4;
+
+  /// No description provided for @campaignListDate4.
+  ///
+  /// In ru, this message translates to:
+  /// **'18 мая · 10:00'**
+  String get campaignListDate4;
+
+  /// No description provided for @campaignListAudience4.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не отправлена: пустой текст для ENG у 54 клиентов'**
+  String get campaignListAudience4;
+
+  /// No description provided for @failedToLoadBarbers.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не удалось загрузить мастеров'**
+  String get failedToLoadBarbers;
+
+  /// No description provided for @bonusTypeEarned.
+  ///
+  /// In ru, this message translates to:
+  /// **'Начислено'**
+  String get bonusTypeEarned;
+
+  /// No description provided for @bonusTypeRedeemed.
+  ///
+  /// In ru, this message translates to:
+  /// **'Списано'**
+  String get bonusTypeRedeemed;
+
+  /// No description provided for @bonusTypeAdjustment.
+  ///
+  /// In ru, this message translates to:
+  /// **'Корректировка'**
+  String get bonusTypeAdjustment;
+
+  /// No description provided for @bonusTypeExpired.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сгорело'**
+  String get bonusTypeExpired;
+
+  /// No description provided for @bookingStatusConfirmed.
+  ///
+  /// In ru, this message translates to:
+  /// **'Подтверждена'**
+  String get bookingStatusConfirmed;
+
+  /// No description provided for @bookingStatusVisited.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пришёл'**
+  String get bookingStatusVisited;
+
+  /// No description provided for @bookingStatusNoShow.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не пришёл'**
+  String get bookingStatusNoShow;
+
+  /// No description provided for @bookingStatusPending.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ожидает'**
+  String get bookingStatusPending;
+
+  /// No description provided for @pickupAddressFull.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пушкина 21, Ереван'**
+  String get pickupAddressFull;
+
+  /// No description provided for @productsFallbackTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Товары'**
+  String get productsFallbackTitle;
+
+  /// No description provided for @campaignRecipientsInfo.
+  ///
+  /// In ru, this message translates to:
+  /// **'Получателей: пуши разрешены у 128 из 154'**
+  String get campaignRecipientsInfo;
+
+  /// No description provided for @reminderOffset1.
+  ///
+  /// In ru, this message translates to:
+  /// **'За 1 день'**
+  String get reminderOffset1;
+
+  /// No description provided for @reminderPreview1.
+  ///
+  /// In ru, this message translates to:
+  /// **'Завтра в 14:30 ждём у Ашота'**
+  String get reminderPreview1;
+
+  /// No description provided for @reminderSendsAt1.
+  ///
+  /// In ru, this message translates to:
+  /// **'уйдёт 4 июня в 14:30'**
+  String get reminderSendsAt1;
+
+  /// No description provided for @reminderOffset2.
+  ///
+  /// In ru, this message translates to:
+  /// **'За 3 часа'**
+  String get reminderOffset2;
+
+  /// No description provided for @reminderPreview2.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сегодня в 14:30, Пушкина 21'**
+  String get reminderPreview2;
+
+  /// No description provided for @reminderSendsAt2.
+  ///
+  /// In ru, this message translates to:
+  /// **'уйдёт 5 июня в 11:30'**
+  String get reminderSendsAt2;
+
+  /// No description provided for @reminderOffset3.
+  ///
+  /// In ru, this message translates to:
+  /// **'За 30 минут'**
+  String get reminderOffset3;
+
+  /// No description provided for @reminderPreview3.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выходите, Ашот готовит кресло'**
+  String get reminderPreview3;
+
+  /// No description provided for @reminderSendsAt3.
+  ///
+  /// In ru, this message translates to:
+  /// **'уйдёт 5 июня в 14:00'**
+  String get reminderSendsAt3;
+
+  /// No description provided for @reminderOffset4.
+  ///
+  /// In ru, this message translates to:
+  /// **'За 15 минут'**
+  String get reminderOffset4;
+
+  /// No description provided for @reminderPreview4.
+  ///
+  /// In ru, this message translates to:
+  /// **'Мы готовы, ждём вас'**
+  String get reminderPreview4;
+
+  /// No description provided for @reminderSendsAt4.
+  ///
+  /// In ru, this message translates to:
+  /// **'выключено'**
+  String get reminderSendsAt4;
 }
 
 class _AppLocalizationsDelegate

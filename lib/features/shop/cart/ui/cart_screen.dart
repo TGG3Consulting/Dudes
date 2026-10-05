@@ -35,7 +35,7 @@ class CartScreen extends ConsumerWidget {
                   actions: [
                     TextButton(
                         onPressed: () => Navigator.pop(context),
-                        child: const Text('Отмена')),
+                        child: Text(context.l10n.cancel)),
                     TextButton(
                       onPressed: () {
                         ref.read(cartProvider.notifier).clear();

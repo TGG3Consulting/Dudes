@@ -1,6 +1,7 @@
 ﻿import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../../theme/app_colors.dart';
 import '../../../../theme/app_metrics.dart';
@@ -66,39 +67,39 @@ class _ConfirmStepState extends ConsumerState<ConfirmStep> {
 
     if (errorCode == 433 ||
         rawMessage.toLowerCase().contains('not available at the selected time')) {
-      return (message: 'Это время уже занято.\nВыберите другой слот.', goBack: true);
+      return (message: context.l10n.slotAlreadyTaken, goBack: true);
     }
     if (errorCode == 436 || rawMessage.toLowerCase().contains('no team member')) {
       return (
-        message: 'Нет свободных мастеров на это время.\nВыберите другое время.',
+        message: context.l10n.noFreeStaffForTime,
         goBack: true,
       );
     }
     if (errorCode == 431 || rawMessage.toLowerCase().contains('phone')) {
       return (
-        message: 'Неверный формат номера телефона.\nВведите в формате +374XXXXXXXX.',
+        message: context.l10n.invalidPhoneFormat,
         goBack: false,
       );
     }
     if (errorCode == 434) {
       return (
-        message: 'Бронирование недоступно для этого номера телефона.',
+        message: context.l10n.bookingUnavailableForPhone,
         goBack: false,
       );
     }
     if (errorCode == 437) {
       return (
-        message: 'Выбранное время пересекается с другой записью.\nВыберите другое время.',
+        message: context.l10n.timeOverlap,
         goBack: true,
       );
     }
     if (status == 401 || status == 403) {
-      return (message: 'Ошибка авторизации. Попробуйте позже.', goBack: false);
+      return (message: context.l10n.authError, goBack: false);
     }
     return (
       message: rawMessage.isNotEmpty
           ? rawMessage
-          : 'Не удалось создать запись. Попробуйте ещё раз.',
+          : context.l10n.bookingCreateError,
       goBack: false,
     );
   }
@@ -109,7 +110,7 @@ class _ConfirmStepState extends ConsumerState<ConfirmStep> {
       context: context,
       builder: (ctx) => AlertDialog(
         icon: const Icon(Icons.error_outline, size: 40),
-        title: const Text('Не получилось'),
+        title: Text(context.l10n.bookingFailedTitle),
         content: Text(message, textAlign: TextAlign.center),
         actions: [
           TextButton(
@@ -120,7 +121,7 @@ class _ConfirmStepState extends ConsumerState<ConfirmStep> {
                 widget.onGoToDateTimeStep();
               }
             },
-            child: Text(goBack ? 'Выбрать другое время' : 'Понятно'),
+            child: Text(goBack ? context.l10n.chooseAnotherTime : context.l10n.understood),
           ),
         ],
       ),
@@ -140,7 +141,7 @@ class _ConfirmStepState extends ConsumerState<ConfirmStep> {
 
     try {
       final user = Supabase.instance.client.auth.currentUser;
-      final fullname = user?.userMetadata?['full_name'] as String? ?? 'Клиент';
+      final fullname = user?.userMetadata?['full_name'] as String? ?? context.l10n.defaultClientName;
       final email = user?.email ?? '';
 
       // Get phone from profile
@@ -156,7 +157,7 @@ class _ConfirmStepState extends ConsumerState<ConfirmStep> {
 
       if (phone.isEmpty) {
         await _showErrorDialog(
-            'Телефон не указан в профиле. Добавьте его в Профиле → Редактировать.',
+            context.l10n.phoneNotInProfile,
             goBack: false);
         setState(() => _loading = false);
         return;
@@ -177,14 +178,14 @@ class _ConfirmStepState extends ConsumerState<ConfirmStep> {
             },
           );
         } catch (_) {
-          await _showErrorDialog('Нет соединения. Проверьте интернет и попробуйте снова.',
+          await _showErrorDialog(context.l10n.noConnectionError,
               goBack: false);
           setState(() => _loading = false);
           return;
         }
         if (cancelResult.status != 200) {
           await _showErrorDialog(
-              'Не удалось отменить старую запись. Попробуйте ещё раз.',
+              context.l10n.cancelOldBookingError,
               goBack: false);
           setState(() => _loading = false);
           return;
@@ -209,8 +210,8 @@ class _ConfirmStepState extends ConsumerState<ConfirmStep> {
         );
       } catch (_) {
         final msg = widget.rescheduleRecordId != null
-            ? 'Старая запись отменена, но создать новую не удалось. Пожалуйста, запишитесь снова.'
-            : 'Нет соединения. Проверьте интернет и попробуйте снова.';
+            ? context.l10n.oldCancelledNewFailed
+            : context.l10n.noConnectionError;
         await _showErrorDialog(msg, goBack: false);
         return;
       }
@@ -240,7 +241,7 @@ class _ConfirmStepState extends ConsumerState<ConfirmStep> {
           'altegio_record_id': recordId,
           'record_hash': recordHash,
           'service_name': service.name,
-          'staff_name': staff?.name ?? 'Любой мастер',
+          'staff_name': staff?.name ?? context.l10n.anyStaff,
           'datetime': datetime,
           'duration_minutes': service.durationMinutes,
           'price': service.price,
@@ -251,14 +252,14 @@ class _ConfirmStepState extends ConsumerState<ConfirmStep> {
       if (mounted) {
         context.go('/booking/success', extra: {
           'service': service.name,
-          'staff': staff?.name ?? 'Любой мастер',
+          'staff': staff?.name ?? context.l10n.anyStaff,
           'datetime': datetime,
           'price': service.price,
           'isReschedule': widget.rescheduleRecordId != null,
         });
       }
     } catch (e) {
-      await _showErrorDialog('Нет соединения. Проверьте интернет и попробуйте снова.',
+      await _showErrorDialog(context.l10n.noConnectionError,
           goBack: false);
     } finally {
       if (mounted) setState(() => _loading = false);
@@ -287,13 +288,8 @@ class _ConfirmStepState extends ConsumerState<ConfirmStep> {
     // Format when
     String whenStr = '—';
     if (date != null && time != null) {
-      const weekdays = ['пн', 'вт', 'ср', 'чт', 'пт', 'сб', 'вс'];
-      const months = [
-        '', 'января', 'февраля', 'марта', 'апреля', 'мая', 'июня',
-        'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'
-      ];
-      whenStr =
-          '${weekdays[date.weekday - 1]}, ${date.day} ${months[date.month]} · $time';
+      final lang = Localizations.localeOf(context).languageCode;
+      whenStr = '${DateFormat('E, d MMMM', lang).format(date)} · $time';
     }
 
     return Column(
@@ -314,21 +310,21 @@ class _ConfirmStepState extends ConsumerState<ConfirmStep> {
                   ),
                   child: Column(
                     children: [
-                      _KvRow(label: context.l10n.detailLabelSalon, value: 'Dude\'s на Пушкина',
+                      _KvRow(label: context.l10n.detailLabelSalon, value: context.l10n.salonFullName,
                           ink: ink, inkMuted: inkMuted, line: line),
-                      _KvRow(label: context.l10n.detailLabelBarber, value: staff?.name ?? 'Любой мастер',
+                      _KvRow(label: context.l10n.detailLabelBarber, value: staff?.name ?? context.l10n.anyStaff,
                           ink: ink, inkMuted: inkMuted, line: line),
                       _KvRow(label: context.l10n.detailLabelService, value: service?.name ?? '—',
                           ink: ink, inkMuted: inkMuted, line: line),
                       _KvRow(label: context.l10n.detailLabelWhen, value: whenStr,
                           isTabular: true, ink: ink, inkMuted: inkMuted, line: line),
-                      _KvRow(label: 'Длительность',
+                      _KvRow(label: context.l10n.detailLabelDuration,
                           value: service != null
-                              ? '${service.durationMinutes} мин'
+                              ? context.l10n.durationMinutesValue(service.durationMinutes)
                               : '—',
                           isTabular: true, ink: ink, inkMuted: inkMuted, line: line),
                       _KvRow(
-                        label: 'Цена',
+                        label: context.l10n.detailLabelPrice,
                         value: service != null
                             ? '${service.price.toInt()} ֏'
                             : '—',
@@ -345,7 +341,7 @@ class _ConfirmStepState extends ConsumerState<ConfirmStep> {
                 const SizedBox(height: AppSpace.space4),
 
                 // Comment field
-                Text('КОММЕНТАРИЙ МАСТЕРУ · НЕОБЯЗАТЕЛЬНО',
+                Text(context.l10n.commentToMasterLabel,
                     style: AppText.caption.copyWith(color: inkMuted)),
                 const SizedBox(height: AppSpace.space2),
                 TextFormField(
@@ -355,7 +351,7 @@ class _ConfirmStepState extends ConsumerState<ConfirmStep> {
                   textInputAction: TextInputAction.newline,
                   style: AppText.bodyMd.copyWith(color: ink),
                   decoration: InputDecoration(
-                    hintText: 'Например: виски короче, чем в прошлый раз',
+                    hintText: context.l10n.commentToMasterHint,
                     hintStyle:
                         AppText.bodyMd.copyWith(color: inkMuted),
                   ),
@@ -377,14 +373,14 @@ class _ConfirmStepState extends ConsumerState<ConfirmStep> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'За этот визит начислим',
+                              context.l10n.bonusWillBeEarned,
                               style: AppText.bodySm.copyWith(
                                 color: inkInverse.withValues(alpha: 0.65),
                               ),
                             ),
                             SizedBox(height: 4),
                             Text(
-                              '+$bonusEstimate бонусов',
+                              context.l10n.bonusEstimateText(bonusEstimate),
                               style: AppText.amountMd
                                   .copyWith(color: inkInverse),
                             ),
@@ -421,8 +417,8 @@ class _ConfirmStepState extends ConsumerState<ConfirmStep> {
                     Expanded(
                       child: Text(
                         widget.rescheduleRecordId != null
-                            ? 'Старая запись будет отменена, как только новая подтверждена.'
-                            : 'Оплата на месте. Отмена — не позже чем за 2 часа до визита.',
+                            ? context.l10n.rescheduleNote
+                            : context.l10n.paymentAndCancelPolicy,
                         style: AppText.bodySm.copyWith(color: inkMuted),
                       ),
                     ),
@@ -452,8 +448,8 @@ class _ConfirmStepState extends ConsumerState<ConfirmStep> {
               child: _loading
                   ? const SizedBox(width: 20, height: 20)
                   : Text(widget.rescheduleRecordId != null
-                      ? 'ИЗМЕНИТЬ ЗАПИСЬ'
-                      : 'ПОДТВЕРДИТЬ ЗАПИСЬ'),
+                      ? context.l10n.editBookingButton
+                      : context.l10n.confirmBookingButton),
             ),
           ),
         ),

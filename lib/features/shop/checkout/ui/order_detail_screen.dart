@@ -26,7 +26,7 @@ class OrderDetailScreen extends ConsumerWidget {
           icon: Icon(Icons.arrow_back_ios_new, size: 20, color: context.c.ink),
           onPressed: () => context.canPop() ? context.pop() : context.go('/home'),
         ),
-        titleText: 'Детали заказа',
+        titleText: context.l10n.orderDetailTitle,
       ),
       body: orderAsync.when(
         loading: () => const Center(child: SizedBox.shrink()),
@@ -48,7 +48,7 @@ class OrderDetailScreen extends ConsumerWidget {
         data: (order) {
           if (order == null) {
             return Center(
-                child: Text('Заказ не найден',
+                child: Text(context.l10n.orderNotFound,
                     style: AppText.bodyMd.copyWith(color: context.c.inkMuted)));
           }
           return _OrderDetailBody(order: order);
@@ -75,7 +75,7 @@ class _OrderDetailBody extends StatelessWidget {
           Row(
             children: [
               Expanded(
-                child: Text('Заказ #${order.id.substring(0, 8).toUpperCase()}',
+                child: Text(context.l10n.orderNumberPrefix(order.id.substring(0, 8).toUpperCase()),
                     style: AppText.headingMd),
               ),
               _StatusChip(status: order.status),
@@ -111,7 +111,7 @@ class _OrderDetailBody extends StatelessWidget {
           Text(context.l10n.orderComposition, style: AppText.bodyLg),
           const SizedBox(height: AppSpace.space3),
           if (order.items.isEmpty)
-            Text('Нет товаров', style: AppText.bodyMd.copyWith(color: context.c.inkMuted))
+            Text(context.l10n.noItems, style: AppText.bodyMd.copyWith(color: context.c.inkMuted))
           else
             ...order.items.map((item) => Padding(
               padding: const EdgeInsets.only(bottom: AppSpace.space2),
@@ -155,8 +155,13 @@ class _StatusChip extends StatelessWidget {
       'cancelled' => (context.c.errorWash, context.c.error),
       _ => (context.c.statusPendingWash, context.c.statusPending),
     };
-    final label =
-        Order(id: '', status: status, total: 0, createdAt: DateTime.now()).statusLabel;
+    final label = switch (status) {
+      'confirmed' => context.l10n.orderStatusConfirmed,
+      'shipped' => context.l10n.orderStatusShipped,
+      'delivered' => context.l10n.orderStatusDelivered,
+      'cancelled' => context.l10n.orderStatusCancelled,
+      _ => context.l10n.orderStatusPending,
+    };
 
     return Container(
       padding: const EdgeInsets.symmetric(

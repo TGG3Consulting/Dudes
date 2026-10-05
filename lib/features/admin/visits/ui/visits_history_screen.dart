@@ -34,7 +34,7 @@ class _VisitsHistoryScreenState extends ConsumerState<VisitsHistoryScreen> {
         borderRadius: BorderRadius.circular(AppRadius.radiusPill),
         border: Border.all(color: context.c.accent),
       ),
-      child: Text('Admin',
+      child: Text(context.l10n.adminBadgeLabel,
           style: AppText.caption.copyWith(color: context.c.accent)),
     );
 
@@ -68,21 +68,12 @@ class _VisitsHistoryScreenState extends ConsumerState<VisitsHistoryScreen> {
           Row(
             children: [
               Expanded(
-                child: RichText(
-                  text: TextSpan(
-                    style:
-                        AppText.caption.copyWith(color: context.c.inkMuted),
-                    children: [
-                      const TextSpan(text: 'Визитов '),
-                      TextSpan(
-                        text: '$total',
-                        style: AppText.caption.copyWith(color: context.c.ink),
-                      ),
-                    ],
-                  ),
+                child: Text(
+                  context.l10n.visitsCountLabel(total),
+                  style: AppText.caption.copyWith(color: context.c.inkMuted),
                 ),
               ),
-              Text('на $totalAmount ֏',
+              Text(context.l10n.totalVisitsAmount(totalAmount),
                   style: AppText.tabular.copyWith(color: context.c.inkMuted)),
             ],
           ),
@@ -92,7 +83,7 @@ class _VisitsHistoryScreenState extends ConsumerState<VisitsHistoryScreen> {
             Padding(
               padding:
                   const EdgeInsets.symmetric(vertical: AppSpace.space4),
-              child: Text('Загрузка...',
+              child: Text(context.l10n.loading,
                   style: AppText.bodySm
                       .copyWith(color: context.c.inkMuted)),
             )

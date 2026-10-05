@@ -81,10 +81,10 @@ class _BonusAdjustmentScreenState
 
       await PushNotificationSender.send(
         userId: widget.clientId,
-        title: _isAdd ? 'Бонусы начислены' : 'Бонусы списаны',
+        title: _isAdd ? context.l10n.bonusesAccruedPushTitle : context.l10n.bonusesDeductedPushTitle,
         body: _isAdd
-            ? 'Вам начислено ${amount.toInt()} бонусов. Причина: $reason'
-            : 'Списано ${amount.toInt()} бонусов. Причина: $reason',
+            ? context.l10n.bonusesAccruedPushBody(amount.toInt(), reason)
+            : context.l10n.bonusesDeductedPushBody(amount.toInt(), reason),
         type: 'bonus',
         data: {'route': '/bonuses'},
       );
@@ -95,7 +95,7 @@ class _BonusAdjustmentScreenState
         context.pop();
       }
     } catch (e) {
-      if (mounted) setState(() => _error = 'Ошибка: $e');
+      if (mounted) setState(() => _error = context.l10n.errorWithDetails('$e'));
     } finally {
       if (mounted) setState(() => _loading = false);
     }
@@ -135,7 +135,7 @@ class _BonusAdjustmentScreenState
                 border: Border.all(color: context.c.accent),
               ),
               child: Text(
-                'Admin',
+                context.l10n.adminBadgeLabel,
                 style: AppText.caption.copyWith(color: context.c.accent),
               ),
             ),
@@ -182,7 +182,7 @@ class _BonusAdjustmentScreenState
                                   fontWeight: FontWeight.w600),
                             ),
                             Text(
-                              'Баланс ${balance.toInt()}',
+                              context.l10n.clientBalanceLabel(balance.toInt()),
                               style: AppText.caption
                                   .copyWith(color: context.c.inkMuted),
                             ),

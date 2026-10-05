@@ -49,7 +49,7 @@ class ProductDetailScreen extends ConsumerWidget {
         data: (product) {
           if (product == null) {
             return Center(
-                child: Text('Товар не найден',
+                child: Text(context.l10n.productNotFound,
                     style: AppText.bodyMd.copyWith(color: context.c.inkMuted)));
           }
           return _ProductDetail(product: product);

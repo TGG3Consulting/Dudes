@@ -254,7 +254,7 @@ class HomeScreen extends ConsumerWidget {
                           children: [
                             Flexible(
                               child: Text(
-                                firstName.isEmpty ? "DUDE'S" : 'ПРИВЕТ, ${firstName.toUpperCase()}',
+                                firstName.isEmpty ? "DUDE'S" : context.l10n.greetingHello(firstName.toUpperCase()),
                                 style: AppText.headingMd.copyWith(color: ink),
                                 overflow: TextOverflow.ellipsis,
                               ),
@@ -391,7 +391,7 @@ class _LoyaltyCard extends StatelessWidget {
     if (tier == null) {
       return context.l10n.homeLoyaltyFirstVisit;
     }
-    return '$visitCount визитов из ${nextTier!.minVisits} до «${nextTier!.name}»';
+    return context.l10n.loyaltyProgressText(visitCount, nextTier!.minVisits, nextTier!.name);
   }
 
   @override
@@ -906,13 +906,13 @@ class _PromoBannersSection extends StatelessWidget {
           child: Row(
             children: [
               _PromoCard(
-                title: 'Борода −20%',
-                subtitle: 'Будни до 15:00',
+                title: context.l10n.promoCard1Title,
+                subtitle: context.l10n.promoCard1Subtitle,
               ),
               const SizedBox(width: AppSpace.space3),
               _PromoCard(
-                title: 'Помада в подарок',
-                subtitle: 'От 15 000 ֏',
+                title: context.l10n.promoCard2Title,
+                subtitle: context.l10n.promoCard2Subtitle,
               ),
             ],
           ),

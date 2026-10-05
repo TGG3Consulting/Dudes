@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../core/locale/l10n_extension.dart';
+import '../../../../core/locale/locale_provider.dart';
 import '../../../../theme/app_colors.dart';
 import '../../../../theme/app_metrics.dart';
 import '../../../../theme/app_text.dart';
@@ -14,6 +15,7 @@ class LoyaltyTiersAdminScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final lang = ref.watch(localeProvider).languageCode;
     final adminBadge = Container(
       padding: const EdgeInsets.symmetric(
           horizontal: AppSpace.space2, vertical: 2),
@@ -22,7 +24,7 @@ class LoyaltyTiersAdminScreen extends ConsumerWidget {
         borderRadius: BorderRadius.circular(AppRadius.radiusPill),
         border: Border.all(color: context.c.accent),
       ),
-      child: Text('Admin',
+      child: Text(context.l10n.adminBadgeLabel,
           style: AppText.caption.copyWith(color: context.c.accent)),
     );
 
@@ -57,16 +59,16 @@ class LoyaltyTiersAdminScreen extends ConsumerWidget {
                     border: Border.all(color: context.c.line),
                   ),
                   child: Text(
-                    '1 бонусный балл = 1 ֏ скидки на стрижку. Уровень считается по чеку за календарный месяц.',
+                    context.l10n.loyaltyBonusRuleNote,
                     style: AppText.caption.copyWith(color: context.c.inkMuted),
                   ),
                 ),
                 const SizedBox(height: AppSpace.space3),
 
                 if (tiersAsync.isLoading)
-                  const Padding(
-                    padding: EdgeInsets.symmetric(vertical: AppSpace.space4),
-                    child: Center(child: Text('Загрузка...')),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: AppSpace.space4),
+                    child: Center(child: Text(context.l10n.loading)),
                   )
                 else
                   ...tiersList.asMap().entries.map((entry) {
@@ -107,12 +109,12 @@ class LoyaltyTiersAdminScreen extends ConsumerWidget {
                                   crossAxisAlignment:
                                       CrossAxisAlignment.start,
                                   children: [
-                                    Text(tier.name,
+                                    Text(tier.localizedName(lang),
                                         style: AppText.bodySm.copyWith(
                                             color: context.c.ink)),
                                     Text(
                                         tier.description ??
-                                            'от ${tier.minVisits} визитов',
+                                            context.l10n.loyaltyTierVisitsFrom(tier.minVisits),
                                         style: AppText.caption.copyWith(
                                             color: context.c.inkMuted)),
                                   ],

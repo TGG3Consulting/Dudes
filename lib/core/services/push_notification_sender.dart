@@ -25,13 +25,13 @@ class PushNotificationSender {
   static Future<void> sendOrderStatusUpdate({
     required String userId,
     required String orderId,
-    required String status,
+    required String title,
+    required String body,
   }) {
-    final statusLabel = _statusLabel(status);
     return send(
       userId: userId,
-      title: 'Статус заказа обновлён',
-      body: 'Ваш заказ $statusLabel',
+      title: title,
+      body: body,
       type: 'order_status',
       data: {'route': '/orders/$orderId', 'order_id': orderId},
     );
@@ -40,13 +40,13 @@ class PushNotificationSender {
   static Future<void> sendBookingReminder({
     required String userId,
     required String bookingId,
-    required String serviceName,
-    required String datetime,
+    required String title,
+    required String body,
   }) {
     return send(
       userId: userId,
-      title: 'Напоминание о записи',
-      body: '$serviceName — $datetime',
+      title: title,
+      body: body,
       type: 'booking_reminder',
       data: {'route': '/my-bookings/$bookingId', 'booking_id': bookingId},
     );
@@ -66,13 +66,4 @@ class PushNotificationSender {
     );
   }
 
-  static String _statusLabel(String status) {
-    switch (status) {
-      case 'confirmed':  return 'подтверждён';
-      case 'shipped':    return 'передан в доставку';
-      case 'delivered':  return 'доставлен';
-      case 'cancelled':  return 'отменён';
-      default:           return status;
-    }
-  }
 }

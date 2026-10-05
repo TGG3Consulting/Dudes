@@ -26,7 +26,7 @@ class LocationModel {
         id: json['id'] as String,
         name: json['name'] as String,
         address: json['address'] as String,
-        city: json['city'] as String? ?? 'Ереван',
+        city: json['city'] as String? ?? 'Yerevan',
         phone: json['phone'] as String?,
         workingHours: json['working_hours'] as Map<String, dynamic>?,
         photoUrl: json['photo_url'] as String?,

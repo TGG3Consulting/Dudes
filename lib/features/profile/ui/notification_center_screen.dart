@@ -58,7 +58,7 @@ class NotificationCenterScreen extends ConsumerWidget {
               const SizedBox(height: AppSpace.space3),
               ElevatedButton(
                 onPressed: () => ref.invalidate(notificationsProvider),
-                child: const Text('Повторить'),
+                child: Text(context.l10n.retry),
               ),
             ],
           ),

@@ -119,7 +119,7 @@ class _ProductCategoriesScreenState
           Expanded(
             child: categoriesAsync.when(
               loading: () => const Center(child: CircularProgressIndicator()),
-              error: (e, _) => Center(child: Text('Ошибка: $e')),
+              error: (e, _) => Center(child: Text(context.l10n.errorWithDetails('$e'))),
               data: (_) {
                 if (cats.isEmpty) {
                   return Center(
@@ -385,7 +385,7 @@ class _CategoryFormSheetState extends State<_CategoryFormSheet> {
       }
       widget.onSaved();
     } catch (e) {
-      setState(() => _error = 'Ошибка: $e');
+      setState(() => _error = context.l10n.errorWithDetails('$e'));
     } finally {
       setState(() => _saving = false);
     }
@@ -460,7 +460,7 @@ class _CategoryFormSheetState extends State<_CategoryFormSheet> {
                         controller: _imageCtrl,
                         onChanged: (_) => setState(() {}),
                         decoration: InputDecoration(
-                          hintText: 'https://...',
+                          hintText: context.l10n.categoryImageUrlHint,
                           hintStyle: AppText.caption
                               .copyWith(color: context.c.inkMuted),
                           border: OutlineInputBorder(
@@ -504,11 +504,11 @@ class _CategoryFormSheetState extends State<_CategoryFormSheet> {
               ),
               child: Column(
                 children: [
-                  _NameLangRow(label: 'Հայ', controller: _nameHyCtrl, autofocus: true),
+                  _NameLangRow(label: context.l10n.langLabelHy, controller: _nameHyCtrl, autofocus: true),
                   Container(height: 1, color: context.c.line),
-                  _NameLangRow(label: 'Рус', controller: _nameRuCtrl),
+                  _NameLangRow(label: context.l10n.langLabelRu, controller: _nameRuCtrl),
                   Container(height: 1, color: context.c.line),
-                  _NameLangRow(label: 'Eng', controller: _nameEnCtrl),
+                  _NameLangRow(label: context.l10n.langLabelEn, controller: _nameEnCtrl),
                 ],
               ),
             ),

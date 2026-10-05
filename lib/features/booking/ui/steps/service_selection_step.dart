@@ -24,7 +24,7 @@ class ServiceSelectionStep extends ConsumerStatefulWidget {
 }
 
 class _ServiceSelectionStepState extends ConsumerState<ServiceSelectionStep> {
-  String _filter = 'Все';
+  String _filter = '';
 
   @override
   Widget build(BuildContext context) {
@@ -42,13 +42,13 @@ class _ServiceSelectionStepState extends ConsumerState<ServiceSelectionStep> {
           children: [
             Icon(Icons.wifi_off_rounded, size: 48, color: inkMuted),
             const SizedBox(height: AppSpace.space3),
-            Text('Не удалось загрузить услуги',
+            Text(context.l10n.failedToLoadServices,
                 style: AppText.bodyMd.copyWith(color: ink)),
             const SizedBox(height: AppSpace.space2),
             ElevatedButton(
               onPressed: () =>
                   ref.refresh(altegioServicesProvider(widget.companyId)),
-              child: const Text('Повторить'),
+              child: Text(context.l10n.retry),
             ),
           ],
         ),
@@ -56,9 +56,9 @@ class _ServiceSelectionStepState extends ConsumerState<ServiceSelectionStep> {
       data: (categories) {
         // Flatten all services for filter
         final allServices = categories.expand((c) => c.services).toList();
-        final categoryNames = ['Все', ...categories.map((c) => c.name)];
+        final categoryNames = ['', ...categories.map((c) => c.name)];
 
-        final filteredServices = _filter == 'Все'
+        final filteredServices = _filter == ''
             ? allServices
             : categories
                 .where((c) => c.name == _filter)
@@ -80,7 +80,7 @@ class _ServiceSelectionStepState extends ConsumerState<ServiceSelectionStep> {
                   BookingStepDots(current: 0, total: 3),
                   const SizedBox(height: AppSpace.space2),
                   Text(
-                    'Шаг 1 из 3 · Dude\'s на Пушкина',
+                    context.l10n.step1Subtitle,
                     style: AppText.bodySm.copyWith(color: inkMuted),
                   ),
                   const SizedBox(height: AppSpace.space4),
@@ -225,7 +225,7 @@ class _ServiceCard extends StatelessWidget {
                   const SizedBox(height: 2),
                   const SizedBox(height: AppSpace.space1),
                   Text(
-                    '${service.durationMinutes} мин',
+                    context.l10n.durationMinutesValue(service.durationMinutes),
                     style: AppText.tabular.copyWith(color: inkMuted),
                   ),
                 ],

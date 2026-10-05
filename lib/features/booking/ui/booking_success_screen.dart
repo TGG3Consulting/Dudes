@@ -1,5 +1,6 @@
 ﻿import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_metrics.dart';
 import '../../../theme/app_text.dart';
@@ -21,17 +22,12 @@ class BookingSuccessScreen extends StatelessWidget {
     this.price,
   });
 
-  String _formatDatetime(String dt) {
+  String _formatDatetime(String dt, String lang) {
     try {
       final d = DateTime.parse(dt).toLocal();
-      const weekdays = ['пн', 'вт', 'ср', 'чт', 'пт', 'сб', 'вс'];
-      const months = [
-        '', 'января', 'февраля', 'марта', 'апреля', 'мая', 'июня',
-        'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'
-      ];
       final time =
           '${d.hour.toString().padLeft(2, '0')}:${d.minute.toString().padLeft(2, '0')}';
-      return '${weekdays[d.weekday - 1]}, ${d.day} ${months[d.month]} · $time';
+      return '${DateFormat('E, d MMMM', lang).format(d)} · $time';
     } catch (_) {
       return dt;
     }
@@ -48,7 +44,8 @@ class BookingSuccessScreen extends StatelessWidget {
     final bgRaised = context.c.bgRaised;
     final line = context.c.line;
 
-    final formattedDt = _formatDatetime(datetime);
+    final lang = Localizations.localeOf(context).languageCode;
+    final formattedDt = _formatDatetime(datetime, lang);
     final bonus = _bonusEstimate();
 
     return Scaffold(
@@ -128,7 +125,7 @@ class BookingSuccessScreen extends StatelessWidget {
                               line: line),
                           _KvRow(
                               label: context.l10n.detailLabelSalon,
-                              value: 'Пушкина 21',
+                              value: context.l10n.salonAddressShort,
                               ink: ink,
                               inkMuted: inkMuted,
                               line: line),

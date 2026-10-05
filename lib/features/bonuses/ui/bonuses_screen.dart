@@ -10,6 +10,7 @@ import '../../../core/locale/l10n_extension.dart';
 import '../../../core/locale/locale_provider.dart';
 import '../domain/bonus_provider.dart';
 import '../domain/bonus_models.dart';
+import 'package:intl/intl.dart';
 
 class BonusesScreen extends ConsumerWidget {
   const BonusesScreen({super.key});
@@ -60,7 +61,7 @@ class BonusesScreen extends ConsumerWidget {
               const SizedBox(height: AppSpace.space3),
               ElevatedButton(
                 onPressed: () => ref.invalidate(userBonusProvider),
-                child: const Text('Повторить'),
+                child: Text(context.l10n.retry),
               ),
             ],
           ),
@@ -87,7 +88,7 @@ class BonusesScreen extends ConsumerWidget {
                 width: double.infinity,
                 child: OutlinedButton(
                   onPressed: () => context.push('/bonuses/tiers'),
-                  child: const Text('Все уровни программы'),
+                  child: Text(context.l10n.allLoyaltyLevelsButton),
                 ),
               ),
               const SizedBox(height: AppSpace.space5),
@@ -161,17 +162,13 @@ class _BalanceCard extends StatelessWidget {
   Widget build(BuildContext context) {
     double progress = 0;
     String progressText = '';
-    const months = [
-      '', 'янв', 'фев', 'мар', 'апр', 'май', 'июн',
-      'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'
-    ];
-    final monthLabel = months[DateTime.now().month];
+    final monthLabel = DateFormat.MMM(lang).format(DateTime.now());
 
     if (nextTier != null && currentTier != null) {
       final from = currentTier!.minVisits;
       final to = nextTier!.minVisits;
       progress = ((visitCount - from) / (to - from)).clamp(0.0, 1.0);
-      progressText = '$visitCount из $to визитов до ${nextTier!.localizedName(lang)}';
+      progressText = context.l10n.loyaltyProgressText(visitCount, to, nextTier!.localizedName(lang));
     }
 
     return Container(
@@ -201,7 +198,7 @@ class _BalanceCard extends StatelessWidget {
                     const SizedBox(width: AppSpace.space1),
                     Flexible(
                       child: Text(
-                        currentTier?.localizedName(lang) ?? 'Новичок',
+                        currentTier?.localizedName(lang) ?? context.l10n.defaultTierName,
                         style: AppText.caption.copyWith(color: context.c.accent),
                         overflow: TextOverflow.ellipsis,
                       ),
@@ -211,7 +208,7 @@ class _BalanceCard extends StatelessWidget {
               ),
               const Spacer(),
               Text(
-                '${currentTier?.bonusPercent.toStringAsFixed(0) ?? '5'}% с визита',
+                context.l10n.bonusPercentPerVisit(currentTier?.bonusPercent.round() ?? 5),
                 style: AppText.bodySm.copyWith(
                     color: context.c.inkInverse.withValues(alpha: 0.65)),
               ),
@@ -245,7 +242,7 @@ class _BalanceCard extends StatelessWidget {
           ),
           const SizedBox(height: AppSpace.space1),
           Text(
-            '1 балл = 1 ֏ скидки на стрижку',
+            context.l10n.bonusExchangeRateShort,
             style: AppText.caption.copyWith(
                 color: context.c.inkInverse.withValues(alpha: 0.65)),
           ),
@@ -313,7 +310,7 @@ class _EmptyTransactions extends StatelessWidget {
         ),
         const SizedBox(height: AppSpace.space4),
         Text(
-          'Операций пока нет',
+          context.l10n.noTransactions,
           style: AppText.bodyMd.copyWith(color: context.c.ink),
         ),
         const SizedBox(height: AppSpace.space2),
@@ -386,7 +383,13 @@ class _TransactionRow extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  tx.description ?? tx.typeLabel,
+                  tx.description ?? switch (tx.type) {
+                    'earned' => context.l10n.bonusTypeEarned,
+                    'redeemed' => context.l10n.bonusTypeRedeemed,
+                    'admin_adjustment' => context.l10n.bonusTypeAdjustment,
+                    'expired' => context.l10n.bonusTypeExpired,
+                    _ => tx.type,
+                  },
                   style: AppText.bodySm.copyWith(color: context.c.ink),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,

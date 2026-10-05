@@ -1,6 +1,7 @@
 ﻿import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_metrics.dart';
@@ -84,20 +85,6 @@ class AltegioRecord {
     );
   }
 
-  // Altegio attendance: 0=waiting, 1=came, 2=confirmed, -1=no-show
-  String get statusLabel {
-    switch (attendance) {
-      case 2:
-        return 'Подтверждена';
-      case 1:
-        return 'Пришёл';
-      case -1:
-        return 'Не пришёл';
-      default:
-        return 'Ожидает';
-    }
-  }
-
   String get initials {
     final name = staffName ?? '';
     final parts = name.trim().split(' ');
@@ -113,11 +100,11 @@ final myBookingsProvider = FutureProvider.autoDispose<List<AltegioRecord>>((ref)
     result =
         await Supabase.instance.client.functions.invoke('altegio-records');
   } on FunctionException catch (e) {
-    throw Exception('Ошибка (${e.status}): ${e.details}');
+    throw Exception('Error (${e.status}): ${e.details}');
   }
 
   final body = result.data as Map<String, dynamic>?;
-  if (body == null) throw Exception('Пустой ответ');
+  if (body == null) throw Exception('Empty response');
 
   if (body['error'] != null) {
     final rawList = body['data'] as List? ?? [];
@@ -172,12 +159,12 @@ class _MyBookingsScreenState extends ConsumerState<MyBookingsScreen> {
               children: [
                 Icon(Icons.wifi_off_rounded, size: 48, color: inkMuted),
                 const SizedBox(height: AppSpace.space3),
-                Text('Не удалось загрузить записи',
+                Text(context.l10n.errorLoadBookings,
                     style: AppText.bodyMd.copyWith(color: ink)),
                 const SizedBox(height: AppSpace.space2),
                 ElevatedButton(
                   onPressed: () => ref.refresh(myBookingsProvider),
-                  child: const Text('Повторить'),
+                  child: Text(context.l10n.retry),
                 ),
               ],
             ),
@@ -315,11 +302,8 @@ class _MyBookingsScreenState extends ConsumerState<MyBookingsScreen> {
           d.day == tomorrow.day) {
         key = context.l10n.groupLabelTomorrow;
       } else {
-        const months = [
-          '', 'января', 'февраля', 'марта', 'апреля', 'мая', 'июня',
-          'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'
-        ];
-        key = '${d.day} ${months[d.month]}';
+        final lang = Localizations.localeOf(context).languageCode;
+        key = DateFormat('d MMMM', lang).format(d);
       }
       grouped.putIfAbsent(key, () => []).add(b);
     }

@@ -105,17 +105,6 @@ class Order {
     this.items = const [],
   });
 
-  String get statusLabel {
-    switch (status) {
-      case 'pending':    return 'Ожидает подтверждения';
-      case 'confirmed':  return 'Подтверждён';
-      case 'shipped':    return 'В пути';
-      case 'delivered':  return 'Доставлен';
-      case 'cancelled':  return 'Отменён';
-      default:           return status;
-    }
-  }
-
   factory Order.fromJson(Map<String, dynamic> json) => Order(
         id: json['id'] as String,
         status: json['status'] as String,

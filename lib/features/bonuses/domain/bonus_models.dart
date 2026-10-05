@@ -65,16 +65,6 @@ class BonusTransaction {
 
   bool get isPositive => amount >= 0;
 
-  String get typeLabel {
-    switch (type) {
-      case 'earned':        return 'Начислено';
-      case 'redeemed':      return 'Списано';
-      case 'admin_adjustment': return 'Корректировка';
-      case 'expired':       return 'Сгорело';
-      default:              return type;
-    }
-  }
-
   factory BonusTransaction.fromJson(Map<String, dynamic> json) => BonusTransaction(
         id: json['id'] as String,
         amount: (json['amount'] as num).toDouble(),

@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import '../../../theme/app_colors.dart';
 import '../../../widgets/dudes_app_bar.dart';
 import '../../../widgets/theme_toggle_button.dart' show ThemeToggleButton;
+import '../../../core/locale/l10n_extension.dart';
 
 class DateTimePickerScreen extends StatelessWidget {
   const DateTimePickerScreen({super.key});
@@ -10,9 +11,9 @@ class DateTimePickerScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const DudesAppBar(
-        leading: DudesBackButton(),
-        titleText: 'Дата и время',
+      appBar: DudesAppBar(
+        leading: const DudesBackButton(),
+        titleText: context.l10n.dateTimePickerTitle,
       ),
       body: Center(
         child: Column(
@@ -20,7 +21,7 @@ class DateTimePickerScreen extends StatelessWidget {
           children: [
             Icon(Icons.construction, size: 48, color: context.c.accentInk),
             const SizedBox(height: 8),
-            const Text('Under construction'),
+            Text(context.l10n.underConstruction),
           ],
         ),
       ),

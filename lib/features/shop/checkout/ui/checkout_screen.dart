@@ -109,12 +109,12 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
     showDialog(
       context: context,
       builder: (_) => AlertDialog(
-        title: const Text('Ошибка'),
+        title: Text(context.l10n.orderErrorTitle),
         content: Text(message),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('OK'),
+            child: Text(context.l10n.okButton),
           ),
         ],
       ),
@@ -142,11 +142,11 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
             children: [
               Icon(Icons.shopping_cart_outlined, size: 64, color: context.c.inkMuted),
               const SizedBox(height: AppSpace.space4),
-              Text('Корзина пуста', style: AppText.bodyMd),
+              Text(context.l10n.emptyCartMessage, style: AppText.bodyMd),
               const SizedBox(height: AppSpace.space4),
               ElevatedButton(
                 onPressed: () => context.go('/shop'),
-                child: const Text('В магазин'),
+                child: Text(context.l10n.backToShopButton),
               ),
             ],
           ),

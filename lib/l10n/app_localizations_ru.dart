@@ -1560,4 +1560,588 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get saveSettingsButton => 'Сохранить';
+
+  @override
+  String get adminBadgeLabel => 'Admin';
+
+  @override
+  String get defaultClientName => 'Клиент';
+
+  @override
+  String errorWithDetails(Object details) {
+    return 'Ошибка: $details';
+  }
+
+  @override
+  String get underConstruction => 'В разработке';
+
+  @override
+  String greetingHello(Object name) {
+    return 'ПРИВЕТ, $name';
+  }
+
+  @override
+  String loyaltyProgressText(Object visitCount, Object to, Object tier) {
+    return '$visitCount из $to визитов до «$tier»';
+  }
+
+  @override
+  String get promoCard1Title => 'Борода −20%';
+
+  @override
+  String get promoCard1Subtitle => 'Будни до 15:00';
+
+  @override
+  String get promoCard2Title => 'Помада в подарок';
+
+  @override
+  String get promoCard2Subtitle => 'От 15 000 ֏';
+
+  @override
+  String get salonShortName => 'Пушкина';
+
+  @override
+  String get salonFullName => 'Dude\'s на Пушкина';
+
+  @override
+  String get salonAddressShort => 'Пушкина 21';
+
+  @override
+  String get selectServiceFirst => 'Сначала выберите услугу';
+
+  @override
+  String get step1Subtitle => 'Шаг 1 из 3 · Dude\'s на Пушкина';
+
+  @override
+  String step2SubtitleTemplate(Object service, Object duration) {
+    return 'Шаг 2 из 3 · $service, $duration мин';
+  }
+
+  @override
+  String step3SubtitleTemplate(Object staffName) {
+    return 'Шаг 3 из 3 · $staffName';
+  }
+
+  @override
+  String get step3SubtitleAnyStaff => 'Шаг 3 из 3 · Любой мастер';
+
+  @override
+  String get anyAvailableStaff => 'Любой свободный мастер';
+
+  @override
+  String get anyStaffSubtitle => 'Подберём по времени — обычно быстрее';
+
+  @override
+  String get anyStaff => 'Любой мастер';
+
+  @override
+  String nextAvailableSlot(Object slot) {
+    return 'Ближайшее окно $slot';
+  }
+
+  @override
+  String get slotsLoadError => 'Не удалось загрузить время';
+
+  @override
+  String get noSlotsForDay => 'На этот день нет свободного времени';
+
+  @override
+  String get periodMorning => 'Утро';
+
+  @override
+  String get periodDay => 'День';
+
+  @override
+  String get periodEvening => 'Вечер';
+
+  @override
+  String get slotAvailable => 'свободно';
+
+  @override
+  String get slotOccupied => 'занято';
+
+  @override
+  String get bookingStepNextButton => 'ДАЛЕЕ';
+
+  @override
+  String get emptyResponse => 'Пустой ответ';
+
+  @override
+  String durationMinutesValue(Object count) {
+    return '$count мин';
+  }
+
+  @override
+  String get slotAlreadyTaken => 'Это время уже занято.\nВыберите другой слот.';
+
+  @override
+  String get noFreeStaffForTime =>
+      'Нет свободных мастеров на это время.\nВыберите другое время.';
+
+  @override
+  String get invalidPhoneFormat =>
+      'Неверный формат номера телефона.\nВведите в формате +374XXXXXXXX.';
+
+  @override
+  String get bookingUnavailableForPhone =>
+      'Бронирование недоступно для этого номера телефона.';
+
+  @override
+  String get timeOverlap =>
+      'Выбранное время пересекается с другой записью.\nВыберите другое время.';
+
+  @override
+  String get authError => 'Ошибка авторизации. Попробуйте позже.';
+
+  @override
+  String get bookingCreateError =>
+      'Не удалось создать запись. Попробуйте ещё раз.';
+
+  @override
+  String get bookingFailedTitle => 'Не получилось';
+
+  @override
+  String get chooseAnotherTime => 'Выбрать другое время';
+
+  @override
+  String get understood => 'Понятно';
+
+  @override
+  String get commentToMasterLabel => 'КОММЕНТАРИЙ МАСТЕРУ · НЕОБЯЗАТЕЛЬНО';
+
+  @override
+  String get commentToMasterHint => 'Например: виски короче, чем в прошлый раз';
+
+  @override
+  String get bonusWillBeEarned => 'За этот визит начислим';
+
+  @override
+  String bonusEstimateText(Object estimate) {
+    return '+$estimate бонусов';
+  }
+
+  @override
+  String get rescheduleNote =>
+      'Старая запись будет отменена, как только новая подтверждена.';
+
+  @override
+  String get paymentAndCancelPolicy =>
+      'Оплата на месте. Отмена — не позже чем за 2 часа до визита.';
+
+  @override
+  String get editBookingButton => 'ИЗМЕНИТЬ ЗАПИСЬ';
+
+  @override
+  String get confirmBookingButton => 'ПОДТВЕРДИТЬ ЗАПИСЬ';
+
+  @override
+  String get phoneNotInProfile =>
+      'Телефон не указан в профиле. Добавьте его в Профиле → Редактировать.';
+
+  @override
+  String get noConnectionError =>
+      'Нет соединения. Проверьте интернет и попробуйте снова.';
+
+  @override
+  String get cancelOldBookingError =>
+      'Не удалось отменить старую запись. Попробуйте ещё раз.';
+
+  @override
+  String get oldCancelledNewFailed =>
+      'Старая запись отменена, но создать новую не удалось...';
+
+  @override
+  String untilNextTierLabel(Object tier) {
+    return 'ДО $tier ОСТАЛОСЬ';
+  }
+
+  @override
+  String visitsRemainingCount(Object count) {
+    return '$count визитов';
+  }
+
+  @override
+  String get bonusExchangeRateShort => '1 балл = 1 ֏ скидки на стрижку';
+
+  @override
+  String bonusPercentPerVisit(Object percent) {
+    return '$percent% с визита';
+  }
+
+  @override
+  String get allLoyaltyLevelsButton => 'Все уровни программы';
+
+  @override
+  String get updateStatusError => 'Ошибка обновления статуса';
+
+  @override
+  String get bonusesAccruedPushTitle => 'Бонусы начислены';
+
+  @override
+  String bonusesAccruedPushBody(Object amount, Object reason) {
+    return 'Вам начислено $amount бонусов. Причина: $reason';
+  }
+
+  @override
+  String get bonusesDeductedPushTitle => 'Бонусы списаны';
+
+  @override
+  String bonusesDeductedPushBody(Object amount, Object reason) {
+    return 'Списано $amount бонусов. Причина: $reason';
+  }
+
+  @override
+  String visitsCountLabel(Object count) {
+    return 'Визитов $count';
+  }
+
+  @override
+  String totalVisitsAmount(Object amount) {
+    return 'на $amount ֏';
+  }
+
+  @override
+  String get visitAmountFromAltegio => '· из Altegio, можно поправить';
+
+  @override
+  String availableBonusesForDeduction(Object available, Object max) {
+    return 'Доступно $available · максимум $max ֏';
+  }
+
+  @override
+  String get defaultVisitDescription => 'Визит в барбершоп';
+
+  @override
+  String outOfTotal(Object total) {
+    return 'из $total';
+  }
+
+  @override
+  String oldestOrderWaitingDays(Object days) {
+    return 'Самый старый ждёт $days дн.';
+  }
+
+  @override
+  String oldestOrderWaitingHours(Object hours) {
+    return 'Самый старый ждёт $hours ч';
+  }
+
+  @override
+  String get justReceived => 'Только что поступил';
+
+  @override
+  String pendingOrdersAlertText(Object count) {
+    return '$count заказов без подтверждения';
+  }
+
+  @override
+  String get productFormTitle => 'ТОВАР';
+
+  @override
+  String get productFormPhotosSection => 'ФОТО';
+
+  @override
+  String get productFormNameLabel => 'Название';
+
+  @override
+  String get productFormDescriptionLabel => 'Описание';
+
+  @override
+  String get productFormCategoryLabel => 'Категория';
+
+  @override
+  String get productFormPriceLabel => 'Цена, ֏';
+
+  @override
+  String get productFormAvailableToggle => 'В наличии';
+
+  @override
+  String get productFormAvailableHint =>
+      'Выключенный товар виден, но не заказывается';
+
+  @override
+  String get productFormDeleteButton => 'Удалить товар';
+
+  @override
+  String productPriceStockFormat(Object price, Object stock) {
+    return '$price ֏ · остаток: $stock';
+  }
+
+  @override
+  String get categoryImageUrlHint => 'https://...';
+
+  @override
+  String get langLabelHy => 'Հայ';
+
+  @override
+  String get langLabelRu => 'Рус';
+
+  @override
+  String get langLabelEn => 'Eng';
+
+  @override
+  String get tierThresholdHint => 'Между «Свой» (20 000) и VIP (50 000)';
+
+  @override
+  String get tierBonusPreviewPrefix => 'Стрижка 6 000 ֏ → ';
+
+  @override
+  String tierClientsCountHint(Object count) {
+    return 'Сейчас на уровне $count клиентов';
+  }
+
+  @override
+  String get tierPercentChangeNote =>
+      'Изменение процента действует со следующего визита. Уже начисленные баллы не пересчитываются.';
+
+  @override
+  String get tierSaveError => 'Ошибка сохранения';
+
+  @override
+  String get settingsBonusRateReadonlyNote => 'Справочно, меняется в коде';
+
+  @override
+  String get settingsMaxSpendSubtitle => 'Сколько можно списать за визит';
+
+  @override
+  String get settingsBurnLabel => 'Сгорание';
+
+  @override
+  String settingsBurnValueFormat(Object months) {
+    return 'Без визитов $months мес';
+  }
+
+  @override
+  String get langNameHy => 'Հայerեн';
+
+  @override
+  String get langNameEn => 'English';
+
+  @override
+  String get ordersReadyBadge1 => '1 готов';
+
+  @override
+  String ordersReadyBadgeN(Object count) {
+    return '$count готовы';
+  }
+
+  @override
+  String get bookingLoadFailed => 'Не удалось загрузить запись';
+
+  @override
+  String get bookingCancelFailed => 'Не удалось отменить запись';
+
+  @override
+  String get rescheduleButton => 'ПЕРЕНЕСТИ';
+
+  @override
+  String campaignStepIndicator(Object step) {
+    return 'Шаг $step из 2';
+  }
+
+  @override
+  String get campaignStep1Header => 'Шаг 1 из 2 · Текст';
+
+  @override
+  String get campaignNoEngWarning =>
+      'Без английского рассылка уйдёт только тем, у кого ՀԱՅ или РУС';
+
+  @override
+  String get campaignStep2Header => 'Шаг 2 из 2 · Аудитория';
+
+  @override
+  String get scheduleCampaignButton => 'ЗАПЛАНИРОВАТЬ';
+
+  @override
+  String get campaignAudienceAtSendLabel => 'Аудитория при отправке';
+
+  @override
+  String get campaignTextsLabel => 'Тексты';
+
+  @override
+  String locationMissingAltegioIdWarning(Object name) {
+    return 'У «$name» не указан Altegio ID — расписание и записи для него не загрузятся.';
+  }
+
+  @override
+  String locationDeleteConfirmContent(Object name) {
+    return '$name. Записи и заказы останутся в истории, но новые сделать будет нельзя.';
+  }
+
+  @override
+  String locationActiveOrdersWarning(Object count) {
+    return 'Сейчас $count активных заказа на самовывоз — сначала закройте их';
+  }
+
+  @override
+  String clientsFoundText(Object found, Object total) {
+    return 'Найдено $found из $total';
+  }
+
+  @override
+  String get clearSearchButton => 'Сбросить';
+
+  @override
+  String sendCampaignToFilteredButton(Object count) {
+    return 'Рассылка этим $count';
+  }
+
+  @override
+  String get okButton => 'OK';
+
+  @override
+  String get emptyCartMessage => 'Корзина пуста';
+
+  @override
+  String get backToShopButton => 'В магазин';
+
+  @override
+  String orderNumberPrefix(Object id) {
+    return 'Заказ #$id';
+  }
+
+  @override
+  String get orderStatusUpdateError => 'Ошибка обновления статуса';
+
+  @override
+  String get firstNameHintExample => 'Тигран';
+
+  @override
+  String get orderNoteLabel => 'Комментарий';
+
+  @override
+  String get pushOrderStatusTitle => 'Статус заказа обновлён';
+
+  @override
+  String get pushBookingReminderTitle => 'Напоминание о записи';
+
+  @override
+  String get campaignDemoTitle => 'Вернись к своему мастеру';
+
+  @override
+  String campaignSentAt(Object dateTime) {
+    return 'Отправлена $dateTime';
+  }
+
+  @override
+  String get failedToLoadServices => 'Не удалось загрузить услуги';
+
+  @override
+  String get orderStatusShipped => 'В пути';
+
+  @override
+  String get orderStatusDelivered => 'Доставлен';
+
+  @override
+  String get filterLabelNotVisited => 'Не приходил';
+
+  @override
+  String get filterLabelVisitsFrom => 'Визитов от';
+
+  @override
+  String get filterLabelLanguage => 'Язык';
+
+  @override
+  String get filterNotVisitedFor => 'Не приходил дольше';
+
+  @override
+  String get campaignListTitle1 => 'Борода −20% до 15 июня';
+
+  @override
+  String get campaignListDate1 => 'Отправка 6 июня · 11:00';
+
+  @override
+  String get campaignListAudience1 => 'Не был 60 дн · Бонусов >500';
+
+  @override
+  String get campaignListTitle2 => 'День рождения — 500 бонусов';
+
+  @override
+  String get campaignListAudience2 => 'Текст есть только на РУС';
+
+  @override
+  String get campaignListDate3 => '24 мая · 11:00';
+
+  @override
+  String get campaignListTitle4 => 'Новая машинка в продаже';
+
+  @override
+  String get campaignListDate4 => '18 мая · 10:00';
+
+  @override
+  String get campaignListAudience4 =>
+      'Не отправлена: пустой текст для ENG у 54 клиентов';
+
+  @override
+  String get failedToLoadBarbers => 'Не удалось загрузить мастеров';
+
+  @override
+  String get bonusTypeEarned => 'Начислено';
+
+  @override
+  String get bonusTypeRedeemed => 'Списано';
+
+  @override
+  String get bonusTypeAdjustment => 'Корректировка';
+
+  @override
+  String get bonusTypeExpired => 'Сгорело';
+
+  @override
+  String get bookingStatusConfirmed => 'Подтверждена';
+
+  @override
+  String get bookingStatusVisited => 'Пришёл';
+
+  @override
+  String get bookingStatusNoShow => 'Не пришёл';
+
+  @override
+  String get bookingStatusPending => 'Ожидает';
+
+  @override
+  String get pickupAddressFull => 'Пушкина 21, Ереван';
+
+  @override
+  String get productsFallbackTitle => 'Товары';
+
+  @override
+  String get campaignRecipientsInfo =>
+      'Получателей: пуши разрешены у 128 из 154';
+
+  @override
+  String get reminderOffset1 => 'За 1 день';
+
+  @override
+  String get reminderPreview1 => 'Завтра в 14:30 ждём у Ашота';
+
+  @override
+  String get reminderSendsAt1 => 'уйдёт 4 июня в 14:30';
+
+  @override
+  String get reminderOffset2 => 'За 3 часа';
+
+  @override
+  String get reminderPreview2 => 'Сегодня в 14:30, Пушкина 21';
+
+  @override
+  String get reminderSendsAt2 => 'уйдёт 5 июня в 11:30';
+
+  @override
+  String get reminderOffset3 => 'За 30 минут';
+
+  @override
+  String get reminderPreview3 => 'Выходите, Ашот готовит кресло';
+
+  @override
+  String get reminderSendsAt3 => 'уйдёт 5 июня в 14:00';
+
+  @override
+  String get reminderOffset4 => 'За 15 минут';
+
+  @override
+  String get reminderPreview4 => 'Мы готовы, ждём вас';
+
+  @override
+  String get reminderSendsAt4 => 'выключено';
 }

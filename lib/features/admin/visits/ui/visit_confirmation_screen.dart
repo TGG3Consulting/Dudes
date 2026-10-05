@@ -103,13 +103,13 @@ class _VisitConfirmationScreenState
               ? bookings[_selectedBookingIdx]
               : null;
 
+      final desc =
+          selectedBooking?.serviceName ?? context.l10n.defaultVisitDescription;
+
       final tiers = await ref.read(loyaltyTiersProvider.future);
       final bonusPct = _bonusPercentForVisits(client.visitCount, tiers);
       final amount = int.tryParse(_amountCtrl.text.trim()) ?? 0;
       final bonusEarned = (amount * bonusPct / 100).round();
-
-      final desc =
-          selectedBooking?.serviceName ?? 'Визит в барбершоп';
 
       final result = await Supabase.instance.client.rpc('confirm_visit',
           params: {
@@ -149,7 +149,7 @@ class _VisitConfirmationScreenState
         borderRadius: BorderRadius.circular(AppRadius.radiusPill),
         border: Border.all(color: context.c.accent),
       ),
-      child: Text('Admin',
+      child: Text(context.l10n.adminBadgeLabel,
           style: AppText.caption.copyWith(color: context.c.accent)),
     );
 
@@ -202,7 +202,7 @@ class _VisitConfirmationScreenState
                     controller: _searchCtrl,
                     style: AppText.bodyMd.copyWith(color: context.c.ink),
                     decoration: InputDecoration(
-                      hintText: 'Тигран',
+                      hintText: context.l10n.firstNameHintExample,
                       hintStyle:
                           AppText.bodyMd.copyWith(color: context.c.inkMuted),
                       prefixIcon: Icon(Icons.search,
@@ -301,7 +301,7 @@ class _VisitConfirmationScreenState
                     Padding(
                       padding:
                           const EdgeInsets.symmetric(vertical: AppSpace.space3),
-                      child: Text('Загрузка...',
+                      child: Text(context.l10n.loading,
                           style: AppText.bodySm
                               .copyWith(color: context.c.inkMuted)),
                     )
@@ -398,7 +398,7 @@ class _VisitConfirmationScreenState
 
                 // Amount field
                 const SizedBox(height: AppSpace.space2),
-                Text('${context.l10n.visitAmountLabel} · из Altegio, можно поправить',
+                Text('${context.l10n.visitAmountLabel} ${context.l10n.visitAmountFromAltegio}',
                     style:
                         AppText.caption.copyWith(color: context.c.inkMuted)),
                 const SizedBox(height: AppSpace.space2),
@@ -458,7 +458,7 @@ class _VisitConfirmationScreenState
                                       style: AppText.bodySm
                                           .copyWith(color: context.c.ink)),
                                   Text(
-                                    'Доступно ${_foundClient!.bonusBalance.toInt()} · максимум $_bonusDeduct ֏',
+                                    context.l10n.availableBonusesForDeduction(_foundClient!.bonusBalance.toInt(), _bonusDeduct),
                                     style: AppText.caption
                                         .copyWith(color: context.c.inkMuted),
                                   ),

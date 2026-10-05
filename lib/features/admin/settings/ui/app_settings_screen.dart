@@ -104,7 +104,7 @@ class _AppSettingsScreenState extends ConsumerState<AppSettingsScreen> {
         borderRadius: BorderRadius.circular(AppRadius.radiusPill),
         border: Border.all(color: context.c.accent),
       ),
-      child: Text('Admin',
+      child: Text(context.l10n.adminBadgeLabel,
           style: AppText.caption.copyWith(color: context.c.accent)),
     );
 
@@ -158,13 +158,13 @@ class _AppSettingsScreenState extends ConsumerState<AppSettingsScreen> {
                                   Text(context.l10n.bonusRateLabel,
                                       style: AppText.bodySm
                                           .copyWith(color: context.c.ink)),
-                                  Text('Справочно, меняется в коде',
+                                  Text(context.l10n.settingsBonusRateReadonlyNote,
                                       style: AppText.caption.copyWith(
                                           color: context.c.inkMuted)),
                                 ],
                               ),
                             ),
-                            Text('1 балл = 1 ֏',
+                            Text(context.l10n.bonusRateValue,
                                 style: AppText.bodySm
                                     .copyWith(color: context.c.inkMuted)),
                           ],
@@ -173,7 +173,7 @@ class _AppSettingsScreenState extends ConsumerState<AppSettingsScreen> {
                       // Max spend
                       _SettingsRow(
                         label: context.l10n.maxBonusSpendLabel,
-                        sub: 'Сколько можно списать за визит',
+                        sub: context.l10n.settingsMaxSpendSubtitle,
                         value: '${_maxSpendCtrl.text}%',
                         onTap: () {},
                       ),
@@ -185,11 +185,11 @@ class _AppSettingsScreenState extends ConsumerState<AppSettingsScreen> {
                         child: Row(
                           children: [
                             Expanded(
-                              child: Text('Сгорание',
+                              child: Text(context.l10n.settingsBurnLabel,
                                   style: AppText.bodySm
                                       .copyWith(color: context.c.ink)),
                             ),
-                            Text('Без визитов ${_burnMonthsCtrl.text} мес',
+                            Text(context.l10n.settingsBurnValueFormat(_burnMonthsCtrl.text),
                                 style: AppText.bodySm
                                     .copyWith(color: context.c.inkMuted)),
                           ],
@@ -228,7 +228,7 @@ class _AppSettingsScreenState extends ConsumerState<AppSettingsScreen> {
                           ),
                         ),
                         const SizedBox(width: AppSpace.space2),
-                        Text('ч', style: AppText.bodySm.copyWith(color: context.c.inkMuted)),
+                        Text(context.l10n.cancelDeadlineUnit, style: AppText.bodySm.copyWith(color: context.c.inkMuted)),
                       ],
                     ),
                   ),

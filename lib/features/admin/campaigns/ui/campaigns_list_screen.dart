@@ -27,28 +27,28 @@ class CampaignsListScreen extends ConsumerWidget {
         borderRadius: BorderRadius.circular(AppRadius.radiusPill),
         border: Border.all(color: context.c.accent),
       ),
-      child: Text('Admin',
+      child: Text(context.l10n.adminBadgeLabel,
           style: AppText.caption.copyWith(color: context.c.accent)),
     );
 
-    const campaigns = [
+    final campaigns = [
       _Campaign(
-        title: 'Борода −20% до 15 июня',
-        dateLabel: 'Отправка 6 июня · 11:00',
+        title: context.l10n.campaignListTitle1,
+        dateLabel: context.l10n.campaignListDate1,
         status: _CampaignStatus.scheduled,
-        audienceSummary: 'Не был 60 дн · Бонусов >500',
+        audienceSummary: context.l10n.campaignListAudience1,
         recipients: 128,
       ),
       _Campaign(
-        title: 'День рождения — 500 бонусов',
+        title: context.l10n.campaignListTitle2,
         dateLabel: '',
         status: _CampaignStatus.draft,
-        audienceSummary: 'Текст есть только на РУС',
+        audienceSummary: context.l10n.campaignListAudience2,
         recipients: 0,
       ),
       _Campaign(
-        title: 'Вернись к своему мастеру',
-        dateLabel: '24 мая · 11:00',
+        title: context.l10n.campaignDemoTitle,
+        dateLabel: context.l10n.campaignListDate3,
         status: _CampaignStatus.sent,
         audienceSummary: '',
         recipients: 342,
@@ -57,10 +57,10 @@ class CampaignsListScreen extends ConsumerWidget {
         booked: 41,
       ),
       _Campaign(
-        title: 'Новая машинка в продаже',
-        dateLabel: '18 мая · 10:00',
+        title: context.l10n.campaignListTitle4,
+        dateLabel: context.l10n.campaignListDate4,
         status: _CampaignStatus.error,
-        audienceSummary: 'Не отправлена: пустой текст для ENG у 54 клиентов',
+        audienceSummary: context.l10n.campaignListAudience4,
         recipients: 0,
       ),
     ];

@@ -28,7 +28,7 @@ class ProductListScreen extends ConsumerWidget {
           icon: Icon(Icons.arrow_back_ios_new, size: 20, color: context.c.ink),
           onPressed: () => context.canPop() ? context.pop() : context.go('/home'),
         ),
-        titleText: categoryName ?? 'Товары',
+        titleText: categoryName ?? context.l10n.productsFallbackTitle,
         actions: [
           Stack(
             children: [

@@ -112,7 +112,7 @@ class _AdminProductsScreenState extends ConsumerState<AdminProductsScreen> {
           Expanded(
             child: productsAsync.when(
               loading: () => const Center(child: CircularProgressIndicator()),
-              error: (e, _) => Center(child: Text('Ошибка загрузки: $e')),
+              error: (e, _) => Center(child: Text(context.l10n.errorWithDetails('$e'))),
               data: (_) => ListView(
                 padding: const EdgeInsets.symmetric(
                     horizontal: AppSpace.space5, vertical: AppSpace.space4),

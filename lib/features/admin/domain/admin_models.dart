@@ -55,7 +55,7 @@ class AdminClient {
     required this.createdAt,
   });
 
-  String get displayName => fullName?.isNotEmpty == true ? fullName! : phone ?? 'Клиент';
+  String get displayName => fullName?.isNotEmpty == true ? fullName! : phone ?? '';
 
   factory AdminClient.fromJson(Map<String, dynamic> json) => AdminClient(
         id: json['id'] as String,
@@ -99,7 +99,7 @@ class VisitHistoryEntry {
 
   String get displayName => clientName?.isNotEmpty == true
       ? clientName!
-      : clientPhone ?? 'Клиент';
+      : clientPhone ?? '';
 
   factory VisitHistoryEntry.fromJson(Map<String, dynamic> json) {
     final profile = json['profiles'] as Map<String, dynamic>?;
@@ -135,13 +135,6 @@ class AdminOrder {
     this.note,
     this.items = const [],
   });
-
-  String get statusLabel => Order(
-        id: id,
-        status: status,
-        total: total,
-        createdAt: createdAt,
-      ).statusLabel;
 
   factory AdminOrder.fromJson(Map<String, dynamic> json) => AdminOrder(
         id: json['id'] as String,

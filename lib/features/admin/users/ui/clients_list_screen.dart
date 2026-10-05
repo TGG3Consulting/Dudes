@@ -27,11 +27,11 @@ class _ClientsListScreenState extends ConsumerState<ClientsListScreen> {
     return '${parts[0][0]}${parts[1][0]}'.toUpperCase();
   }
 
-  String _tierName(int visits) {
-    if (visits >= 15) return 'VIP';
-    if (visits >= 8) return 'Красавчик';
-    if (visits >= 3) return 'Свой';
-    return 'Новичок';
+  String _tierName(BuildContext context, int visits) {
+    if (visits >= 15) return context.l10n.tierVip;
+    if (visits >= 8) return context.l10n.tierHandsome;
+    if (visits >= 3) return context.l10n.tierRegular;
+    return context.l10n.tierNewcomer;
   }
 
   @override
@@ -60,7 +60,7 @@ class _ClientsListScreenState extends ConsumerState<ClientsListScreen> {
                 border: Border.all(color: context.c.accent),
               ),
               child: Text(
-                'Admin',
+                context.l10n.adminBadgeLabel,
                 style: AppText.caption.copyWith(color: context.c.accent),
               ),
             ),
@@ -85,7 +85,7 @@ class _ClientsListScreenState extends ConsumerState<ClientsListScreen> {
                   style: AppText.bodyMd.copyWith(color: context.c.inkMuted)),
               TextButton(
                 onPressed: () => ref.invalidate(adminClientsProvider),
-                child: Text('Повторить',
+                child: Text(context.l10n.retry,
                     style: AppText.bodyMd.copyWith(color: context.c.accent)),
               ),
             ],
@@ -143,21 +143,10 @@ class _ClientsListScreenState extends ConsumerState<ClientsListScreen> {
                       Row(
                         children: [
                           Expanded(
-                            child: RichText(
-                              text: TextSpan(
-                                style: AppText.bodySm
-                                    .copyWith(color: context.c.inkMuted),
-                                children: [
-                                  const TextSpan(text: 'Найдено '),
-                                  TextSpan(
-                                    text: '${filtered.length}',
-                                    style: AppText.bodySm
-                                        .copyWith(color: context.c.ink),
-                                  ),
-                                  TextSpan(
-                                      text: ' из ${clients.length}'),
-                                ],
-                              ),
+                            child: Text(
+                              context.l10n.clientsFoundText(filtered.length, clients.length),
+                              style: AppText.bodySm
+                                  .copyWith(color: context.c.inkMuted),
                             ),
                           ),
                           if (_search.isNotEmpty)
@@ -165,7 +154,7 @@ class _ClientsListScreenState extends ConsumerState<ClientsListScreen> {
                               onTap: () =>
                                   setState(() => _search = ''),
                               child: Text(
-                                'Сбросить',
+                                context.l10n.clearSearchButton,
                                 style: AppText.bodySm.copyWith(
                                   color: context.c.accent,
                                   fontWeight: FontWeight.w600,
@@ -203,7 +192,7 @@ class _ClientsListScreenState extends ConsumerState<ClientsListScreen> {
                               return _ClientRow(
                                 client: c,
                                 initials: _initials(c.displayName),
-                                tier: _tierName(c.visitCount),
+                                tier: _tierName(context, c.visitCount),
                                 isLast: i == filtered.length - 1,
                               );
                             }).toList(),
@@ -229,7 +218,7 @@ class _ClientsListScreenState extends ConsumerState<ClientsListScreen> {
                   width: double.infinity,
                   child: ElevatedButton(
                     onPressed: () {},
-                    child: Text('Рассылка этим ${filtered.length}'),
+                    child: Text(context.l10n.sendCampaignToFilteredButton(filtered.length)),
                   ),
                 ),
               ),

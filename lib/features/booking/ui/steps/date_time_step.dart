@@ -1,5 +1,6 @@
 ﻿import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 import '../../../../theme/app_colors.dart';
 import '../../../../theme/app_metrics.dart';
 import '../../../../theme/app_text.dart';
@@ -7,6 +8,7 @@ import '../../domain/booking_models.dart';
 import '../../domain/booking_provider.dart';
 import 'booking_widgets.dart';
 import '../../../../core/locale/l10n_extension.dart';
+import '../../../../core/locale/locale_provider.dart';
 
 class DateTimeStep extends ConsumerStatefulWidget {
   final String companyId;
@@ -32,14 +34,15 @@ class _DateTimeStepState extends ConsumerState<DateTimeStep> {
   String _formatDate(DateTime d) =>
       '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
 
-  static const _weekDays = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
-  String _shortDay(DateTime d) => _weekDays[d.weekday - 1];
+  String _shortDay(DateTime d, String lang) =>
+      DateFormat.E(lang).format(d);
 
   @override
   Widget build(BuildContext context) {
     final draft = ref.watch(bookingDraftProvider);
     final service = draft.selectedService;
     final staff = draft.selectedStaff;
+    final lang = ref.watch(localeProvider).languageCode;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final ink = context.c.ink;
     final inkMuted = context.c.inkMuted;
@@ -50,7 +53,7 @@ class _DateTimeStepState extends ConsumerState<DateTimeStep> {
 
     if (service == null) {
       return Center(
-          child: Text('Сначала выберите услугу',
+          child: Text(context.l10n.selectServiceFirst,
               style: AppText.bodyMd.copyWith(color: inkMuted)));
     }
 
@@ -85,7 +88,7 @@ class _DateTimeStepState extends ConsumerState<DateTimeStep> {
 
     // Dock summary
     final shortDateStr =
-        '${_shortDay(_selectedDate)}, ${_selectedDate.day} ${_monthName(_selectedDate.month)}';
+        DateFormat('E, d MMMM', lang).format(_selectedDate);
 
     return Column(
       children: [
@@ -100,7 +103,9 @@ class _DateTimeStepState extends ConsumerState<DateTimeStep> {
                 BookingStepDots(current: 2, total: 3),
                 const SizedBox(height: AppSpace.space2),
                 Text(
-                  'Шаг 3 из 3 · ${staff?.name ?? 'Любой мастер'}',
+                  staff != null
+                      ? context.l10n.step3SubtitleTemplate(staff.name)
+                      : context.l10n.step3SubtitleAnyStaff,
                   style: AppText.bodySm.copyWith(color: inkMuted),
                 ),
                 const SizedBox(height: AppSpace.space4),
@@ -131,7 +136,7 @@ class _DateTimeStepState extends ConsumerState<DateTimeStep> {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Text(
-                                _shortDay(d),
+                                _shortDay(d, lang),
                                 style: AppText.caption.copyWith(
                                   color: isSelected
                                       ? context.c.onAccent.withValues(alpha: 0.7)
@@ -169,14 +174,14 @@ class _DateTimeStepState extends ConsumerState<DateTimeStep> {
                         Icon(Icons.wifi_off_rounded,
                             size: 40, color: inkMuted),
                         const SizedBox(height: AppSpace.space2),
-                        Text('Не удалось загрузить время',
+                        Text(context.l10n.slotsLoadError,
                             style:
                                 AppText.bodySm.copyWith(color: inkMuted)),
                         const SizedBox(height: AppSpace.space2),
                         TextButton(
                           onPressed: () =>
                               ref.invalidate(altegioSlotsProvider),
-                          child: const Text('Повторить'),
+                          child: Text(context.l10n.retry),
                         ),
                       ],
                     ),
@@ -188,7 +193,7 @@ class _DateTimeStepState extends ConsumerState<DateTimeStep> {
                             vertical: AppSpace.space6),
                         child: Center(
                           child: Text(
-                            'На этот день нет свободного времени',
+                            context.l10n.noSlotsForDay,
                             style:
                                 AppText.bodyMd.copyWith(color: inkMuted),
                           ),
@@ -199,7 +204,7 @@ class _DateTimeStepState extends ConsumerState<DateTimeStep> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         if (morning.isNotEmpty) ...[
-                          Text('Утро',
+                          Text(context.l10n.periodMorning,
                               style: AppText.caption
                                   .copyWith(color: inkMuted)),
                           const SizedBox(height: AppSpace.space2),
@@ -211,7 +216,7 @@ class _DateTimeStepState extends ConsumerState<DateTimeStep> {
                           const SizedBox(height: AppSpace.space4),
                         ],
                         if (day.isNotEmpty) ...[
-                          Text('День',
+                          Text(context.l10n.periodDay,
                               style: AppText.caption
                                   .copyWith(color: inkMuted)),
                           const SizedBox(height: AppSpace.space2),
@@ -223,7 +228,7 @@ class _DateTimeStepState extends ConsumerState<DateTimeStep> {
                           const SizedBox(height: AppSpace.space4),
                         ],
                         if (evening.isNotEmpty) ...[
-                          Text('Вечер',
+                          Text(context.l10n.periodEvening,
                               style: AppText.caption
                                   .copyWith(color: inkMuted)),
                           const SizedBox(height: AppSpace.space2),
@@ -245,7 +250,7 @@ class _DateTimeStepState extends ConsumerState<DateTimeStep> {
                                 size: 26,
                                 onTap: null),
                             const SizedBox(width: AppSpace.space2),
-                            Text('свободно',
+                            Text(context.l10n.slotAvailable,
                                 style: AppText.bodySm
                                     .copyWith(color: inkMuted)),
                             const SizedBox(width: AppSpace.space4),
@@ -257,7 +262,7 @@ class _DateTimeStepState extends ConsumerState<DateTimeStep> {
                                 size: 26,
                                 onTap: null),
                             const SizedBox(width: AppSpace.space2),
-                            Text('занято',
+                            Text(context.l10n.slotOccupied,
                                 style: AppText.bodySm
                                     .copyWith(color: faint)),
                           ],
@@ -313,7 +318,7 @@ class _DateTimeStepState extends ConsumerState<DateTimeStep> {
                   width: double.infinity,
                   child: ElevatedButton(
                     onPressed: draft.selectedTime != null ? widget.onNext : null,
-                    child: const Text('ДАЛЕЕ'),
+                    child: Text(context.l10n.bookingStepNextButton),
                   ),
                 ),
               ],
@@ -331,13 +336,6 @@ class _DateTimeStepState extends ConsumerState<DateTimeStep> {
     setState(() {});
   }
 
-  String _monthName(int m) {
-    const names = [
-      '', 'января', 'февраля', 'марта', 'апреля', 'мая', 'июня',
-      'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'
-    ];
-    return names[m];
-  }
 }
 
 class _SlotsGrid extends StatelessWidget {

@@ -150,7 +150,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
                 const SizedBox(height: AppSpace.space4),
 
                 // Phone field
-                _FieldLabel(label: 'Телефон'),
+                _FieldLabel(label: context.l10n.phoneLabel),
                 const SizedBox(height: AppSpace.space2),
                 TextField(
                   controller: _phoneCtrl,

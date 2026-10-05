@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 import '../../../../core/locale/l10n_extension.dart';
 import '../../../../theme/app_colors.dart';
 import '../../../../theme/app_metrics.dart';
@@ -175,7 +176,7 @@ class _AdminOrdersScreenState extends ConsumerState<AdminOrdersScreen> {
               padding:
                   const EdgeInsets.symmetric(vertical: AppSpace.space4),
               child: Center(
-                child: Text('Загрузка...',
+                child: Text(context.l10n.loading,
                     style: AppText.bodySm
                         .copyWith(color: context.c.inkMuted)),
               ),
@@ -244,25 +245,11 @@ class _OrderCard extends StatelessWidget {
     );
   }
 
-  String _fmtDate(DateTime dt) {
-    const months = [
-      '',
-      'янв',
-      'фев',
-      'мар',
-      'апр',
-      'мая',
-      'июн',
-      'июл',
-      'авг',
-      'сен',
-      'окт',
-      'ноя',
-      'дек'
-    ];
+  String _fmtDate(DateTime dt, BuildContext context) {
+    final lang = Localizations.localeOf(context).languageCode;
     final h = dt.hour.toString().padLeft(2, '0');
     final m = dt.minute.toString().padLeft(2, '0');
-    return '${dt.day} ${months[dt.month]} · $h:$m';
+    return '${DateFormat('d MMM', lang).format(dt)} · $h:$m';
   }
 
   String _itemsLabel() {
@@ -308,12 +295,12 @@ class _OrderCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      '${order.phone ?? 'Клиент'} · ${_itemsLabel()}',
+                      '${order.phone ?? context.l10n.defaultClientName} · ${_itemsLabel()}',
                       style: AppText.caption.copyWith(color: context.c.inkMuted),
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      _fmtDate(order.createdAt),
+                      _fmtDate(order.createdAt, context),
                       style:
                           AppText.caption.copyWith(color: context.c.inkFaint),
                     ),

@@ -28,7 +28,7 @@ class StaffSelectionStep extends ConsumerWidget {
 
     if (service == null) {
       return Center(
-          child: Text('Сначала выберите услугу',
+          child: Text(context.l10n.selectServiceFirst,
               style: AppText.bodyMd.copyWith(color: inkMuted)));
     }
 
@@ -38,7 +38,7 @@ class StaffSelectionStep extends ConsumerWidget {
     );
 
     final subtitle =
-        'Шаг 2 из 3 · ${service.name}, ${service.durationMinutes} мин';
+        context.l10n.step2SubtitleTemplate(service.name, service.durationMinutes);
 
     return staffAsync.when(
       loading: () => const SizedBox.shrink(),
@@ -48,13 +48,13 @@ class StaffSelectionStep extends ConsumerWidget {
           children: [
             Icon(Icons.wifi_off_rounded, size: 48, color: inkMuted),
             const SizedBox(height: AppSpace.space3),
-            Text('Не удалось загрузить мастеров',
+            Text(context.l10n.failedToLoadBarbers,
                 style: AppText.bodyMd.copyWith(color: ink)),
             const SizedBox(height: AppSpace.space2),
             ElevatedButton(
               onPressed: () => ref.refresh(altegioStaffProvider(
                   StaffParams(companyId: companyId, serviceId: service.altegioId))),
-              child: const Text('Повторить'),
+              child: Text(context.l10n.retry),
             ),
           ],
         ),
@@ -184,7 +184,7 @@ class _StaffCard extends StatelessWidget {
                   if (nextSlot != null) ...[
                     SizedBox(height: AppSpace.space1),
                     Text(
-                      'Ближайшее окно $nextSlot',
+                      context.l10n.nextAvailableSlot(nextSlot!),
                       style: AppText.bodySm.copyWith(
                         color: context.c.accent,
                         fontWeight: FontWeight.w600,
@@ -249,13 +249,13 @@ class _AnyBarberCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Любой свободный мастер',
+                    context.l10n.anyAvailableStaff,
                     style: AppText.bodyMd
                         .copyWith(color: ink, fontWeight: FontWeight.w600),
                   ),
                   const SizedBox(height: 2),
                   Text(
-                    'Подберём по времени — обычно быстрее',
+                    context.l10n.anyStaffSubtitle,
                     style: AppText.bodySm.copyWith(color: inkMuted),
                   ),
                 ],

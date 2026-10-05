@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../../../../core/locale/l10n_extension.dart';
 import '../../../../theme/app_colors.dart';
 import '../../../../theme/app_metrics.dart';
 import '../../../../theme/app_text.dart';
@@ -18,11 +19,10 @@ class ProductFormScreen extends ConsumerStatefulWidget {
 
 class _ProductFormScreenState extends ConsumerState<ProductFormScreen> {
   int _langIdx = 1;
-  final _nameCtrl = TextEditingController(text: 'Масло для бороды');
-  final _descCtrl = TextEditingController(
-      text: 'Смягчает жёсткий волос и кожу. Кедр и ветивер, 30 мл.');
-  final _priceCtrl = TextEditingController(text: '4 200');
-  String _category = 'Для бороды';
+  final _nameCtrl = TextEditingController();
+  final _descCtrl = TextEditingController();
+  final _priceCtrl = TextEditingController();
+  String _category = '';
   bool _isAvailable = true;
   bool _saving = false;
 
@@ -62,7 +62,7 @@ class _ProductFormScreenState extends ConsumerState<ProductFormScreen> {
         title: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text('ТОВАР',
+            Text(context.l10n.productFormTitle,
                 style: AppText.headingSm.copyWith(color: context.c.ink)),
             const SizedBox(width: AppSpace.space2),
             adminBadge,
@@ -77,7 +77,7 @@ class _ProductFormScreenState extends ConsumerState<ProductFormScreen> {
                   horizontal: AppSpace.space5, vertical: AppSpace.space4),
               children: [
                 // Photo section
-                Text('ФОТО',
+                Text(context.l10n.productFormPhotosSection,
                     style:
                         AppText.caption.copyWith(color: context.c.inkMuted)),
                 const SizedBox(height: AppSpace.space3),
@@ -153,7 +153,7 @@ class _ProductFormScreenState extends ConsumerState<ProductFormScreen> {
                 const SizedBox(height: AppSpace.space4),
 
                 // Name field
-                Text('Название',
+                Text(context.l10n.productFormNameLabel,
                     style:
                         AppText.caption.copyWith(color: context.c.inkMuted)),
                 const SizedBox(height: AppSpace.space2),
@@ -177,7 +177,7 @@ class _ProductFormScreenState extends ConsumerState<ProductFormScreen> {
                 const SizedBox(height: AppSpace.space4),
 
                 // Description field
-                Text('Описание',
+                Text(context.l10n.productFormDescriptionLabel,
                     style:
                         AppText.caption.copyWith(color: context.c.inkMuted)),
                 const SizedBox(height: AppSpace.space2),
@@ -205,7 +205,7 @@ class _ProductFormScreenState extends ConsumerState<ProductFormScreen> {
                 const SizedBox(height: AppSpace.space4),
 
                 // Category field
-                Text('Категория',
+                Text(context.l10n.productFormCategoryLabel,
                     style:
                         AppText.caption.copyWith(color: context.c.inkMuted)),
                 const SizedBox(height: AppSpace.space2),
@@ -232,7 +232,7 @@ class _ProductFormScreenState extends ConsumerState<ProductFormScreen> {
                 const SizedBox(height: AppSpace.space4),
 
                 // Price field
-                Text('Цена, ֏',
+                Text(context.l10n.productFormPriceLabel,
                     style:
                         AppText.caption.copyWith(color: context.c.inkMuted)),
                 const SizedBox(height: AppSpace.space2),
@@ -271,11 +271,11 @@ class _ProductFormScreenState extends ConsumerState<ProductFormScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('В наличии',
+                            Text(context.l10n.productFormAvailableToggle,
                                 style: AppText.bodySm
                                     .copyWith(color: context.c.ink)),
                             Text(
-                                'Выключенный товар виден, но не заказывается',
+                                context.l10n.productFormAvailableHint,
                                 style: AppText.caption
                                     .copyWith(color: context.c.inkMuted)),
                           ],
@@ -311,7 +311,7 @@ class _ProductFormScreenState extends ConsumerState<ProductFormScreen> {
                   width: double.infinity,
                   child: ElevatedButton(
                     onPressed: _saving ? null : () => context.pop(),
-                    child: const Text('Сохранить'),
+                    child: Text(context.l10n.save),
                   ),
                 ),
                 if (widget.productId != null) ...[
@@ -322,7 +322,7 @@ class _ProductFormScreenState extends ConsumerState<ProductFormScreen> {
                       onPressed: () {},
                       icon: Icon(Icons.delete_outline,
                           size: 16, color: context.c.error),
-                      label: Text('Удалить товар',
+                      label: Text(context.l10n.productFormDeleteButton,
                           style:
                               AppText.bodySm.copyWith(color: context.c.error)),
                     ),

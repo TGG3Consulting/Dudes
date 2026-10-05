@@ -70,7 +70,7 @@ class _ClientDetailScreenState extends ConsumerState<ClientDetailScreen> {
                 border: Border.all(color: context.c.accent),
               ),
               child: Text(
-                'Admin',
+                context.l10n.adminBadgeLabel,
                 style: AppText.caption.copyWith(color: context.c.accent),
               ),
             ),
@@ -80,13 +80,13 @@ class _ClientDetailScreenState extends ConsumerState<ClientDetailScreen> {
       body: clientAsync.when(
         loading: () => const SizedBox.shrink(),
         error: (e, _) => Center(
-          child: Text('Ошибка: $e',
+          child: Text(context.l10n.errorWithDetails('$e'),
               style: AppText.bodyMd.copyWith(color: context.c.error)),
         ),
         data: (client) {
           if (client == null) {
             return Center(
-              child: Text('Клиент не найден',
+              child: Text(context.l10n.clientNotFound,
                   style: AppText.bodyMd.copyWith(color: context.c.inkMuted)),
             );
           }
@@ -146,7 +146,7 @@ class _ClientDetailScreenState extends ConsumerState<ClientDetailScreen> {
                                         .copyWith(color: context.c.inkMuted),
                                   ),
                                 Text(
-                                  'С $since',
+                                  context.l10n.clientSinceDate(since),
                                   style: AppText.caption
                                       .copyWith(color: context.c.inkFaint),
                                 ),
@@ -251,7 +251,7 @@ class _ClientDetailScreenState extends ConsumerState<ClientDetailScreen> {
                         ),
                         padding: const EdgeInsets.all(AppSpace.space1),
                         child: Row(
-                          children: [context.l10n.tabVisits, 'Бонусы']
+                          children: [context.l10n.tabVisits, context.l10n.tabBonuses]
                               .asMap()
                               .entries
                               .map(
@@ -309,13 +309,13 @@ class _ClientDetailScreenState extends ConsumerState<ClientDetailScreen> {
                       else
                         txAsync.when(
                           loading: () => const SizedBox.shrink(),
-                          error: (e, _) => Text('Ошибка: $e',
+                          error: (e, _) => Text(context.l10n.errorWithDetails('$e'),
                               style: AppText.bodySm
                                   .copyWith(color: context.c.error)),
                           data: (txs) {
                             if (txs.isEmpty) {
                               return Center(
-                                child: Text('Транзакций нет',
+                                child: Text(context.l10n.noTransactions,
                                     style: AppText.bodyMd.copyWith(
                                         color: context.c.inkMuted)),
                               );
@@ -409,7 +409,13 @@ class _TxRow extends StatelessWidget {
                       color: context.c.ink, fontWeight: FontWeight.w600),
                 ),
                 Text(
-                  tx.typeLabel,
+                  switch (tx.type) {
+                    'earned' => context.l10n.bonusTypeEarned,
+                    'redeemed' => context.l10n.bonusTypeRedeemed,
+                    'admin_adjustment' => context.l10n.bonusTypeAdjustment,
+                    'expired' => context.l10n.bonusTypeExpired,
+                    _ => tx.type,
+                  },
                   style: AppText.caption.copyWith(color: context.c.inkMuted),
                 ),
               ],

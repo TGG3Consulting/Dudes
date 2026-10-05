@@ -62,7 +62,7 @@ class _AdminOrderDetailScreenState
     } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Ошибка обновления статуса')),
+          SnackBar(content: Text(context.l10n.orderStatusUpdateError)),
         );
       }
     } finally {
@@ -296,7 +296,7 @@ class _AdminOrderDetailScreenState
                       ] else
                         Padding(
                           padding: const EdgeInsets.all(AppSpace.space4),
-                          child: Text('Загрузка...',
+                          child: Text(context.l10n.loading,
                               style: AppText.caption
                                   .copyWith(color: context.c.inkMuted)),
                         ),
@@ -315,20 +315,20 @@ class _AdminOrderDetailScreenState
                   child: Column(
                     children: [
                       _KVRow(label: context.l10n.paymentLabel, value: context.l10n.paymentValue),
-                      _KVRow(label: context.l10n.pickupLabel, value: 'Пушкина 21'),
+                      _KVRow(label: context.l10n.pickupLabel, value: context.l10n.pickupAddress),
                       if (order != null) ...[
                         _KVRow(
                             label: context.l10n.createdLabel,
                             value:
                                 '${order.createdAt.day.toString().padLeft(2, '0')}.${order.createdAt.month.toString().padLeft(2, '0')} · ${order.createdAt.hour.toString().padLeft(2, '0')}:${order.createdAt.minute.toString().padLeft(2, '0')}'),
                         _KVRow(
-                            label: 'Комментарий',
+                            label: context.l10n.orderNoteLabel,
                             value: order.note ?? '—',
                             isLast: true),
                       ] else ...[
                         _KVRow(label: context.l10n.createdLabel, value: '—'),
                         _KVRow(
-                            label: 'Комментарий', value: '—', isLast: true),
+                            label: context.l10n.orderNoteLabel, value: '—', isLast: true),
                       ],
                     ],
                   ),
@@ -440,7 +440,7 @@ class _AdminOrderDetailScreenState
                       borderRadius: BorderRadius.circular(AppRadius.radiusMd),
                     ),
                     child: Text(
-                      isCancelled ? 'Заказ отменён' : 'Заказ выдан клиенту',
+                      isCancelled ? context.l10n.orderCancelledStatus : context.l10n.orderIssuedStatus,
                       textAlign: TextAlign.center,
                       style: AppText.bodyMd.copyWith(
                         color: isCancelled

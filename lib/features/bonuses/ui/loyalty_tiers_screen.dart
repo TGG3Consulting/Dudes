@@ -7,6 +7,7 @@ import '../../../theme/app_text.dart';
 import '../../../widgets/dudes_app_bar.dart';
 import '../../../widgets/theme_toggle_button.dart' show ThemeToggleButton;
 import '../../../core/locale/l10n_extension.dart';
+import '../../../core/locale/locale_provider.dart';
 import '../domain/bonus_provider.dart';
 import '../domain/bonus_models.dart';
 
@@ -19,6 +20,7 @@ class LoyaltyTiersScreen extends ConsumerWidget {
     final bonusAsync = ref.watch(userBonusProvider);
     final currentTierAsync = ref.watch(currentTierProvider);
     final nextTierAsync = ref.watch(nextTierProvider);
+    final lang = ref.watch(localeProvider).languageCode;
 
     return Scaffold(
       appBar: DudesAppBar(
@@ -37,7 +39,7 @@ class LoyaltyTiersScreen extends ConsumerWidget {
               const SizedBox(height: AppSpace.space3),
               ElevatedButton(
                 onPressed: () => ref.invalidate(loyaltyTiersProvider),
-                child: const Text('Повторить'),
+                child: Text(context.l10n.retry),
               ),
             ],
           ),
@@ -74,6 +76,7 @@ class LoyaltyTiersScreen extends ConsumerWidget {
                           index: i,
                           isCurrent: isCurrent,
                           isFuture: isFuture,
+                          lang: lang,
                         ),
                         if (i < tiers.length - 1)
                           const SizedBox(height: AppSpace.space3),
@@ -122,7 +125,7 @@ class LoyaltyTiersScreen extends ConsumerWidget {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    'ДО ${nextTier.name.toUpperCase()} ОСТАЛОСЬ',
+                                    context.l10n.untilNextTierLabel(nextTier.localizedName(lang).toUpperCase()),
                                     style: AppText.caption.copyWith(
                                       color: context.c.inkInverse
                                           .withValues(alpha: 0.65),
@@ -130,7 +133,7 @@ class LoyaltyTiersScreen extends ConsumerWidget {
                                   ),
                                   const SizedBox(height: AppSpace.space1),
                                   Text(
-                                    '${nextTier.minVisits - visitCount} визитов',
+                                    context.l10n.visitsRemainingCount(nextTier.minVisits - visitCount),
                                     style: AppText.amountMd
                                         .copyWith(color: context.c.inkInverse),
                                   ),
@@ -138,7 +141,7 @@ class LoyaltyTiersScreen extends ConsumerWidget {
                               ),
                             ),
                             Text(
-                              'в этом месяце',
+                              context.l10n.thisMonth,
                               style: AppText.bodySm.copyWith(
                                 color: context.c.inkInverse
                                     .withValues(alpha: 0.65),
@@ -184,12 +187,14 @@ class _TierRow extends StatelessWidget {
   final int index;
   final bool isCurrent;
   final bool isFuture;
+  final String lang;
 
   const _TierRow({
     required this.tier,
     required this.index,
     required this.isCurrent,
     required this.isFuture,
+    required this.lang,
   });
 
   @override
@@ -232,7 +237,7 @@ class _TierRow extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                tier.name,
+                tier.localizedName(lang),
                 style: AppText.bodySm.copyWith(
                   color: inkColor,
                   fontWeight: FontWeight.w600,
@@ -242,7 +247,7 @@ class _TierRow extends StatelessWidget {
               Text(
                 tier.minVisits == 0
                     ? context.l10n.fromFirstVisit
-                    : 'от ${tier.minVisits} визитов',
+                    : context.l10n.fromVisitsCount(tier.minVisits),
                 style: AppText.caption.copyWith(color: context.c.inkMuted),
               ),
             ],

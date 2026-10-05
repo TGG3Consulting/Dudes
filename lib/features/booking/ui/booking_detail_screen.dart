@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_metrics.dart';
@@ -10,6 +11,7 @@ import '../../../widgets/theme_toggle_button.dart' show ThemeToggleButton;
 import '../../locations/domain/location_provider.dart';
 import 'my_bookings_screen.dart';
 import '../../../core/locale/l10n_extension.dart';
+import '../../../core/locale/locale_provider.dart';
 
 class BookingDetailScreen extends ConsumerStatefulWidget {
   final String id;
@@ -39,13 +41,13 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
         context.pop();
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Не удалось отменить запись')),
+          SnackBar(content: Text(context.l10n.snackbarCancelFailed)),
         );
       }
     } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Ошибка соединения')),
+          SnackBar(content: Text(context.l10n.snackbarConnectionError)),
         );
       }
     } finally {
@@ -53,14 +55,8 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
     }
   }
 
-  String _formatDatetime(DateTime dt) {
-    const weekdays = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
-    const months = [
-      '', 'января', 'февраля', 'марта', 'апреля', 'мая', 'июня',
-      'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'
-    ];
-    final wd = weekdays[dt.weekday - 1];
-    return '$wd, ${dt.day} ${months[dt.month]}';
+  String _formatDatetime(DateTime dt, String lang) {
+    return DateFormat('E, d MMMM', lang).format(dt);
   }
 
   String _formatTime(DateTime dt) =>
@@ -69,6 +65,7 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
   @override
   Widget build(BuildContext context) {
     final bookingsAsync = ref.watch(myBookingsProvider);
+    final lang = ref.watch(localeProvider).languageCode;
     final ink = context.c.ink;
     final inkMuted = context.c.inkMuted;
     final bgBase = context.c.bgBase;
@@ -89,7 +86,7 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
             children: [
               Icon(Icons.error_outline, size: 48, color: context.c.error),
               const SizedBox(height: AppSpace.space3),
-              Text('Не удалось загрузить запись',
+              Text(context.l10n.errorLoadBooking,
                   style: AppText.bodyMd.copyWith(color: ink)),
             ],
           ),
@@ -103,13 +100,13 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
 
           if (record == null) {
             return Center(
-              child: Text('Запись не найдена',
+              child: Text(context.l10n.bookingNotFound,
                   style: AppText.bodyMd.copyWith(color: inkMuted)),
             );
           }
 
           final r = record;
-          final dateStr = _formatDatetime(r.datetime.toLocal());
+          final dateStr = _formatDatetime(r.datetime.toLocal(), lang);
           final timeStr = _formatTime(r.datetime.toLocal());
 
           return Stack(
@@ -189,7 +186,7 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
                                     inkMuted: inkMuted),
                                 _KvRow(
                                     label: context.l10n.detailLabelDuration,
-                                    value: '45 мин',
+                                    value: context.l10n.detailDurationValue,
                                     line: line,
                                     ink: ink,
                                     inkMuted: inkMuted,
@@ -273,7 +270,7 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
                                 '/booking',
                                 extra: {'rescheduleRecordId': int.tryParse(widget.id)},
                               ),
-                              child: const Text('ПЕРЕНЕСТИ'),
+                              child: Text(context.l10n.buttonRescheduleDetail),
                             ),
                           ),
                           const SizedBox(height: AppSpace.space2),

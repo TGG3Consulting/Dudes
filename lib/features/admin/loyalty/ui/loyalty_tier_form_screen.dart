@@ -69,7 +69,7 @@ class _LoyaltyTierFormScreenState
         borderRadius: BorderRadius.circular(AppRadius.radiusPill),
         border: Border.all(color: context.c.accent),
       ),
-      child: Text('Admin',
+      child: Text(context.l10n.adminBadgeLabel,
           style: AppText.caption.copyWith(color: context.c.accent)),
     );
 
@@ -107,13 +107,13 @@ class _LoyaltyTierFormScreenState
                   child: Column(
                     children: [
                       _LangField(
-                          label: 'Հայերեն', controller: _nameHyCtrl),
+                          label: context.l10n.langNameHy, controller: _nameHyCtrl),
                       Container(height: 1, color: context.c.line),
                       _LangField(
                           label: context.l10n.tierNameRussianLabel, controller: _nameRuCtrl),
                       Container(height: 1, color: context.c.line),
                       _LangField(
-                          label: 'English', controller: _nameEnCtrl, isLast: true),
+                          label: context.l10n.langNameEn, controller: _nameEnCtrl, isLast: true),
                     ],
                   ),
                 ),
@@ -142,7 +142,7 @@ class _LoyaltyTierFormScreenState
                   ),
                 ),
                 const SizedBox(height: AppSpace.space2),
-                Text("Между «Свой» (20 000) и VIP (50 000)",
+                Text(context.l10n.tierThresholdHint,
                     style: AppText.caption.copyWith(color: context.c.inkMuted)),
                 const SizedBox(height: AppSpace.space4),
 
@@ -221,7 +221,7 @@ class _LoyaltyTierFormScreenState
                             style: AppText.caption
                                 .copyWith(color: context.c.inkMuted),
                             children: [
-                              const TextSpan(text: 'Стрижка 6 000 ֏ → '),
+                              TextSpan(text: context.l10n.tierBonusPreviewPrefix),
                               TextSpan(
                                 text: '+${(6000 * _percent / 100).round()}',
                                 style: AppText.caption
@@ -252,7 +252,7 @@ class _LoyaltyTierFormScreenState
                             Text(context.l10n.tierActiveLabel,
                                 style: AppText.bodySm
                                     .copyWith(color: context.c.ink)),
-                            Text('Сейчас на уровне 187 клиентов',
+                            Text(context.l10n.tierClientsCountHint(187),
                                 style: AppText.caption
                                     .copyWith(color: context.c.inkMuted)),
                           ],
@@ -282,7 +282,7 @@ class _LoyaltyTierFormScreenState
                       const SizedBox(width: AppSpace.space3),
                       Expanded(
                         child: Text(
-                          'Изменение процента действует со следующего визита. Уже начисленные баллы не пересчитываются.',
+                          context.l10n.tierPercentChangeNote,
                           style: AppText.caption
                               .copyWith(color: context.c.inkMuted),
                         ),
@@ -341,7 +341,7 @@ class _LoyaltyTierFormScreenState
                       } catch (e) {
                         if (mounted) {
                           ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(content: Text('Ошибка: $e')),
+                            SnackBar(content: Text(context.l10n.errorWithDetails('$e'))),
                           );
                         }
                       } finally {

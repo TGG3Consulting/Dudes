@@ -31,7 +31,7 @@ final altegioServicesProvider =
       .invoke('altegio-services', queryParameters: {'company_id': companyId});
 
   if (response.status != 200) {
-    throw Exception('Ошибка загрузки услуг: ${response.status}');
+    throw Exception('Failed to load services: ${response.status}');
   }
 
   final json = response.data as Map<String, dynamic>;
@@ -48,7 +48,7 @@ final altegioServicesProvider =
   final categoryNames = <int, String>{
     for (final c in rawCategories)
       (c as Map<String, dynamic>)['id'] as int:
-          c['title'] as String? ?? 'Услуги',
+          c['title'] as String? ?? '',
   };
 
   final byCategory = <int, List<ServiceModel>>{};
@@ -64,7 +64,7 @@ final altegioServicesProvider =
   return byCategory.entries
       .map((e) => ServiceCategoryModel(
             id: e.key,
-            name: categoryNames[e.key] ?? 'Услуги',
+            name: categoryNames[e.key] ?? '',
             services: e.value,
           ))
       .toList();
@@ -97,7 +97,7 @@ final altegioStaffProvider =
   );
 
   if (response.status != 200) {
-    throw Exception('Ошибка загрузки мастеров: ${response.status}');
+    throw Exception('Failed to load barbers: ${response.status}');
   }
 
   // Altegio returns a plain array: [{id, name, specialization, avatar, ...}]
@@ -146,7 +146,7 @@ final altegioSlotsProvider =
   );
 
   if (response.status != 200) {
-    throw Exception('Ошибка загрузки слотов: ${response.status}');
+    throw Exception('Failed to load slots: ${response.status}');
   }
 
   // Altegio returns a plain array: [{time, seance_length, sum_length, datetime}]

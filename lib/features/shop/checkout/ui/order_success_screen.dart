@@ -69,7 +69,7 @@ class OrderSuccessScreen extends StatelessWidget {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Text('Номер', style: AppText.bodySm.copyWith(color: inkMuted)),
+                          Text(context.l10n.orderNumber, style: AppText.bodySm.copyWith(color: inkMuted)),
                           const SizedBox(width: AppSpace.space2),
                           Text(
                             '№ $orderId',
@@ -97,7 +97,7 @@ class OrderSuccessScreen extends StatelessWidget {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  'Пушкина 21, Ереван',
+                                  context.l10n.pickupAddressFull,
                                   style: AppText.headingSm.copyWith(
                                       color: ink),
                                 ),

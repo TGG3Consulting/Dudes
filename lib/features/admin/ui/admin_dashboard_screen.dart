@@ -18,32 +18,16 @@ class AdminDashboardScreen extends ConsumerStatefulWidget {
 }
 
 class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
-  String _todayLabel() {
+  String _todayLabel(BuildContext context) {
     final now = DateTime.now();
     final fmt = DateFormat('d MMMM, EEEE', 'ru');
-    return "Dude's на Пушкина · ${fmt.format(now)}";
+    return "${context.l10n.salonFullName} · ${fmt.format(now)}";
   }
 
   String _fmtBonuses(int n) {
     if (n >= 1000000) return '${(n / 1000000).toStringAsFixed(1)}М';
     if (n >= 1000) return '${n ~/ 1000}К';
     return '$n';
-  }
-
-  String _ordersWord(int n) {
-    final mod10 = n % 10;
-    final mod100 = n % 100;
-    if (mod10 == 1 && mod100 != 11) return '$n заказ';
-    if (mod10 >= 2 && mod10 <= 4 && (mod100 < 10 || mod100 >= 20)) return '$n заказа';
-    return '$n заказов';
-  }
-
-  String _dayWord(int days) {
-    final mod10 = days % 10;
-    final mod100 = days % 100;
-    if (mod10 == 1 && mod100 != 11) return 'день';
-    if (mod10 >= 2 && mod10 <= 4 && (mod100 < 10 || mod100 >= 20)) return 'дня';
-    return 'дней';
   }
 
   @override
@@ -80,11 +64,11 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
     if (pendingList.isNotEmpty) {
       final diff = now.difference(pendingList.first.createdAt);
       if (diff.inDays >= 1) {
-        oldestLabel = 'Самый старый ждёт ${diff.inDays} ${_dayWord(diff.inDays)}';
+        oldestLabel = context.l10n.oldestOrderWaitingDays(diff.inDays);
       } else if (diff.inHours >= 1) {
-        oldestLabel = 'Самый старый ждёт ${diff.inHours} ч';
+        oldestLabel = context.l10n.oldestOrderWaitingHours(diff.inHours);
       } else {
-        oldestLabel = 'Только что поступил';
+        oldestLabel = context.l10n.justReceived;
       }
     }
 
@@ -122,7 +106,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                 border: Border.all(color: context.c.accent),
               ),
               child: Text(
-                'Admin',
+                context.l10n.adminBadgeLabel,
                 style: AppText.caption.copyWith(color: context.c.accent),
               ),
             ),
@@ -136,7 +120,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
         ),
         children: [
           Text(
-            _todayLabel(),
+            _todayLabel(context),
             style: AppText.bodySm.copyWith(color: context.c.inkMuted),
           ),
           const SizedBox(height: AppSpace.space4),
@@ -148,7 +132,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                 child: _StatCard(
                   label: context.l10n.visitsTodayLabel,
                   value: visits != null ? '${visits.attended}' : '—',
-                  suffix: visits != null && visits.total > 0 ? 'из ${visits.total}' : null,
+                  suffix: visits != null && visits.total > 0 ? context.l10n.outOfTotal(visits.total) : null,
                 ),
               ),
               const SizedBox(width: AppSpace.space3),
@@ -209,7 +193,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              '${_ordersWord(pendingOrders)} без подтверждения',
+                              context.l10n.pendingOrdersAlertText(pendingOrders),
                               style: AppText.bodySm.copyWith(
                                 color: context.c.ink,
                                 fontWeight: FontWeight.w600,
@@ -233,7 +217,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                     width: double.infinity,
                     child: ElevatedButton(
                       onPressed: () => context.push('/admin/orders'),
-                      child: const Text('Разобрать заказы'),
+                      child: Text(context.l10n.resolveOrdersButton),
                     ),
                   ),
                 ],

@@ -1563,4 +1563,588 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get saveSettingsButton => 'Save';
+
+  @override
+  String get adminBadgeLabel => 'Admin';
+
+  @override
+  String get defaultClientName => 'Client';
+
+  @override
+  String errorWithDetails(Object details) {
+    return 'Error: $details';
+  }
+
+  @override
+  String get underConstruction => 'Under construction';
+
+  @override
+  String greetingHello(Object name) {
+    return 'HEY, $name';
+  }
+
+  @override
+  String loyaltyProgressText(Object visitCount, Object to, Object tier) {
+    return '$visitCount of $to visits until «$tier»';
+  }
+
+  @override
+  String get promoCard1Title => 'Beard −20%';
+
+  @override
+  String get promoCard1Subtitle => 'Weekdays until 15:00';
+
+  @override
+  String get promoCard2Title => 'Free pomade';
+
+  @override
+  String get promoCard2Subtitle => 'From 15,000 ֏';
+
+  @override
+  String get salonShortName => 'Pushkina';
+
+  @override
+  String get salonFullName => 'Dude\'s at Pushkina';
+
+  @override
+  String get salonAddressShort => 'Pushkina 21';
+
+  @override
+  String get selectServiceFirst => 'Select a service first';
+
+  @override
+  String get step1Subtitle => 'Step 1 of 3 · Dude\'s at Pushkina';
+
+  @override
+  String step2SubtitleTemplate(Object service, Object duration) {
+    return 'Step 2 of 3 · $service, $duration min';
+  }
+
+  @override
+  String step3SubtitleTemplate(Object staffName) {
+    return 'Step 3 of 3 · $staffName';
+  }
+
+  @override
+  String get step3SubtitleAnyStaff => 'Step 3 of 3 · Any barber';
+
+  @override
+  String get anyAvailableStaff => 'Any available barber';
+
+  @override
+  String get anyStaffSubtitle => 'We\'ll match by time — usually faster';
+
+  @override
+  String get anyStaff => 'Any barber';
+
+  @override
+  String nextAvailableSlot(Object slot) {
+    return 'Next slot $slot';
+  }
+
+  @override
+  String get slotsLoadError => 'Could not load time slots';
+
+  @override
+  String get noSlotsForDay => 'No available slots for this day';
+
+  @override
+  String get periodMorning => 'Morning';
+
+  @override
+  String get periodDay => 'Afternoon';
+
+  @override
+  String get periodEvening => 'Evening';
+
+  @override
+  String get slotAvailable => 'available';
+
+  @override
+  String get slotOccupied => 'taken';
+
+  @override
+  String get bookingStepNextButton => 'NEXT';
+
+  @override
+  String get emptyResponse => 'Empty response';
+
+  @override
+  String durationMinutesValue(Object count) {
+    return '$count min';
+  }
+
+  @override
+  String get slotAlreadyTaken =>
+      'This time slot is taken.\nChoose another slot.';
+
+  @override
+  String get noFreeStaffForTime =>
+      'No barbers available at this time.\nChoose another time.';
+
+  @override
+  String get invalidPhoneFormat =>
+      'Invalid phone number format.\nEnter in format +374XXXXXXXX.';
+
+  @override
+  String get bookingUnavailableForPhone =>
+      'Booking unavailable for this phone number.';
+
+  @override
+  String get timeOverlap =>
+      'Selected time overlaps with another booking.\nChoose another time.';
+
+  @override
+  String get authError => 'Authorization error. Try again later.';
+
+  @override
+  String get bookingCreateError =>
+      'Could not create booking. Please try again.';
+
+  @override
+  String get bookingFailedTitle => 'Failed';
+
+  @override
+  String get chooseAnotherTime => 'Choose another time';
+
+  @override
+  String get understood => 'Got it';
+
+  @override
+  String get commentToMasterLabel => 'COMMENT TO BARBER · OPTIONAL';
+
+  @override
+  String get commentToMasterHint => 'e.g. sides shorter than last time';
+
+  @override
+  String get bonusWillBeEarned => 'You\'ll earn for this visit';
+
+  @override
+  String bonusEstimateText(Object estimate) {
+    return '+$estimate bonuses';
+  }
+
+  @override
+  String get rescheduleNote =>
+      'The old booking will be cancelled once the new one is confirmed.';
+
+  @override
+  String get paymentAndCancelPolicy =>
+      'Pay at salon. Cancel no later than 2 hours before your visit.';
+
+  @override
+  String get editBookingButton => 'CHANGE BOOKING';
+
+  @override
+  String get confirmBookingButton => 'CONFIRM BOOKING';
+
+  @override
+  String get phoneNotInProfile =>
+      'Phone not set in your profile. Add it in Profile → Edit.';
+
+  @override
+  String get noConnectionError =>
+      'No connection. Check your internet and try again.';
+
+  @override
+  String get cancelOldBookingError =>
+      'Could not cancel old booking. Please try again.';
+
+  @override
+  String get oldCancelledNewFailed =>
+      'Old booking cancelled, but new one could not be created...';
+
+  @override
+  String untilNextTierLabel(Object tier) {
+    return 'UNTIL $tier';
+  }
+
+  @override
+  String visitsRemainingCount(Object count) {
+    return '$count visits';
+  }
+
+  @override
+  String get bonusExchangeRateShort => '1 point = 1 ֏ off your haircut';
+
+  @override
+  String bonusPercentPerVisit(Object percent) {
+    return '$percent% per visit';
+  }
+
+  @override
+  String get allLoyaltyLevelsButton => 'All loyalty levels';
+
+  @override
+  String get updateStatusError => 'Error updating status';
+
+  @override
+  String get bonusesAccruedPushTitle => 'Bonuses credited';
+
+  @override
+  String bonusesAccruedPushBody(Object amount, Object reason) {
+    return '$amount bonuses credited. Reason: $reason';
+  }
+
+  @override
+  String get bonusesDeductedPushTitle => 'Bonuses deducted';
+
+  @override
+  String bonusesDeductedPushBody(Object amount, Object reason) {
+    return '$amount bonuses deducted. Reason: $reason';
+  }
+
+  @override
+  String visitsCountLabel(Object count) {
+    return 'Visits: $count';
+  }
+
+  @override
+  String totalVisitsAmount(Object amount) {
+    return 'total $amount ֏';
+  }
+
+  @override
+  String get visitAmountFromAltegio => '· from Altegio, editable';
+
+  @override
+  String availableBonusesForDeduction(Object available, Object max) {
+    return 'Available $available · max $max ֏';
+  }
+
+  @override
+  String get defaultVisitDescription => 'Barbershop visit';
+
+  @override
+  String outOfTotal(Object total) {
+    return 'of $total';
+  }
+
+  @override
+  String oldestOrderWaitingDays(Object days) {
+    return 'Oldest waiting $days d.';
+  }
+
+  @override
+  String oldestOrderWaitingHours(Object hours) {
+    return 'Oldest waiting $hours h';
+  }
+
+  @override
+  String get justReceived => 'Just received';
+
+  @override
+  String pendingOrdersAlertText(Object count) {
+    return '$count orders unconfirmed';
+  }
+
+  @override
+  String get productFormTitle => 'PRODUCT';
+
+  @override
+  String get productFormPhotosSection => 'PHOTOS';
+
+  @override
+  String get productFormNameLabel => 'Name';
+
+  @override
+  String get productFormDescriptionLabel => 'Description';
+
+  @override
+  String get productFormCategoryLabel => 'Category';
+
+  @override
+  String get productFormPriceLabel => 'Price, ֏';
+
+  @override
+  String get productFormAvailableToggle => 'In stock';
+
+  @override
+  String get productFormAvailableHint =>
+      'Disabled product is visible but not orderable';
+
+  @override
+  String get productFormDeleteButton => 'Delete product';
+
+  @override
+  String productPriceStockFormat(Object price, Object stock) {
+    return '$price ֏ · left: $stock';
+  }
+
+  @override
+  String get categoryImageUrlHint => 'https://...';
+
+  @override
+  String get langLabelHy => 'Հայ';
+
+  @override
+  String get langLabelRu => 'Рус';
+
+  @override
+  String get langLabelEn => 'Eng';
+
+  @override
+  String get tierThresholdHint => 'Between «Regular» (20,000) and VIP (50,000)';
+
+  @override
+  String get tierBonusPreviewPrefix => 'Haircut 6,000 ֏ → ';
+
+  @override
+  String tierClientsCountHint(Object count) {
+    return '$count clients at this tier now';
+  }
+
+  @override
+  String get tierPercentChangeNote =>
+      'Percentage change takes effect from next visit. Already credited points are not recalculated.';
+
+  @override
+  String get tierSaveError => 'Error saving';
+
+  @override
+  String get settingsBonusRateReadonlyNote => 'Reference only, changed in code';
+
+  @override
+  String get settingsMaxSpendSubtitle => 'How much can be spent per visit';
+
+  @override
+  String get settingsBurnLabel => 'Expiry';
+
+  @override
+  String settingsBurnValueFormat(Object months) {
+    return 'No visits for $months mo';
+  }
+
+  @override
+  String get langNameHy => 'Armenian';
+
+  @override
+  String get langNameEn => 'English';
+
+  @override
+  String get ordersReadyBadge1 => '1 ready';
+
+  @override
+  String ordersReadyBadgeN(Object count) {
+    return '$count ready';
+  }
+
+  @override
+  String get bookingLoadFailed => 'Could not load booking';
+
+  @override
+  String get bookingCancelFailed => 'Could not cancel booking';
+
+  @override
+  String get rescheduleButton => 'RESCHEDULE';
+
+  @override
+  String campaignStepIndicator(Object step) {
+    return 'Step $step of 2';
+  }
+
+  @override
+  String get campaignStep1Header => 'Step 1 of 2 · Text';
+
+  @override
+  String get campaignNoEngWarning =>
+      'Without English, the campaign will only reach users with HАY or RUS language';
+
+  @override
+  String get campaignStep2Header => 'Step 2 of 2 · Audience';
+
+  @override
+  String get scheduleCampaignButton => 'SCHEDULE';
+
+  @override
+  String get campaignAudienceAtSendLabel => 'Audience at send time';
+
+  @override
+  String get campaignTextsLabel => 'Texts';
+
+  @override
+  String locationMissingAltegioIdWarning(Object name) {
+    return '«$name» has no Altegio ID — schedule and bookings for it won\'t load.';
+  }
+
+  @override
+  String locationDeleteConfirmContent(Object name) {
+    return '$name. Bookings and orders will stay in history, but new ones can\'t be made.';
+  }
+
+  @override
+  String locationActiveOrdersWarning(Object count) {
+    return 'There are $count active pickup orders — close them first';
+  }
+
+  @override
+  String clientsFoundText(Object found, Object total) {
+    return 'Found $found of $total';
+  }
+
+  @override
+  String get clearSearchButton => 'Clear';
+
+  @override
+  String sendCampaignToFilteredButton(Object count) {
+    return 'Campaign for these $count';
+  }
+
+  @override
+  String get okButton => 'OK';
+
+  @override
+  String get emptyCartMessage => 'Cart is empty';
+
+  @override
+  String get backToShopButton => 'To Shop';
+
+  @override
+  String orderNumberPrefix(Object id) {
+    return 'Order #$id';
+  }
+
+  @override
+  String get orderStatusUpdateError => 'Error updating status';
+
+  @override
+  String get firstNameHintExample => 'John';
+
+  @override
+  String get orderNoteLabel => 'Comment';
+
+  @override
+  String get pushOrderStatusTitle => 'Order status updated';
+
+  @override
+  String get pushBookingReminderTitle => 'Booking reminder';
+
+  @override
+  String get campaignDemoTitle => 'Come back to your barber';
+
+  @override
+  String campaignSentAt(Object dateTime) {
+    return 'Sent $dateTime';
+  }
+
+  @override
+  String get failedToLoadServices => 'Failed to load services';
+
+  @override
+  String get orderStatusShipped => 'Shipped';
+
+  @override
+  String get orderStatusDelivered => 'Delivered';
+
+  @override
+  String get filterLabelNotVisited => 'Not visited';
+
+  @override
+  String get filterLabelVisitsFrom => 'Visits from';
+
+  @override
+  String get filterLabelLanguage => 'Language';
+
+  @override
+  String get filterNotVisitedFor => 'Not visited for';
+
+  @override
+  String get campaignListTitle1 => 'Beard −20% until Jun 15';
+
+  @override
+  String get campaignListDate1 => 'Send Jun 6 · 11:00';
+
+  @override
+  String get campaignListAudience1 => 'Not visited 60d · Bonus >500';
+
+  @override
+  String get campaignListTitle2 => 'Birthday — 500 bonuses';
+
+  @override
+  String get campaignListAudience2 => 'Text only in RUS';
+
+  @override
+  String get campaignListDate3 => 'May 24 · 11:00';
+
+  @override
+  String get campaignListTitle4 => 'New clipper in store';
+
+  @override
+  String get campaignListDate4 => 'May 18 · 10:00';
+
+  @override
+  String get campaignListAudience4 => 'Not sent: empty ENG text for 54 clients';
+
+  @override
+  String get failedToLoadBarbers => 'Failed to load barbers';
+
+  @override
+  String get bonusTypeEarned => 'Earned';
+
+  @override
+  String get bonusTypeRedeemed => 'Redeemed';
+
+  @override
+  String get bonusTypeAdjustment => 'Adjustment';
+
+  @override
+  String get bonusTypeExpired => 'Expired';
+
+  @override
+  String get bookingStatusConfirmed => 'Confirmed';
+
+  @override
+  String get bookingStatusVisited => 'Visited';
+
+  @override
+  String get bookingStatusNoShow => 'No show';
+
+  @override
+  String get bookingStatusPending => 'Pending';
+
+  @override
+  String get pickupAddressFull => 'Pushkina 21, Yerevan';
+
+  @override
+  String get productsFallbackTitle => 'Products';
+
+  @override
+  String get campaignRecipientsInfo =>
+      'Recipients: push enabled for 128 of 154';
+
+  @override
+  String get reminderOffset1 => '1 day before';
+
+  @override
+  String get reminderPreview1 => 'Tomorrow at 14:30, Ashot is waiting';
+
+  @override
+  String get reminderSendsAt1 => 'sends Jun 4 at 14:30';
+
+  @override
+  String get reminderOffset2 => '3 hours before';
+
+  @override
+  String get reminderPreview2 => 'Today at 14:30, Pushkina 21';
+
+  @override
+  String get reminderSendsAt2 => 'sends Jun 5 at 11:30';
+
+  @override
+  String get reminderOffset3 => '30 minutes before';
+
+  @override
+  String get reminderPreview3 => 'Come out, Ashot is setting up';
+
+  @override
+  String get reminderSendsAt3 => 'sends Jun 5 at 14:00';
+
+  @override
+  String get reminderOffset4 => '15 minutes before';
+
+  @override
+  String get reminderPreview4 => 'Ready and waiting';
+
+  @override
+  String get reminderSendsAt4 => 'disabled';
 }
