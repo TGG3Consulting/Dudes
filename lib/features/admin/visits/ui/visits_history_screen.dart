@@ -7,6 +7,7 @@ import '../../../../widgets/dudes_app_bar.dart';
 import '../../../../widgets/theme_toggle_button.dart' show ThemeToggleButton;
 import '../../domain/admin_models.dart';
 import '../../domain/admin_provider.dart';
+import '../../../../core/locale/l10n_extension.dart';
 
 class VisitsHistoryScreen extends ConsumerStatefulWidget {
   const VisitsHistoryScreen({super.key});
@@ -43,7 +44,7 @@ class _VisitsHistoryScreenState extends ConsumerState<VisitsHistoryScreen> {
         title: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text('ВИЗИТЫ',
+            Text(context.l10n.visitsTitle,
                 style: AppText.headingSm.copyWith(color: context.c.ink)),
             const SizedBox(width: AppSpace.space2),
             adminBadge,
@@ -99,7 +100,7 @@ class _VisitsHistoryScreenState extends ConsumerState<VisitsHistoryScreen> {
             Padding(
               padding:
                   const EdgeInsets.symmetric(vertical: AppSpace.space4),
-              child: Text('Нет подтверждённых визитов',
+              child: Text(context.l10n.noConfirmedVisits,
                   style: AppText.bodySm
                       .copyWith(color: context.c.inkMuted)),
             )

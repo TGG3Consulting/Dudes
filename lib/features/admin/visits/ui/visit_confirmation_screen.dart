@@ -9,6 +9,7 @@ import '../../../../widgets/dudes_app_bar.dart';
 import '../../../../widgets/theme_toggle_button.dart' show ThemeToggleButton;
 import '../../domain/admin_models.dart';
 import '../../domain/admin_provider.dart';
+import '../../../../core/locale/l10n_extension.dart';
 import '../../../bonuses/domain/bonus_provider.dart' show loyaltyTiersProvider;
 
 class VisitConfirmationScreen extends ConsumerStatefulWidget {
@@ -175,7 +176,7 @@ class _VisitConfirmationScreenState
         title: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text('ВИЗИТ',
+            Text(context.l10n.visitTitle,
                 style: AppText.headingSm.copyWith(color: context.c.ink)),
             const SizedBox(width: AppSpace.space2),
             adminBadge,
@@ -289,7 +290,7 @@ class _VisitConfirmationScreenState
 
                 // "Записи на сегодня"
                 const SizedBox(height: AppSpace.space2),
-                Text('Записи на сегодня',
+                Text(context.l10n.todayBookingsLabel,
                     style:
                         AppText.caption.copyWith(color: context.c.inkMuted)),
                 const SizedBox(height: AppSpace.space2),
@@ -309,7 +310,7 @@ class _VisitConfirmationScreenState
                       padding:
                           const EdgeInsets.symmetric(vertical: AppSpace.space3),
                       child: Text(
-                        'Записей на сегодня нет',
+                        context.l10n.noBookingsToday,
                         style: AppText.bodySm
                             .copyWith(color: context.c.inkMuted),
                       ),
@@ -397,7 +398,7 @@ class _VisitConfirmationScreenState
 
                 // Amount field
                 const SizedBox(height: AppSpace.space2),
-                Text('Сумма визита · из Altegio, можно поправить',
+                Text('${context.l10n.visitAmountLabel} · из Altegio, можно поправить',
                     style:
                         AppText.caption.copyWith(color: context.c.inkMuted)),
                 const SizedBox(height: AppSpace.space2),
@@ -453,7 +454,7 @@ class _VisitConfirmationScreenState
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text('Списать бонусы',
+                                  Text(context.l10n.deductBonusesLabel,
                                       style: AppText.bodySm
                                           .copyWith(color: context.c.ink)),
                                   Text(
@@ -493,7 +494,7 @@ class _VisitConfirmationScreenState
                               Column(
                                 crossAxisAlignment: CrossAxisAlignment.end,
                                 children: [
-                                  Text('К оплате наличными',
+                                  Text(context.l10n.cashToPayLabel,
                                       style: AppText.caption
                                           .copyWith(color: context.c.inkMuted)),
                                   Text('$_cashToPay ֏',
@@ -546,7 +547,7 @@ class _VisitConfirmationScreenState
                   child: ElevatedButton(
                     onPressed:
                         _loading || _foundClient == null ? null : _confirm,
-                    child: const Text('Подтвердить визит'),
+                    child: Text(context.l10n.confirmVisitButton),
                   ),
                 ),
                 const SizedBox(height: AppSpace.space2),
@@ -554,7 +555,7 @@ class _VisitConfirmationScreenState
                   width: double.infinity,
                   child: TextButton(
                     onPressed: _loading ? null : _noShow,
-                    child: Text('Клиент не пришёл',
+                    child: Text(context.l10n.clientNoShowButton,
                         style: AppText.bodySm
                             .copyWith(color: context.c.inkMuted)),
                   ),

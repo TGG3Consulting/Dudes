@@ -8,6 +8,7 @@ import '../../../theme/app_text.dart';
 import '../../../widgets/dudes_app_bar.dart';
 import '../../../widgets/theme_toggle_button.dart' show ThemeToggleButton;
 import '../domain/admin_provider.dart';
+import '../../../core/locale/l10n_extension.dart';
 
 class AdminDashboardScreen extends ConsumerStatefulWidget {
   const AdminDashboardScreen({super.key});
@@ -106,7 +107,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
             ),
             const SizedBox(width: AppSpace.space2),
             Text(
-              'АДМИНКА',
+              context.l10n.adminTitle,
               style: AppText.headingSm.copyWith(color: context.c.ink),
             ),
             const SizedBox(width: AppSpace.space2),
@@ -145,7 +146,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
             children: [
               Expanded(
                 child: _StatCard(
-                  label: 'Визиты сегодня',
+                  label: context.l10n.visitsTodayLabel,
                   value: visits != null ? '${visits.attended}' : '—',
                   suffix: visits != null && visits.total > 0 ? 'из ${visits.total}' : null,
                 ),
@@ -153,7 +154,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
               const SizedBox(width: AppSpace.space3),
               Expanded(
                 child: _StatCard(
-                  label: 'Новые клиенты (MobApp)',
+                  label: context.l10n.newClientsMobAppLabel,
                   value: '$newThisMonth',
                   badge: newPrevMonth > 0 || newThisMonth > 0
                       ? (clientDelta >= 0 ? '+$clientDelta' : '$clientDelta')
@@ -168,7 +169,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
             children: [
               Expanded(
                 child: _StatCard(
-                  label: 'Заказы ждут',
+                  label: context.l10n.ordersWaitingLabel,
                   value: '$pendingOrders',
                   valueColor: pendingOrders > 0 ? context.c.accent : null,
                   accentBorder: pendingOrders > 0,
@@ -177,7 +178,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
               const SizedBox(width: AppSpace.space3),
               Expanded(
                 child: _StatCard(
-                  label: 'Бонусов за месяц',
+                  label: context.l10n.bonusesThisMonthLabel,
                   value: _fmtBonuses(bonusTotal),
                 ),
               ),
@@ -243,7 +244,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
           const SizedBox(height: AppSpace.space5),
 
           Text(
-            'РАЗДЕЛЫ',
+            context.l10n.sectionsSectionHeader,
             style: AppText.caption.copyWith(color: context.c.inkMuted),
           ),
           const SizedBox(height: AppSpace.space3),
@@ -259,12 +260,12 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
               children: [
                 _NavRow(
                   icon: Icons.check_circle_outline,
-                  label: 'Подтверждение визита',
+                  label: context.l10n.navVisitConfirmation,
                   onTap: () => context.push('/admin/visits/confirm'),
                 ),
                 _NavRow(
                   icon: Icons.people_outline,
-                  label: 'Клиенты',
+                  label: context.l10n.navClients,
                   onTap: () => context.push('/admin/clients'),
                   trailing: Text(
                     '$clientCount',
@@ -273,12 +274,12 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                 ),
                 _NavRow(
                   icon: Icons.bar_chart_outlined,
-                  label: 'История визитов',
+                  label: context.l10n.navVisitsHistory,
                   onTap: () => context.push('/admin/visits'),
                 ),
                 _NavRow(
                   icon: Icons.shopping_bag_outlined,
-                  label: 'Заказы',
+                  label: context.l10n.navOrders,
                   onTap: () => context.push('/admin/orders'),
                   trailing: pendingOrders > 0
                       ? Container(
@@ -300,32 +301,32 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                 ),
                 _NavRow(
                   icon: Icons.inventory_2_outlined,
-                  label: 'Товары и категории',
+                  label: context.l10n.navProductsAndCategories,
                   onTap: () => context.push('/admin/products'),
                 ),
                 _NavRow(
                   icon: Icons.send_outlined,
-                  label: 'Рассылки',
+                  label: context.l10n.navCampaigns,
                   onTap: () => context.push('/admin/campaigns'),
                 ),
                 _NavRow(
                   icon: Icons.notifications_outlined,
-                  label: 'Напоминания о записи',
+                  label: context.l10n.navBookingReminders,
                   onTap: () => context.push('/admin/reminders'),
                 ),
                 _NavRow(
                   icon: Icons.star_outline,
-                  label: 'Уровни лояльности',
+                  label: context.l10n.navLoyaltyLevels,
                   onTap: () => context.push('/admin/loyalty'),
                 ),
                 _NavRow(
                   icon: Icons.location_on_outlined,
-                  label: 'Салоны',
+                  label: context.l10n.navSalons,
                   onTap: () => context.push('/admin/locations'),
                 ),
                 _NavRow(
                   icon: Icons.tune_outlined,
-                  label: 'Общие настройки',
+                  label: context.l10n.navGeneralSettings,
                   onTap: () => context.push('/admin/settings'),
                   isLast: true,
                 ),

@@ -10,6 +10,7 @@ import '../../domain/admin_provider.dart';
 import '../../../bonuses/domain/bonus_models.dart';
 import '../../../../widgets/dudes_app_bar.dart';
 import '../../../../widgets/theme_toggle_button.dart' show ThemeToggleButton;
+import '../../../../core/locale/l10n_extension.dart';
 
 class ClientDetailScreen extends ConsumerStatefulWidget {
   final String clientId;
@@ -30,11 +31,11 @@ class _ClientDetailScreenState extends ConsumerState<ClientDetailScreen> {
     return '${parts[0][0]}${parts[1][0]}'.toUpperCase();
   }
 
-  String _tierName(int visits) {
-    if (visits >= 15) return 'VIP';
-    if (visits >= 8) return 'Красавчик';
-    if (visits >= 3) return 'Свой';
-    return 'Новичок';
+  String _tierName(BuildContext context, int visits) {
+    if (visits >= 15) return context.l10n.tierVip;
+    if (visits >= 8) return context.l10n.tierHandsome;
+    if (visits >= 3) return context.l10n.tierRegular;
+    return context.l10n.tierNewcomer;
   }
 
   String _tierPercent(int visits) {
@@ -56,7 +57,7 @@ class _ClientDetailScreenState extends ConsumerState<ClientDetailScreen> {
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              'КЛИЕНТ',
+              context.l10n.clientTitle,
               style: AppText.headingSm.copyWith(color: context.c.ink),
             ),
             const SizedBox(width: AppSpace.space2),
@@ -90,7 +91,7 @@ class _ClientDetailScreenState extends ConsumerState<ClientDetailScreen> {
             );
           }
 
-          final tier = _tierName(client.visitCount);
+          final tier = _tierName(context, client.visitCount);
           final pct = _tierPercent(client.visitCount);
           final since = DateFormat('dd.MM.yyyy').format(client.createdAt);
 
@@ -174,7 +175,7 @@ class _ClientDetailScreenState extends ConsumerState<ClientDetailScreen> {
                                         CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        'УРОВЕНЬ',
+                                        context.l10n.tierLevelHeader,
                                         style: AppText.caption.copyWith(
                                           color: context.c.inkInverse
                                               .withValues(alpha: 0.65),
@@ -195,7 +196,7 @@ class _ClientDetailScreenState extends ConsumerState<ClientDetailScreen> {
                                   crossAxisAlignment: CrossAxisAlignment.end,
                                   children: [
                                     Text(
-                                      'БОНУСЫ',
+                                      context.l10n.bonusesHeader,
                                       style: AppText.caption.copyWith(
                                         color: context.c.inkInverse
                                             .withValues(alpha: 0.65),
@@ -221,7 +222,7 @@ class _ClientDetailScreenState extends ConsumerState<ClientDetailScreen> {
                               children: [
                                 Expanded(
                                   child: Text(
-                                    'Визитов всего',
+                                    context.l10n.totalVisitsLabel,
                                     style: AppText.bodySm.copyWith(
                                       color: context.c.inkInverse
                                           .withValues(alpha: 0.75),
@@ -250,7 +251,7 @@ class _ClientDetailScreenState extends ConsumerState<ClientDetailScreen> {
                         ),
                         padding: const EdgeInsets.all(AppSpace.space1),
                         child: Row(
-                          children: ['Визиты', 'Бонусы']
+                          children: [context.l10n.tabVisits, 'Бонусы']
                               .asMap()
                               .entries
                               .map(
@@ -300,7 +301,7 @@ class _ClientDetailScreenState extends ConsumerState<ClientDetailScreen> {
                       if (_tab == 0)
                         Center(
                           child: Text(
-                            'Данные визитов из Altegio',
+                            context.l10n.visitsFromAltegioNote,
                             style: AppText.bodySm
                                 .copyWith(color: context.c.inkMuted),
                           ),
@@ -357,7 +358,7 @@ class _ClientDetailScreenState extends ConsumerState<ClientDetailScreen> {
                   child: ElevatedButton(
                     onPressed: () =>
                         context.push('/admin/clients/${widget.clientId}/bonus'),
-                    child: const Text('Скорректировать бонусы'),
+                    child: Text(context.l10n.adjustBonusesButton),
                   ),
                 ),
               ),
@@ -403,7 +404,7 @@ class _TxRow extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  tx.description ?? (isPos ? 'Начисление' : 'Списание'),
+                  tx.description ?? (isPos ? context.l10n.txTypeAccrual : context.l10n.txTypeDeduction),
                   style: AppText.bodySm.copyWith(
                       color: context.c.ink, fontWeight: FontWeight.w600),
                 ),

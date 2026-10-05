@@ -8,6 +8,7 @@ import '../../../../widgets/dudes_app_bar.dart';
 import '../../../../widgets/theme_toggle_button.dart' show ThemeToggleButton;
 import '../../domain/admin_models.dart';
 import '../../domain/admin_provider.dart';
+import '../../../../core/locale/l10n_extension.dart';
 
 class ClientsListScreen extends ConsumerStatefulWidget {
   const ClientsListScreen({super.key});
@@ -44,7 +45,7 @@ class _ClientsListScreenState extends ConsumerState<ClientsListScreen> {
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              'КЛИЕНТЫ',
+              context.l10n.clientsTitle,
               style: AppText.headingSm.copyWith(color: context.c.ink),
             ),
             const SizedBox(width: AppSpace.space2),
@@ -80,7 +81,7 @@ class _ClientsListScreenState extends ConsumerState<ClientsListScreen> {
             children: [
               Icon(Icons.error_outline, size: 48, color: context.c.error),
               const SizedBox(height: AppSpace.space3),
-              Text('Не удалось загрузить клиентов',
+              Text(context.l10n.loadClientsError,
                   style: AppText.bodyMd.copyWith(color: context.c.inkMuted)),
               TextButton(
                 onPressed: () => ref.invalidate(adminClientsProvider),
@@ -122,7 +123,7 @@ class _ClientsListScreenState extends ConsumerState<ClientsListScreen> {
                           style:
                               AppText.bodyMd.copyWith(color: context.c.ink),
                           decoration: InputDecoration(
-                            hintText: 'Имя, телефон или email',
+                            hintText: context.l10n.searchHintNamePhoneEmail,
                             hintStyle: AppText.bodyMd
                                 .copyWith(color: context.c.inkMuted),
                             prefixIcon: Icon(Icons.search,
@@ -181,7 +182,7 @@ class _ClientsListScreenState extends ConsumerState<ClientsListScreen> {
                           child: Padding(
                             padding: const EdgeInsets.only(top: AppSpace.space8),
                             child: Text(
-                              'Клиентов не найдено',
+                              context.l10n.clientsNotFound,
                               style: AppText.bodyMd
                                   .copyWith(color: context.c.inkMuted),
                             ),

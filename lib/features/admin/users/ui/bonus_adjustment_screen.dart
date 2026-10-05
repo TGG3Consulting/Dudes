@@ -9,6 +9,7 @@ import '../../../../core/services/push_notification_sender.dart';
 import '../../domain/admin_provider.dart';
 import '../../../../widgets/dudes_app_bar.dart';
 import '../../../../widgets/theme_toggle_button.dart' show ThemeToggleButton;
+import '../../../../core/locale/l10n_extension.dart';
 
 class BonusAdjustmentScreen extends ConsumerStatefulWidget {
   final String clientId;
@@ -40,12 +41,12 @@ class _BonusAdjustmentScreenState
     final amountStr = _amountCtrl.text.trim();
     final amount = double.tryParse(amountStr);
     if (amount == null || amount <= 0) {
-      setState(() => _error = 'Введите корректную сумму');
+      setState(() => _error = context.l10n.invalidAmountError);
       return;
     }
     final reason = _reasonCtrl.text.trim();
     if (reason.isEmpty) {
-      setState(() => _error = 'Введите причину');
+      setState(() => _error = context.l10n.emptyReasonError);
       return;
     }
     setState(() {
@@ -121,7 +122,7 @@ class _BonusAdjustmentScreenState
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              'БОНУСЫ КЛИЕНТА',
+              context.l10n.clientBonusesTitle,
               style: AppText.headingSm.copyWith(color: context.c.ink),
             ),
             const SizedBox(width: AppSpace.space2),
@@ -203,13 +204,13 @@ class _BonusAdjustmentScreenState
                   child: Row(
                     children: [
                       _SegBtn(
-                        label: 'Начислить',
+                        label: context.l10n.accrueSegment,
                         icon: Icons.add,
                         selected: _isAdd,
                         onTap: () => setState(() => _isAdd = true),
                       ),
                       _SegBtn(
-                        label: 'Списать',
+                        label: context.l10n.deductSegment,
                         icon: Icons.remove,
                         selected: !_isAdd,
                         onTap: () => setState(() => _isAdd = false),
@@ -221,7 +222,7 @@ class _BonusAdjustmentScreenState
 
                 // Amount field
                 Text(
-                  'Сколько баллов',
+                  context.l10n.howManyPointsLabel,
                   style: AppText.caption.copyWith(color: context.c.inkMuted),
                 ),
                 const SizedBox(height: AppSpace.space2),
@@ -280,7 +281,7 @@ class _BonusAdjustmentScreenState
 
                 // Reason field
                 Text(
-                  'Причина · обязательно',
+                  context.l10n.reasonLabel,
                   style: AppText.caption.copyWith(color: context.c.inkMuted),
                 ),
                 const SizedBox(height: AppSpace.space2),
@@ -289,8 +290,7 @@ class _BonusAdjustmentScreenState
                   maxLines: 3,
                   style: AppText.bodyMd.copyWith(color: context.c.ink),
                   decoration: InputDecoration(
-                    hintText:
-                        'Например: извинения за задержку мастера',
+                    hintText: context.l10n.reasonHint,
                     hintStyle:
                         AppText.bodyMd.copyWith(color: context.c.inkMuted),
                     filled: true,
@@ -312,7 +312,7 @@ class _BonusAdjustmentScreenState
                 ),
                 const SizedBox(height: AppSpace.space2),
                 Text(
-                  'Видно в истории клиента и в журнале админа',
+                  context.l10n.reasonVisibilityNote,
                   style: AppText.caption.copyWith(color: context.c.inkMuted),
                 ),
 
@@ -348,7 +348,7 @@ class _BonusAdjustmentScreenState
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'БЫЛО',
+                            context.l10n.wasBalanceLabel,
                             style: AppText.caption.copyWith(
                               color: context.c.inkInverse.withValues(alpha: 0.65),
                             ),
@@ -373,7 +373,7 @@ class _BonusAdjustmentScreenState
                         crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
                           Text(
-                            'СТАНЕТ',
+                            context.l10n.willBeBalanceLabel,
                             style: AppText.caption.copyWith(
                               color: context.c.inkInverse.withValues(alpha: 0.65),
                             ),
@@ -408,7 +408,7 @@ class _BonusAdjustmentScreenState
               width: double.infinity,
               child: ElevatedButton(
                 onPressed: _loading ? null : _submit,
-                child: const Text('Применить'),
+                child: Text(context.l10n.applyButton),
               ),
             ),
           ),
