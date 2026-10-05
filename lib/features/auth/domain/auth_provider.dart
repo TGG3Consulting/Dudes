@@ -43,7 +43,7 @@ final isAuthenticatedProvider = Provider<bool>((ref) {
 // Profile (fetched from DB)
 // ---------------------------------------------------------------------------
 
-final profileProvider = FutureProvider<Map<String, dynamic>?>((ref) async {
+final profileProvider = FutureProvider.autoDispose<Map<String, dynamic>?>((ref) async {
   final user = ref.watch(currentUserProvider);
   if (user == null) return null;
   try {
@@ -101,11 +101,22 @@ class AuthNotifier extends AsyncNotifier<void> {
   }) async {
     state = const AsyncLoading();
     state = await AsyncValue.guard(() async {
-      await _client.auth.signUp(
+      final response = await _client.auth.signUp(
         email: email,
         password: password,
-        data: {'full_name': fullName},
+        data: {
+          'full_name': fullName,
+          if (phone != null && phone.isNotEmpty) 'phone': '+374$phone',
+        },
       );
+      // Сразу пишем телефон в profiles (триггер может не подхватить phone)
+      final uid = response.user?.id;
+      if (uid != null && phone != null && phone.isNotEmpty) {
+        await _client.from('profiles').upsert({
+          'id': uid,
+          'phone': '+374$phone',
+        }, onConflict: 'id');
+      }
     });
   }
 

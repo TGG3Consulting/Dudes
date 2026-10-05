@@ -1,12 +1,17 @@
-import 'dart:async';
+﻿import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import '../../../core/theme/app_spacing.dart';
+import '../../../theme/app_colors.dart';
+import '../../../theme/app_metrics.dart';
+import '../../../theme/app_text.dart';
+import '../../../widgets/dudes_app_bar.dart';
 import '../domain/auth_provider.dart';
+import '../../../widgets/theme_toggle_button.dart' show ThemeToggleButton;
 
 class EmailVerificationScreen extends ConsumerStatefulWidget {
-  const EmailVerificationScreen({super.key});
+  final String email;
+  const EmailVerificationScreen({super.key, required this.email});
 
   @override
   ConsumerState<EmailVerificationScreen> createState() =>
@@ -15,7 +20,7 @@ class EmailVerificationScreen extends ConsumerStatefulWidget {
 
 class _EmailVerificationScreenState
     extends ConsumerState<EmailVerificationScreen> {
-  int _secondsLeft = 0;
+  int _countdown = 0;
   Timer? _timer;
 
   @override
@@ -24,79 +29,187 @@ class _EmailVerificationScreenState
     super.dispose();
   }
 
-  Future<void> _resend(BuildContext context) async {
-    setState(() => _secondsLeft = 60);
+  void _startCountdown() {
+    setState(() => _countdown = 60);
     _timer?.cancel();
     _timer = Timer.periodic(const Duration(seconds: 1), (t) {
-      if (_secondsLeft <= 0) {
+      if (_countdown <= 0) {
         t.cancel();
-        return;
+      } else {
+        setState(() => _countdown--);
       }
-      setState(() => _secondsLeft--);
     });
-    final email = ref.read(currentUserProvider)?.email ?? '';
+  }
+
+  Future<void> _resend() async {
+    if (_countdown > 0) return;
     await ref
         .read(authNotifierProvider.notifier)
-        .resendVerificationEmail(email);
+        .resendVerificationEmail(widget.email);
+    _startCountdown();
   }
 
   @override
   Widget build(BuildContext context) {
-    ref.listen(currentUserProvider, (prev, user) {
-      if (user?.emailConfirmedAt != null && mounted) {
-        context.go('/home');
-      }
-    });
-
-    final email = ref.watch(currentUserProvider)?.email ?? '';
-    final primary = Theme.of(context).colorScheme.primary;
-    final onSurface = Theme.of(context).colorScheme.onSurface;
+    final ink = context.c.ink;
+    final inkMuted = context.c.inkMuted;
+    final bgBase = context.c.bgBase;
+    final bgRaised = context.c.bgRaised;
+    final line = context.c.line;
 
     return Scaffold(
+      appBar: const DudesAppBar(
+        leading: DudesBackButton(),
+      ),
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s6),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              const SizedBox(height: AppSpacing.s8),
-              Icon(Icons.mark_email_unread_outlined, size: 72, color: primary),
-              const SizedBox(height: AppSpacing.s6),
-              Text(
-                'Подтвердите email',
-                style: const TextStyle(
-                  fontSize: 24,
-                  fontWeight: FontWeight.w700,
+        top: false,
+        child: Column(
+          children: [
+            Expanded(
+              child: SingleChildScrollView(
+                padding: EdgeInsets.fromLTRB(
+                  AppSpace.space5,
+                  AppSpace.space5,
+                  AppSpace.space5,
+                  AppSpace.space8,
                 ),
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: AppSpacing.s3),
-              Text(
-                'Письмо отправлено на\n$email',
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 16,
-                  color: onSurface.withOpacity(0.7),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // Email icon circle
+                    Container(
+                      width: 76,
+                      height: 76,
+                      decoration: BoxDecoration(
+                        color: context.c.accent.withValues(alpha: 0.15),
+                        shape: BoxShape.circle,
+                      ),
+                      child: Center(
+                        child: Icon(
+                          Icons.mail_outline,
+                          size: 28,
+                          color: context.c.accent,
+                        ),
+                      ),
+                    ),
+
+                    const SizedBox(height: AppSpace.space4 + AppSpace.space2),
+
+                    Text(
+                      'ПРОВЕРЬТЕ ПОЧТУ',
+                      style: AppText.headingMd.copyWith(color: ink),
+                    ),
+
+                    const SizedBox(height: AppSpace.space4),
+
+                    RichText(
+                      text: TextSpan(
+                        style: AppText.bodyMd.copyWith(color: inkMuted),
+                        children: [
+                          const TextSpan(text: 'Письмо ушло на '),
+                          TextSpan(
+                            text: widget.email,
+                            style: AppText.bodyMd.copyWith(color: ink),
+                          ),
+                          const TextSpan(
+                              text:
+                                  '. Перейдите по ссылке в письме — и аккаунт готов.'),
+                        ],
+                      ),
+                    ),
+
+                    const SizedBox(height: AppSpace.space4),
+
+                    // Info card
+                    Container(
+                      padding: const EdgeInsets.all(AppSpace.space4),
+                      decoration: BoxDecoration(
+                        color: bgRaised,
+                        borderRadius: BorderRadius.circular(AppRadius.radiusMd),
+                        border: Border.all(color: line),
+                      ),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Icon(Icons.info_outline,
+                              size: 20, color: inkMuted),
+                          const SizedBox(width: AppSpace.space3),
+                          Expanded(
+                            child: Text(
+                              'Письма нет? Загляните в «Промоакции» и «Спам» — иногда оно там.',
+                              style:
+                                  AppText.bodySm.copyWith(color: inkMuted),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+
+                    const SizedBox(height: AppSpace.space4),
+
+                    // Resend countdown
+                    Row(
+                      children: [
+                        Text(
+                          'Отправить повторно через',
+                          style:
+                              AppText.bodySm.copyWith(color: inkMuted),
+                        ),
+                        SizedBox(width: AppSpace.space2),
+                        Text(
+                          _countdown > 0
+                              ? '00:${_countdown.toString().padLeft(2, '0')}'
+                              : '—',
+                          style: AppText.tabular.copyWith(
+                            color: context.c.accent,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
                 ),
               ),
-              const SizedBox(height: AppSpacing.s8),
-              SizedBox(
-                width: double.infinity,
-                child: OutlinedButton(
-                  onPressed: _secondsLeft > 0 ? null : () => _resend(context),
-                  child: Text(
-                    'Отправить повторно'
-                    '${_secondsLeft > 0 ? ' (${_secondsLeft}с)' : ''}',
+            ),
+
+            // Dock
+            Container(
+              padding: EdgeInsets.fromLTRB(
+                AppSpace.space5,
+                AppSpace.space3,
+                AppSpace.space5,
+                AppSpace.space5 + MediaQuery.of(context).padding.bottom,
+              ),
+              decoration: BoxDecoration(
+                color: bgBase,
+                border: Border(top: BorderSide(color: line)),
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  SizedBox(
+                    width: double.infinity,
+                    child: OutlinedButton(
+                      onPressed: _countdown > 0 ? null : _resend,
+                      child: const Text('ОТПРАВИТЬ ПОВТОРНО'),
+                    ),
                   ),
-                ),
+                  const SizedBox(height: AppSpace.space2),
+                  SizedBox(
+                    width: double.infinity,
+                    child: TextButton(
+                      onPressed: () => context.go('/login'),
+                      child: Text(
+                        'Уже подтвердил — войти',
+                        style:
+                            AppText.bodySm.copyWith(color: inkMuted),
+                      ),
+                    ),
+                  ),
+                ],
               ),
-              const SizedBox(height: AppSpacing.s3),
-              TextButton(
-                onPressed: () => context.go('/login'),
-                child: const Text('Уже подтвердил'),
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );

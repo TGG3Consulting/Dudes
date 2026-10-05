@@ -1,9 +1,602 @@
 import 'package:flutter/material.dart';
-import 'package:dudes_barber/core/utils/placeholder_screen.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import '../../../../theme/app_colors.dart';
+import '../../../../theme/app_metrics.dart';
+import '../../../../theme/app_text.dart';
+import '../../../../widgets/dudes_app_bar.dart';
+import '../../../../widgets/theme_toggle_button.dart' show ThemeToggleButton;
+import '../../domain/admin_provider.dart';
 
-class CreateCampaignScreen extends StatelessWidget {
+class CreateCampaignScreen extends ConsumerStatefulWidget {
   const CreateCampaignScreen({super.key});
+
   @override
-  Widget build(BuildContext context) =>
-      const PlaceholderScreen(screenId: 'H-13', screenName: 'Create Campaign');
+  ConsumerState<CreateCampaignScreen> createState() =>
+      _CreateCampaignScreenState();
+}
+
+class _CreateCampaignScreenState extends ConsumerState<CreateCampaignScreen> {
+  int _step = 0;
+  int _langIdx = 1;
+
+  final _nameCtrl =
+      TextEditingController(text: 'Борода −20% до 15 июня');
+  final _titleCtrl =
+      TextEditingController(text: 'Борода со скидкой 20%');
+  final _bodyCtrl = TextEditingController(
+      text: 'Будни до 15:00, запись в приложении. До 15 июня');
+
+  bool _scheduleEnabled = true;
+  String _scheduleDate = '6 июня';
+  String _scheduleTime = '11:00';
+
+  static const _langs = ['ՀԱՅ', 'РУС', 'ENG'];
+
+  static const _audienceFilters = [
+    _Filter(label: 'Язык приложения', value: 'ՀԱՅ · РУС'),
+    _Filter(label: 'Уровень лояльности', value: 'Свой, Красавчик, VIP'),
+    _Filter(label: 'Баланс бонусов', value: 'от 500 до ∞'),
+    _Filter(label: 'Визитов всего', value: 'от 3'),
+    _Filter(label: 'Возраст', value: '18–45'),
+    _Filter(label: 'Не приходил дольше', value: '60 дн'),
+  ];
+
+  @override
+  void dispose() {
+    _nameCtrl.dispose();
+    _titleCtrl.dispose();
+    _bodyCtrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final clientsAsync = ref.watch(adminClientsProvider);
+    final totalClients = clientsAsync.valueOrNull?.length ?? 0;
+
+    final adminBadge = Container(
+      padding: const EdgeInsets.symmetric(
+          horizontal: AppSpace.space2, vertical: 2),
+      decoration: BoxDecoration(
+        color: context.c.accentWash,
+        borderRadius: BorderRadius.circular(AppRadius.radiusPill),
+        border: Border.all(color: context.c.accent),
+      ),
+      child: Text('Admin',
+          style: AppText.caption.copyWith(color: context.c.accent)),
+    );
+
+    return Scaffold(
+      appBar: DudesAppBar(
+        leading: const DudesBackButton(),
+        title: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text('РАССЫЛКА',
+                style: AppText.headingSm.copyWith(color: context.c.ink)),
+            const SizedBox(width: AppSpace.space2),
+            adminBadge,
+          ],
+        ),
+      ),
+      body: Column(
+        children: [
+          // Step indicator
+          Padding(
+            padding: const EdgeInsets.symmetric(
+                horizontal: AppSpace.space5, vertical: AppSpace.space3),
+            child: Row(
+              children: [
+                Text('Шаг ${_step + 1} из 2',
+                    style:
+                        AppText.caption.copyWith(color: context.c.inkMuted)),
+                const SizedBox(width: AppSpace.space3),
+                Expanded(
+                  child: Container(
+                    height: 4,
+                    decoration: BoxDecoration(
+                      color: context.c.line,
+                      borderRadius: BorderRadius.circular(AppRadius.radiusPill),
+                    ),
+                    child: FractionallySizedBox(
+                      alignment: Alignment.centerLeft,
+                      widthFactor: (_step + 1) / 2,
+                      child: Container(
+                        decoration: BoxDecoration(
+                          color: context.c.accent,
+                          borderRadius:
+                              BorderRadius.circular(AppRadius.radiusPill),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Expanded(
+            child: _step == 0 ? _buildStep1(context) : _buildStep2(context),
+          ),
+          _buildDock(context),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildStep1(BuildContext context) {
+    final titleLen = _titleCtrl.text.length;
+    final bodyLen = _bodyCtrl.text.length;
+
+    return ListView(
+      padding: const EdgeInsets.symmetric(
+          horizontal: AppSpace.space5, vertical: AppSpace.space4),
+      children: [
+        Text('Шаг 1 из 2 · Текст',
+            style: AppText.caption.copyWith(color: context.c.inkMuted)),
+        const SizedBox(height: AppSpace.space4),
+
+        // Campaign name
+        Text('Название для себя',
+            style: AppText.caption.copyWith(color: context.c.inkMuted)),
+        const SizedBox(height: AppSpace.space2),
+        Container(
+          decoration: BoxDecoration(
+            color: context.c.bgRaised,
+            borderRadius: BorderRadius.circular(AppRadius.radiusMd),
+            border: Border.all(color: context.c.accent),
+          ),
+          child: TextField(
+            controller: _nameCtrl,
+            style: AppText.bodyMd.copyWith(color: context.c.ink),
+            decoration: InputDecoration(
+              border: InputBorder.none,
+              contentPadding: const EdgeInsets.symmetric(
+                  horizontal: AppSpace.space4, vertical: AppSpace.space3),
+            ),
+          ),
+        ),
+        const SizedBox(height: AppSpace.space4),
+
+        // Lang tab
+        Container(
+          decoration: BoxDecoration(
+            color: context.c.bgRaised,
+            borderRadius: BorderRadius.circular(AppRadius.radiusMd),
+            border: Border.all(color: context.c.line),
+          ),
+          padding: const EdgeInsets.all(AppSpace.space1),
+          child: Row(
+            children: _langs.asMap().entries.map((e) {
+              final isOn = _langIdx == e.key;
+              return Expanded(
+                child: GestureDetector(
+                  onTap: () => setState(() => _langIdx = e.key),
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 150),
+                    padding: const EdgeInsets.symmetric(
+                        vertical: AppSpace.space2),
+                    decoration: BoxDecoration(
+                      color:
+                          isOn ? context.c.bgBase : context.c.bgRaised,
+                      borderRadius:
+                          BorderRadius.circular(AppRadius.radiusSm),
+                      border: isOn
+                          ? Border.all(color: context.c.line)
+                          : null,
+                    ),
+                    child: Center(
+                      child: Text(e.value,
+                          style: AppText.caption.copyWith(
+                            color: isOn
+                                ? context.c.ink
+                                : context.c.inkMuted,
+                          )),
+                    ),
+                  ),
+                ),
+              );
+            }).toList(),
+          ),
+        ),
+        const SizedBox(height: AppSpace.space4),
+
+        // Title field with counter
+        Row(
+          children: [
+            Expanded(
+                child: Text('Заголовок',
+                    style: AppText.caption
+                        .copyWith(color: context.c.inkMuted))),
+            Text('$titleLen / 40',
+                style: AppText.caption.copyWith(color: context.c.inkFaint)),
+          ],
+        ),
+        const SizedBox(height: AppSpace.space2),
+        Container(
+          decoration: BoxDecoration(
+            color: context.c.bgRaised,
+            borderRadius: BorderRadius.circular(AppRadius.radiusMd),
+            border: Border.all(color: context.c.line),
+          ),
+          child: TextField(
+            controller: _titleCtrl,
+            maxLength: 40,
+            style: AppText.bodyMd.copyWith(color: context.c.ink),
+            decoration: InputDecoration(
+              border: InputBorder.none,
+              counterText: '',
+              contentPadding: const EdgeInsets.symmetric(
+                  horizontal: AppSpace.space4, vertical: AppSpace.space3),
+            ),
+            onChanged: (_) => setState(() {}),
+          ),
+        ),
+        const SizedBox(height: AppSpace.space4),
+
+        // Body field with counter
+        Row(
+          children: [
+            Expanded(
+                child: Text('Текст',
+                    style: AppText.caption
+                        .copyWith(color: context.c.inkMuted))),
+            Text('$bodyLen / 60',
+                style: AppText.caption.copyWith(color: context.c.inkFaint)),
+          ],
+        ),
+        const SizedBox(height: AppSpace.space2),
+        TextField(
+          controller: _bodyCtrl,
+          maxLength: 60,
+          maxLines: 3,
+          style: AppText.bodyMd.copyWith(color: context.c.ink),
+          decoration: InputDecoration(
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(AppRadius.radiusMd),
+              borderSide: BorderSide(color: context.c.line),
+            ),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(AppRadius.radiusMd),
+              borderSide: BorderSide(color: context.c.line),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(AppRadius.radiusMd),
+              borderSide: BorderSide(color: context.c.accent, width: 2),
+            ),
+            filled: true,
+            fillColor: context.c.bgRaised,
+            counterText: '',
+          ),
+          onChanged: (_) => setState(() {}),
+        ),
+        const SizedBox(height: AppSpace.space4),
+
+        // Preview card
+        Text('Как придёт на телефон',
+            style: AppText.caption.copyWith(color: context.c.inkMuted)),
+        const SizedBox(height: AppSpace.space2),
+        Container(
+          padding: const EdgeInsets.all(AppSpace.space4),
+          decoration: BoxDecoration(
+            color: context.c.bgRaised,
+            borderRadius: BorderRadius.circular(AppRadius.radiusMd),
+            border: Border.all(color: context.c.line),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text("DUDE'S",
+                  style: AppText.caption.copyWith(color: context.c.inkMuted)),
+              const SizedBox(height: AppSpace.space1),
+              Text(_titleCtrl.text,
+                  style: AppText.bodySm.copyWith(color: context.c.ink)),
+              Text(_bodyCtrl.text,
+                  style: AppText.caption.copyWith(color: context.c.inkMuted)),
+            ],
+          ),
+        ),
+        const SizedBox(height: AppSpace.space3),
+
+        // Warning info card
+        Container(
+          padding: const EdgeInsets.all(AppSpace.space4),
+          decoration: BoxDecoration(
+            color: context.c.bgRaised,
+            borderRadius: BorderRadius.circular(AppRadius.radiusMd),
+            border: Border.all(color: context.c.line),
+          ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(Icons.info_outline, size: 20, color: context.c.inkMuted),
+              const SizedBox(width: AppSpace.space3),
+              Expanded(
+                child: Text(
+                  'Без английского рассылка уйдёт только тем, у кого ՀԱՅ или РУС',
+                  style: AppText.caption.copyWith(color: context.c.inkMuted),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildStep2(BuildContext context) {
+    return ListView(
+      padding: const EdgeInsets.symmetric(
+          horizontal: AppSpace.space5, vertical: AppSpace.space4),
+      children: [
+        Text('Шаг 2 из 2 · Аудитория',
+            style: AppText.caption.copyWith(color: context.c.inkMuted)),
+        const SizedBox(height: AppSpace.space4),
+
+        // Total audience
+        Container(
+          padding: const EdgeInsets.all(AppSpace.space4),
+          decoration: BoxDecoration(
+            color: context.c.bgRaised,
+            borderRadius: BorderRadius.circular(AppRadius.radiusMd),
+            border: Border.all(color: context.c.line),
+          ),
+          child: Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('Все клиенты',
+                        style:
+                            AppText.bodySm.copyWith(color: context.c.ink)),
+                    Text('1 482 человека',
+                        style: AppText.caption
+                            .copyWith(color: context.c.inkMuted)),
+                  ],
+                ),
+              ),
+              Icon(Icons.chevron_right,
+                  size: 18, color: context.c.inkMuted),
+            ],
+          ),
+        ),
+        const SizedBox(height: AppSpace.space3),
+
+        // Filters
+        ..._audienceFilters.map((f) => Padding(
+              padding: const EdgeInsets.only(bottom: AppSpace.space2),
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpace.space4, vertical: AppSpace.space3),
+                decoration: BoxDecoration(
+                  color: context.c.bgRaised,
+                  borderRadius:
+                      BorderRadius.circular(AppRadius.radiusMd),
+                  border: Border.all(color: context.c.line),
+                ),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(f.label,
+                          style: AppText.caption
+                              .copyWith(color: context.c.inkMuted)),
+                    ),
+                    Text(f.value,
+                        style:
+                            AppText.caption.copyWith(color: context.c.ink)),
+                  ],
+                ),
+              ),
+            )),
+        const SizedBox(height: AppSpace.space3),
+
+        // Recipients count
+        Container(
+          padding: const EdgeInsets.all(AppSpace.space4),
+          decoration: BoxDecoration(
+            color: context.c.accentWash,
+            borderRadius: BorderRadius.circular(AppRadius.radiusMd),
+            border: Border.all(color: context.c.accent),
+          ),
+          child: Row(
+            children: [
+              Icon(Icons.people_outline, size: 20, color: context.c.accent),
+              const SizedBox(width: AppSpace.space3),
+              Expanded(
+                child: Text(
+                  'Получателей: пуши разрешены у 128 из 154',
+                  style:
+                      AppText.bodySm.copyWith(color: context.c.accent),
+                ),
+              ),
+              Text('128',
+                  style: AppText.amountMd
+                      .copyWith(color: context.c.accent)),
+            ],
+          ),
+        ),
+        const SizedBox(height: AppSpace.space4),
+
+        // When to send
+        Text('Когда',
+            style: AppText.caption.copyWith(color: context.c.inkMuted)),
+        const SizedBox(height: AppSpace.space2),
+        Container(
+          decoration: BoxDecoration(
+            color: context.c.bgRaised,
+            borderRadius: BorderRadius.circular(AppRadius.radiusMd),
+            border: Border.all(color: context.c.line),
+          ),
+          child: Column(
+            children: [
+              _RadioRow(
+                label: 'Сейчас',
+                value: false,
+                groupValue: _scheduleEnabled,
+                onTap: () => setState(() => _scheduleEnabled = false),
+              ),
+              Container(height: 1, color: context.c.line),
+              _RadioRow(
+                label: 'Запланировать',
+                value: true,
+                groupValue: _scheduleEnabled,
+                onTap: () => setState(() => _scheduleEnabled = true),
+              ),
+              if (_scheduleEnabled) ...[
+                Container(height: 1, color: context.c.line),
+                Padding(
+                  padding: const EdgeInsets.all(AppSpace.space4),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text('Дата',
+                                style: AppText.caption
+                                    .copyWith(color: context.c.inkMuted)),
+                            Text(_scheduleDate,
+                                style: AppText.bodySm
+                                    .copyWith(color: context.c.ink)),
+                          ],
+                        ),
+                      ),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text('Время',
+                                style: AppText.caption
+                                    .copyWith(color: context.c.inkMuted)),
+                            Text(_scheduleTime,
+                                style: AppText.bodySm
+                                    .copyWith(color: context.c.ink)),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ),
+        const SizedBox(height: AppSpace.space2),
+        Container(
+          padding: const EdgeInsets.all(AppSpace.space3),
+          decoration: BoxDecoration(
+            color: context.c.bgRaised,
+            borderRadius: BorderRadius.circular(AppRadius.radiusMd),
+            border: Border.all(color: context.c.line),
+          ),
+          child: Row(
+            children: [
+              Icon(Icons.info_outline, size: 16, color: context.c.inkMuted),
+              const SizedBox(width: AppSpace.space2),
+              Expanded(
+                child: Text(
+                  'Тихие часы 22:00–10:00 — не беспокоим',
+                  style: AppText.caption.copyWith(color: context.c.inkMuted),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildDock(BuildContext context) {
+    return Container(
+      padding: EdgeInsets.fromLTRB(
+        AppSpace.space5,
+        AppSpace.space3,
+        AppSpace.space5,
+        AppSpace.space5 + MediaQuery.of(context).padding.bottom,
+      ),
+      decoration: BoxDecoration(
+        color: context.c.bgBase,
+        border: Border(top: BorderSide(color: context.c.line)),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          SizedBox(
+            width: double.infinity,
+            child: ElevatedButton(
+              onPressed: () {
+                if (_step == 0) {
+                  setState(() => _step = 1);
+                } else {
+                  context.pop();
+                }
+              },
+              child: Text(
+                  _step == 0 ? 'Выбрать аудиторию' : 'Запланировать на 6 июня'),
+            ),
+          ),
+          const SizedBox(height: AppSpace.space2),
+          SizedBox(
+            width: double.infinity,
+            child: TextButton(
+              onPressed: () => context.pop(),
+              child: Text('Сохранить черновик',
+                  style: AppText.bodySm
+                      .copyWith(color: context.c.inkMuted)),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _RadioRow extends StatelessWidget {
+  final String label;
+  final bool value;
+  final bool groupValue;
+  final VoidCallback onTap;
+
+  const _RadioRow({
+    required this.label,
+    required this.value,
+    required this.groupValue,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final isSelected = value == groupValue;
+    return GestureDetector(
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+            horizontal: AppSpace.space4, vertical: AppSpace.space3),
+        child: Row(
+          children: [
+            Container(
+              width: 20,
+              height: 20,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                border: Border.all(
+                    color: isSelected ? context.c.accent : context.c.line,
+                    width: isSelected ? 6 : 2),
+                color: context.c.bgRaised,
+              ),
+            ),
+            const SizedBox(width: AppSpace.space3),
+            Text(label, style: AppText.bodyMd.copyWith(color: context.c.ink)),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _Filter {
+  final String label;
+  final String value;
+  const _Filter({required this.label, required this.value});
 }

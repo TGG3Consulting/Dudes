@@ -1,10 +1,420 @@
 import 'package:flutter/material.dart';
-import 'package:dudes_barber/core/utils/placeholder_screen.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import '../../../../theme/app_colors.dart';
+import '../../../../theme/app_metrics.dart';
+import '../../../../theme/app_text.dart';
+import '../../../../widgets/dudes_app_bar.dart';
+import '../../../../widgets/theme_toggle_button.dart' show ThemeToggleButton;
+import '../../domain/admin_provider.dart';
 
-class LocationFormScreen extends StatelessWidget {
+class LocationFormScreen extends ConsumerStatefulWidget {
   final String? locationId;
   const LocationFormScreen({super.key, this.locationId});
+
   @override
-  Widget build(BuildContext context) =>
-      const PlaceholderScreen(screenId: 'H-17', screenName: 'Location Form');
+  ConsumerState<LocationFormScreen> createState() =>
+      _LocationFormScreenState();
+}
+
+class _LocationFormScreenState extends ConsumerState<LocationFormScreen> {
+  final _nameCtrl =
+      TextEditingController(text: "Dude's на Пушкина");
+  final _addressCtrl =
+      TextEditingController(text: 'Пушкина 21, Ереван');
+  final _phoneCtrl =
+      TextEditingController(text: '+374 10 54 21 90');
+  final _altegioCtrl = TextEditingController(text: '342118');
+  bool _isActive = true;
+
+  static const _workingHours = [
+    _WorkDay(days: 'Пн–Пт', hours: '10:00–21:00'),
+    _WorkDay(days: 'Сб', hours: '10:00–20:00'),
+    _WorkDay(days: 'Вс', hours: '11:00–18:00'),
+  ];
+
+  @override
+  void dispose() {
+    _nameCtrl.dispose();
+    _addressCtrl.dispose();
+    _phoneCtrl.dispose();
+    _altegioCtrl.dispose();
+    super.dispose();
+  }
+
+  void _showDeleteDialog() {
+    showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: ctx.c.bgRaised,
+        shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppRadius.radiusLg)),
+        title: Text('Удалить салон?',
+            style: AppText.headingSm.copyWith(color: ctx.c.ink)),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              '${_nameCtrl.text}. Записи и заказы останутся в истории, но новые сделать будет нельзя.',
+              style: AppText.bodySm.copyWith(color: ctx.c.inkMuted),
+            ),
+            const SizedBox(height: AppSpace.space3),
+            Container(
+              padding: const EdgeInsets.all(AppSpace.space3),
+              decoration: BoxDecoration(
+                color: ctx.c.errorWash,
+                borderRadius:
+                    BorderRadius.circular(AppRadius.radiusMd),
+                border: Border.all(color: ctx.c.error),
+              ),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(Icons.warning_amber_outlined,
+                      size: 16, color: ctx.c.error),
+                  const SizedBox(width: AppSpace.space2),
+                  Expanded(
+                    child: Text(
+                      'Сейчас 3 активных заказа на самовывоз — сначала закройте их',
+                      style: AppText.caption
+                          .copyWith(color: ctx.c.error),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(),
+            child: Text('Отмена',
+                style: AppText.bodySm
+                    .copyWith(color: ctx.c.inkMuted)),
+          ),
+          TextButton(
+            onPressed: null,
+            child: Text('Удалить',
+                style: AppText.bodySm
+                    .copyWith(color: ctx.c.error.withOpacity(0.4))),
+          ),
+        ],
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final clientsAsync = ref.watch(adminClientsProvider);
+    final totalClients = clientsAsync.valueOrNull?.length ?? 0;
+
+    final adminBadge = Container(
+      padding: const EdgeInsets.symmetric(
+          horizontal: AppSpace.space2, vertical: 2),
+      decoration: BoxDecoration(
+        color: context.c.accentWash,
+        borderRadius: BorderRadius.circular(AppRadius.radiusPill),
+        border: Border.all(color: context.c.accent),
+      ),
+      child: Text('Admin',
+          style: AppText.caption.copyWith(color: context.c.accent)),
+    );
+
+    return Scaffold(
+      appBar: DudesAppBar(
+        leading: const DudesBackButton(),
+        title: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text('САЛОН',
+                style: AppText.headingSm.copyWith(color: context.c.ink)),
+            const SizedBox(width: AppSpace.space2),
+            adminBadge,
+          ],
+        ),
+      ),
+      body: Column(
+        children: [
+          Expanded(
+            child: ListView(
+              padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpace.space5, vertical: AppSpace.space4),
+              children: [
+                // Main fields card
+                Container(
+                  decoration: BoxDecoration(
+                    color: context.c.bgRaised,
+                    borderRadius: BorderRadius.circular(AppRadius.radiusMd),
+                    border: Border.all(color: context.c.line),
+                  ),
+                  child: Column(
+                    children: [
+                      _FieldRow(
+                        label: 'Название',
+                        controller: _nameCtrl,
+                        hasFocus: true,
+                      ),
+                      Container(height: 1, color: context.c.line),
+                      _FieldRow(
+                        label: 'Адрес',
+                        controller: _addressCtrl,
+                      ),
+                      Container(height: 1, color: context.c.line),
+                      _FieldRow(
+                        label: 'Телефон',
+                        controller: _phoneCtrl,
+                        keyboardType: TextInputType.phone,
+                        isLast: true,
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: AppSpace.space4),
+
+                // Altegio ID card
+                Container(
+                  decoration: BoxDecoration(
+                    color: context.c.bgRaised,
+                    borderRadius: BorderRadius.circular(AppRadius.radiusMd),
+                    border: Border.all(color: context.c.line),
+                  ),
+                  child: Column(
+                    children: [
+                      _FieldRow(
+                        label: 'Altegio Company ID',
+                        controller: _altegioCtrl,
+                        keyboardType: TextInputType.number,
+                        isLast: true,
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: AppSpace.space2),
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpace.space2),
+                  child: Text(
+                    'Из него тянутся услуги, мастера и свободные слоты',
+                    style: AppText.caption
+                        .copyWith(color: context.c.inkMuted),
+                  ),
+                ),
+                const SizedBox(height: AppSpace.space4),
+
+                // Working hours
+                Text('Часы работы',
+                    style: AppText.caption
+                        .copyWith(color: context.c.inkMuted)),
+                const SizedBox(height: AppSpace.space2),
+                Container(
+                  decoration: BoxDecoration(
+                    color: context.c.bgRaised,
+                    borderRadius: BorderRadius.circular(AppRadius.radiusMd),
+                    border: Border.all(color: context.c.line),
+                  ),
+                  child: Column(
+                    children: _workingHours
+                        .asMap()
+                        .entries
+                        .map((e) => Column(
+                              children: [
+                                if (e.key > 0)
+                                  Container(
+                                      height: 1,
+                                      color: context.c.line),
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: AppSpace.space4,
+                                      vertical: AppSpace.space3),
+                                  child: Row(
+                                    children: [
+                                      SizedBox(
+                                        width: 52,
+                                        child: Text(e.value.days,
+                                            style: AppText.caption.copyWith(
+                                                color:
+                                                    context.c.inkMuted)),
+                                      ),
+                                      Expanded(
+                                        child: Text(e.value.hours,
+                                            style: AppText.bodySm.copyWith(
+                                                color: context.c.ink)),
+                                      ),
+                                      Icon(Icons.edit_outlined,
+                                          size: 16,
+                                          color: context.c.inkFaint),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ))
+                        .toList(),
+                  ),
+                ),
+                const SizedBox(height: AppSpace.space4),
+
+                // Photo placeholder
+                Text('Фото',
+                    style: AppText.caption
+                        .copyWith(color: context.c.inkMuted)),
+                const SizedBox(height: AppSpace.space2),
+                Row(
+                  children: [
+                    Container(
+                      width: 88,
+                      height: 88,
+                      decoration: BoxDecoration(
+                        color: context.c.bgRaised,
+                        borderRadius:
+                            BorderRadius.circular(AppRadius.radiusMd),
+                        border: Border.all(color: context.c.line),
+                      ),
+                      child: Center(
+                        child: Icon(Icons.store_outlined,
+                            size: 24, color: context.c.inkMuted),
+                      ),
+                    ),
+                    const SizedBox(width: AppSpace.space2),
+                    Container(
+                      width: 88,
+                      height: 88,
+                      decoration: BoxDecoration(
+                        color: context.c.bgRaised,
+                        borderRadius:
+                            BorderRadius.circular(AppRadius.radiusMd),
+                        border: Border.all(color: context.c.line),
+                      ),
+                      child: Center(
+                        child: Icon(Icons.add,
+                            size: 24, color: context.c.inkMuted),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: AppSpace.space4),
+
+                // Active toggle
+                Container(
+                  padding: const EdgeInsets.all(AppSpace.space4),
+                  decoration: BoxDecoration(
+                    color: context.c.bgRaised,
+                    borderRadius: BorderRadius.circular(AppRadius.radiusMd),
+                    border: Border.all(color: context.c.line),
+                  ),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Text('Активен',
+                            style: AppText.bodySm
+                                .copyWith(color: context.c.ink)),
+                      ),
+                      Switch(
+                        value: _isActive,
+                        onChanged: (v) => setState(() => _isActive = v),
+                        activeColor: context.c.accent,
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Container(
+            padding: EdgeInsets.fromLTRB(
+              AppSpace.space5,
+              AppSpace.space3,
+              AppSpace.space5,
+              AppSpace.space5 + MediaQuery.of(context).padding.bottom,
+            ),
+            decoration: BoxDecoration(
+              color: context.c.bgBase,
+              border: Border(top: BorderSide(color: context.c.line)),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                SizedBox(
+                  width: double.infinity,
+                  child: ElevatedButton(
+                    onPressed: () => context.pop(),
+                    child: const Text('Сохранить'),
+                  ),
+                ),
+                if (widget.locationId != null) ...[
+                  const SizedBox(height: AppSpace.space2),
+                  SizedBox(
+                    width: double.infinity,
+                    child: TextButton.icon(
+                      onPressed: _showDeleteDialog,
+                      icon: Icon(Icons.delete_outline,
+                          size: 16, color: context.c.error),
+                      label: Text('Удалить салон',
+                          style: AppText.bodySm
+                              .copyWith(color: context.c.error)),
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _FieldRow extends StatelessWidget {
+  final String label;
+  final TextEditingController controller;
+  final TextInputType keyboardType;
+  final bool hasFocus;
+  final bool isLast;
+
+  const _FieldRow({
+    required this.label,
+    required this.controller,
+    this.keyboardType = TextInputType.text,
+    this.hasFocus = false,
+    this.isLast = false,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+          horizontal: AppSpace.space4, vertical: AppSpace.space2),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          SizedBox(
+            width: 100,
+            child: Text(label,
+                style:
+                    AppText.caption.copyWith(color: context.c.inkMuted)),
+          ),
+          Expanded(
+            child: TextField(
+              controller: controller,
+              keyboardType: keyboardType,
+              autofocus: hasFocus,
+              style: AppText.bodyMd.copyWith(color: context.c.ink),
+              decoration: InputDecoration(
+                border: InputBorder.none,
+                isDense: true,
+                contentPadding: const EdgeInsets.symmetric(
+                    vertical: AppSpace.space2),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _WorkDay {
+  final String days;
+  final String hours;
+  const _WorkDay({required this.days, required this.hours});
 }

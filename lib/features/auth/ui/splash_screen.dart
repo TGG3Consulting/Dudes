@@ -3,7 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import '../../../core/theme/app_spacing.dart';
+import '../../../theme/app_colors.dart';
+import '../../../theme/app_text.dart';
 
 class SplashScreen extends ConsumerStatefulWidget {
   const SplashScreen({super.key});
@@ -43,37 +44,20 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+      backgroundColor: const Color(0xFF0A0A0A),
       body: Center(
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(
-              Icons.content_cut,
-              size: 72,
-              color: Theme.of(context).colorScheme.primary,
+            Image.asset(
+              'assets/images/dudes-logo-white.png',
+              height: 170,
+              fit: BoxFit.contain,
             ),
-            const SizedBox(height: AppSpacing.s4),
+            const SizedBox(height: 28),
             Text(
-              "Dude's",
-              style: TextStyle(
-                fontSize: 40,
-                fontWeight: FontWeight.w700,
-                color: Theme.of(context).colorScheme.primary,
-              ),
-            ),
-            Text(
-              'Barber Shop',
-              style: TextStyle(
-                fontSize: 18,
-                letterSpacing: 4,
-                color: Theme.of(context).colorScheme.onSurface,
-              ),
-            ),
-            const SizedBox(height: AppSpacing.s14),
-            CircularProgressIndicator(
-              color: Theme.of(context).colorScheme.primary,
-              strokeWidth: 2,
+              'BARBER & SHOP · ЕРЕВАН',
+              style: AppText.caption.copyWith(color: context.c.inkFaint),
             ),
           ],
         ),

@@ -1,8 +1,12 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import '../../../core/theme/app_spacing.dart';
+import '../../../theme/app_colors.dart';
+import '../../../theme/app_metrics.dart';
+import '../../../theme/app_text.dart';
+import '../../../widgets/dudes_app_bar.dart';
 import '../domain/auth_provider.dart';
+import '../../../widgets/theme_toggle_button.dart' show ThemeToggleButton;
 
 class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
@@ -24,147 +28,211 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     super.dispose();
   }
 
-  Future<void> _signIn(BuildContext context) async {
+  Future<void> _login() async {
     if (!_formKey.currentState!.validate()) return;
-    final notifier = ref.read(authNotifierProvider.notifier);
-    await notifier.signIn(
-      email: _emailController.text.trim(),
-      password: _passwordController.text,
-    );
-    final state = ref.read(authNotifierProvider);
-    if (state.hasError && context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(state.error.toString()),
-          backgroundColor: Colors.red,
-        ),
-      );
-    } else if (!state.hasError && context.mounted) {
-      context.go('/home');
-    }
+    await ref.read(authNotifierProvider.notifier).signIn(
+          email: _emailController.text.trim(),
+          password: _passwordController.text,
+        );
   }
 
   @override
   Widget build(BuildContext context) {
     final authState = ref.watch(authNotifierProvider);
-    final primary = Theme.of(context).colorScheme.primary;
+    final ink = context.c.ink;
+    final inkMuted = context.c.inkMuted;
+    final accentInk = context.c.accentInk;
+    final bgBase = context.c.bgBase;
+    final line = context.c.line;
 
     return Scaffold(
+      resizeToAvoidBottomInset: true,
+      appBar: const DudesAppBar(),
       body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s6),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              const SizedBox(height: AppSpacing.s8),
-              Icon(Icons.content_cut, size: 48, color: primary),
-              const SizedBox(height: AppSpacing.s4),
-              const Text(
-                'Войти',
-                style: TextStyle(
-                  fontSize: 28,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              const SizedBox(height: AppSpacing.s8),
-              Form(
-                key: _formKey,
-                child: Column(
-                  children: [
-                    TextFormField(
-                      controller: _emailController,
-                      keyboardType: TextInputType.emailAddress,
-                      decoration: InputDecoration(
-                        labelText: 'Email',
-                        prefixIcon: const Icon(Icons.email_outlined),
-                        border: OutlineInputBorder(
-                          borderRadius:
-                              BorderRadius.circular(AppRadius.md),
-                        ),
-                      ),
-                      validator: (value) {
-                        if (value == null || value.trim().isEmpty) {
-                          return 'Введите email';
-                        }
-                        if (!value.contains('@')) {
-                          return 'Введите корректный email';
-                        }
-                        return null;
-                      },
-                    ),
-                    const SizedBox(height: AppSpacing.s4),
-                    TextFormField(
-                      controller: _passwordController,
-                      obscureText: _obscurePassword,
-                      decoration: InputDecoration(
-                        labelText: 'Пароль',
-                        prefixIcon: const Icon(Icons.lock_outline),
-                        suffixIcon: IconButton(
-                          icon: Icon(
-                            _obscurePassword
-                                ? Icons.visibility_off
-                                : Icons.visibility,
+        top: false,
+        child: Column(
+          children: [
+            // Scrollable content
+            Expanded(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.symmetric(horizontal: AppSpace.space5),
+                child: Form(
+                  key: _formKey,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // Logo — theme-dependent mark, 52px, aligned start
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: Image.asset(
+                          Theme.of(context).brightness == Brightness.dark
+                              ? 'assets/images/dudes-logo-white.png'
+                              : 'assets/images/dudes-logo-black.png',
+                          height: 52,
+                          fit: BoxFit.contain,
+                          errorBuilder: (_, __, ___) => Text(
+                            "DUDE'S",
+                            style: AppText.headingMd.copyWith(color: context.c.ink),
                           ),
-                          onPressed: () {
-                            setState(() {
-                              _obscurePassword = !_obscurePassword;
-                            });
-                          },
-                        ),
-                        border: OutlineInputBorder(
-                          borderRadius:
-                              BorderRadius.circular(AppRadius.md),
                         ),
                       ),
-                      validator: (value) {
-                        if (value == null || value.length < 6) {
-                          return 'Пароль должен содержать не менее 6 символов';
-                        }
-                        return null;
-                      },
-                    ),
-                  ],
+
+                      const SizedBox(height: AppSpace.space5 + AppSpace.space2),
+
+                      // Heading
+                      Text(
+                        'С ВОЗВРАЩЕНИЕМ',
+                        style: AppText.headingLg.copyWith(color: ink),
+                      ),
+
+                      const SizedBox(height: AppSpace.space5),
+
+                      // Email field
+                      _FieldLabel('Email'),
+                      const SizedBox(height: AppSpace.space2),
+                      TextFormField(
+                        controller: _emailController,
+                        keyboardType: TextInputType.emailAddress,
+                        textInputAction: TextInputAction.next,
+                        style: AppText.bodyMd.copyWith(color: ink),
+                        decoration: InputDecoration(
+                          prefixIcon: Icon(Icons.mail_outline, size: 20, color: inkMuted),
+                          hintText: 'name@mail.com',
+                        ),
+                        validator: (v) =>
+                            v == null || !v.contains('@') ? 'Введите корректный email' : null,
+                      ),
+
+                      const SizedBox(height: AppSpace.space5),
+
+                      // Password field
+                      _FieldLabel('Пароль'),
+                      const SizedBox(height: AppSpace.space2),
+                      TextFormField(
+                        controller: _passwordController,
+                        obscureText: _obscurePassword,
+                        textInputAction: TextInputAction.done,
+                        onFieldSubmitted: (_) => _login(),
+                        style: AppText.bodyMd.copyWith(color: ink),
+                        decoration: InputDecoration(
+                          prefixIcon: Icon(Icons.lock_outline, size: 20, color: inkMuted),
+                          suffixIcon: IconButton(
+                            icon: Icon(
+                              _obscurePassword
+                                  ? Icons.visibility_outlined
+                                  : Icons.visibility_off_outlined,
+                              size: 20,
+                              color: inkMuted,
+                            ),
+                            onPressed: () =>
+                                setState(() => _obscurePassword = !_obscurePassword),
+                          ),
+                        ),
+                        validator: (v) =>
+                            v == null || v.isEmpty ? 'Введите пароль' : null,
+                      ),
+
+                      const SizedBox(height: AppSpace.space5),
+
+                      // Forgot password link
+                      Align(
+                        alignment: Alignment.centerRight,
+                        child: GestureDetector(
+                          onTap: () => context.push('/forgot-password'),
+                          child: Text(
+                            'Забыли пароль?',
+                            style: AppText.bodySm.copyWith(
+                              color: accentInk,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+                      ),
+
+                      const SizedBox(height: AppSpace.space8),
+                    ],
+                  ),
                 ),
               ),
-              const SizedBox(height: AppSpacing.s3),
-              Align(
-                alignment: Alignment.centerRight,
-                child: TextButton(
-                  onPressed: () => context.push('/forgot-password'),
-                  child: const Text('Забыли пароль?'),
+            ),
+
+            // Dock (fixed bottom)
+            Container(
+              padding: EdgeInsets.fromLTRB(
+                AppSpace.space5,
+                AppSpace.space3,
+                AppSpace.space5,
+                AppSpace.space5 + MediaQuery.of(context).padding.bottom,
+              ),
+              decoration: BoxDecoration(
+                color: bgBase,
+                border: Border(
+                  top: BorderSide(color: line),
                 ),
               ),
-              const SizedBox(height: AppSpacing.s4),
-              SizedBox(
-                width: double.infinity,
-                child: ElevatedButton(
-                  onPressed: authState.isLoading
-                      ? null
-                      : () => _signIn(context),
-                  child: authState.isLoading
-                      ? const SizedBox(
-                          height: 20,
-                          width: 20,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        )
-                      : const Text('Войти'),
-                ),
-              ),
-              const SizedBox(height: AppSpacing.s6),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Text('Нет аккаунта? '),
-                  TextButton(
-                    onPressed: () => context.go('/register'),
-                    child: const Text('Зарегистрироваться'),
+                  if (authState.hasError)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: AppSpace.space3),
+                      child: Text(
+                        authState.error.toString(),
+                        style: AppText.caption.copyWith(color: context.c.error),
+                      ),
+                    ),
+                  SizedBox(
+                    width: double.infinity,
+                    child: ElevatedButton(
+                      onPressed: authState.isLoading ? null : _login,
+                      child: authState.isLoading
+                          ? const SizedBox(width: 20, height: 20)
+                          : const Text('ВОЙТИ'),
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        'Нет аккаунта?',
+                        style: AppText.bodySm.copyWith(color: inkMuted),
+                      ),
+                      const SizedBox(width: 6),
+                      GestureDetector(
+                        onTap: () => context.push('/register'),
+                        child: Text(
+                          'Зарегистрироваться',
+                          style: AppText.bodySm.copyWith(
+                            color: accentInk,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
+    );
+  }
+}
+
+class _FieldLabel extends StatelessWidget {
+  final String text;
+  const _FieldLabel(this.text);
+
+  @override
+  Widget build(BuildContext context) {
+    final inkMuted = Theme.of(context).brightness == Brightness.dark
+        ? context.c.inkMuted
+        : context.c.inkMuted;
+    return Text(
+      text.toUpperCase(),
+      style: AppText.caption.copyWith(color: inkMuted),
     );
   }
 }

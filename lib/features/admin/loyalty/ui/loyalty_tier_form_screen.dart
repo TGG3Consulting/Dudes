@@ -1,10 +1,360 @@
 import 'package:flutter/material.dart';
-import 'package:dudes_barber/core/utils/placeholder_screen.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import '../../../../theme/app_colors.dart';
+import '../../../../theme/app_metrics.dart';
+import '../../../../theme/app_text.dart';
+import '../../../../widgets/dudes_app_bar.dart';
+import '../../../../widgets/theme_toggle_button.dart' show ThemeToggleButton;
+import '../../../bonuses/domain/bonus_provider.dart';
 
-class LoyaltyTierFormScreen extends StatelessWidget {
+class LoyaltyTierFormScreen extends ConsumerStatefulWidget {
   final String? tierId;
   const LoyaltyTierFormScreen({super.key, this.tierId});
+
   @override
-  Widget build(BuildContext context) =>
-      const PlaceholderScreen(screenId: 'H-18a', screenName: 'Loyalty Tier Form');
+  ConsumerState<LoyaltyTierFormScreen> createState() =>
+      _LoyaltyTierFormScreenState();
+}
+
+class _LoyaltyTierFormScreenState
+    extends ConsumerState<LoyaltyTierFormScreen> {
+  final _nameHyCtrl = TextEditingController(text: 'Gegheckouhi');
+  final _nameRuCtrl = TextEditingController(text: 'Красавчик');
+  final _nameEnCtrl = TextEditingController(text: 'Handsome');
+  final _thresholdCtrl = TextEditingController(text: '35 000');
+  int _percent = 10;
+  bool _isActive = true;
+
+  @override
+  void dispose() {
+    _nameHyCtrl.dispose();
+    _nameRuCtrl.dispose();
+    _nameEnCtrl.dispose();
+    _thresholdCtrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final tiersAsync = ref.watch(loyaltyTiersProvider);
+    final existingTier = tiersAsync.valueOrNull
+        ?.where((t) => t.id == widget.tierId)
+        .firstOrNull;
+
+    final adminBadge = Container(
+      padding: const EdgeInsets.symmetric(
+          horizontal: AppSpace.space2, vertical: 2),
+      decoration: BoxDecoration(
+        color: context.c.accentWash,
+        borderRadius: BorderRadius.circular(AppRadius.radiusPill),
+        border: Border.all(color: context.c.accent),
+      ),
+      child: Text('Admin',
+          style: AppText.caption.copyWith(color: context.c.accent)),
+    );
+
+    return Scaffold(
+      appBar: DudesAppBar(
+        leading: const DudesBackButton(),
+        title: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text('УРОВЕНЬ',
+                style: AppText.headingSm.copyWith(color: context.c.ink)),
+            const SizedBox(width: AppSpace.space2),
+            adminBadge,
+          ],
+        ),
+      ),
+      body: Column(
+        children: [
+          Expanded(
+            child: ListView(
+              padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpace.space5, vertical: AppSpace.space4),
+              children: [
+                Text('Название на трёх языках',
+                    style:
+                        AppText.caption.copyWith(color: context.c.inkMuted)),
+                const SizedBox(height: AppSpace.space3),
+
+                Container(
+                  decoration: BoxDecoration(
+                    color: context.c.bgRaised,
+                    borderRadius: BorderRadius.circular(AppRadius.radiusMd),
+                    border: Border.all(color: context.c.line),
+                  ),
+                  child: Column(
+                    children: [
+                      _LangField(
+                          label: 'Հայերեն', controller: _nameHyCtrl),
+                      Container(height: 1, color: context.c.line),
+                      _LangField(
+                          label: 'Русский', controller: _nameRuCtrl),
+                      Container(height: 1, color: context.c.line),
+                      _LangField(
+                          label: 'English', controller: _nameEnCtrl, isLast: true),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: AppSpace.space4),
+
+                Text('Минимальный чек за месяц, ֏',
+                    style:
+                        AppText.caption.copyWith(color: context.c.inkMuted)),
+                const SizedBox(height: AppSpace.space2),
+                Container(
+                  decoration: BoxDecoration(
+                    color: context.c.bgRaised,
+                    borderRadius: BorderRadius.circular(AppRadius.radiusMd),
+                    border: Border.all(color: context.c.line),
+                  ),
+                  child: TextField(
+                    controller: _thresholdCtrl,
+                    keyboardType: TextInputType.number,
+                    style: AppText.amountMd.copyWith(color: context.c.ink),
+                    decoration: InputDecoration(
+                      border: InputBorder.none,
+                      contentPadding: const EdgeInsets.symmetric(
+                          horizontal: AppSpace.space4,
+                          vertical: AppSpace.space3),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: AppSpace.space2),
+                Text("Между «Свой» (20 000) и VIP (50 000)",
+                    style: AppText.caption.copyWith(color: context.c.inkMuted)),
+                const SizedBox(height: AppSpace.space4),
+
+                Text('Процент начисления',
+                    style:
+                        AppText.caption.copyWith(color: context.c.inkMuted)),
+                const SizedBox(height: AppSpace.space3),
+
+                Container(
+                  padding: const EdgeInsets.all(AppSpace.space4),
+                  decoration: BoxDecoration(
+                    color: context.c.bgRaised,
+                    borderRadius: BorderRadius.circular(AppRadius.radiusMd),
+                    border: Border.all(color: context.c.line),
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      GestureDetector(
+                        onTap: () => setState(
+                            () => _percent = (_percent - 1).clamp(1, 50)),
+                        child: Container(
+                          width: 40,
+                          height: 40,
+                          decoration: BoxDecoration(
+                            color: context.c.bgBase,
+                            borderRadius:
+                                BorderRadius.circular(AppRadius.radiusSm),
+                            border: Border.all(color: context.c.line),
+                          ),
+                          child: Icon(Icons.remove,
+                              size: 20, color: context.c.ink),
+                        ),
+                      ),
+                      SizedBox(
+                        width: 80,
+                        child: Center(
+                          child: Text('$_percent%',
+                              style: AppText.amountMd
+                                  .copyWith(color: context.c.ink)),
+                        ),
+                      ),
+                      GestureDetector(
+                        onTap: () => setState(
+                            () => _percent = (_percent + 1).clamp(1, 50)),
+                        child: Container(
+                          width: 40,
+                          height: 40,
+                          decoration: BoxDecoration(
+                            color: context.c.bgBase,
+                            borderRadius:
+                                BorderRadius.circular(AppRadius.radiusSm),
+                            border: Border.all(color: context.c.line),
+                          ),
+                          child: Icon(Icons.add,
+                              size: 20, color: context.c.ink),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: AppSpace.space2),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpace.space4, vertical: AppSpace.space3),
+                  decoration: BoxDecoration(
+                    color: context.c.bgRaised,
+                    borderRadius: BorderRadius.circular(AppRadius.radiusMd),
+                    border: Border.all(color: context.c.line),
+                  ),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: RichText(
+                          text: TextSpan(
+                            style: AppText.caption
+                                .copyWith(color: context.c.inkMuted),
+                            children: [
+                              const TextSpan(text: 'Стрижка 6 000 ֏ → '),
+                              TextSpan(
+                                text: '+${(6000 * _percent / 100).round()}',
+                                style: AppText.caption
+                                    .copyWith(color: context.c.accent),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: AppSpace.space4),
+
+                Container(
+                  padding: const EdgeInsets.all(AppSpace.space4),
+                  decoration: BoxDecoration(
+                    color: context.c.bgRaised,
+                    borderRadius: BorderRadius.circular(AppRadius.radiusMd),
+                    border: Border.all(color: context.c.line),
+                  ),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text('Активен',
+                                style: AppText.bodySm
+                                    .copyWith(color: context.c.ink)),
+                            Text('Сейчас на уровне 187 клиентов',
+                                style: AppText.caption
+                                    .copyWith(color: context.c.inkMuted)),
+                          ],
+                        ),
+                      ),
+                      Switch(
+                        value: _isActive,
+                        onChanged: (v) => setState(() => _isActive = v),
+                        activeColor: context.c.accent,
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: AppSpace.space3),
+                Container(
+                  padding: const EdgeInsets.all(AppSpace.space4),
+                  decoration: BoxDecoration(
+                    color: context.c.bgRaised,
+                    borderRadius: BorderRadius.circular(AppRadius.radiusMd),
+                    border: Border.all(color: context.c.line),
+                  ),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(Icons.info_outline,
+                          size: 20, color: context.c.inkMuted),
+                      const SizedBox(width: AppSpace.space3),
+                      Expanded(
+                        child: Text(
+                          'Изменение процента действует со следующего визита. Уже начисленные баллы не пересчитываются.',
+                          style: AppText.caption
+                              .copyWith(color: context.c.inkMuted),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Container(
+            padding: EdgeInsets.fromLTRB(
+              AppSpace.space5,
+              AppSpace.space3,
+              AppSpace.space5,
+              AppSpace.space5 + MediaQuery.of(context).padding.bottom,
+            ),
+            decoration: BoxDecoration(
+              color: context.c.bgBase,
+              border: Border(top: BorderSide(color: context.c.line)),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                SizedBox(
+                  width: double.infinity,
+                  child: ElevatedButton(
+                    onPressed: () => context.pop(),
+                    child: const Text('Сохранить'),
+                  ),
+                ),
+                if (widget.tierId != null) ...[
+                  const SizedBox(height: AppSpace.space2),
+                  SizedBox(
+                    width: double.infinity,
+                    child: TextButton.icon(
+                      onPressed: () {},
+                      icon: Icon(Icons.delete_outline,
+                          size: 16, color: context.c.error),
+                      label: Text('Удалить уровень',
+                          style: AppText.bodySm
+                              .copyWith(color: context.c.error)),
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _LangField extends StatelessWidget {
+  final String label;
+  final TextEditingController controller;
+  final bool isLast;
+
+  const _LangField({
+    required this.label,
+    required this.controller,
+    this.isLast = false,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+          horizontal: AppSpace.space4, vertical: AppSpace.space2),
+      child: Row(
+        children: [
+          SizedBox(
+            width: 64,
+            child: Text(label,
+                style:
+                    AppText.caption.copyWith(color: context.c.inkMuted)),
+          ),
+          Expanded(
+            child: TextField(
+              controller: controller,
+              style: AppText.bodyMd.copyWith(color: context.c.ink),
+              decoration: const InputDecoration(
+                border: InputBorder.none,
+                isDense: true,
+                contentPadding: EdgeInsets.zero,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }

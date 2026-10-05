@@ -1,7 +1,10 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../../../core/theme/app_spacing.dart';
+import '../../../theme/app_colors.dart';
+import '../../../theme/app_metrics.dart';
+import '../../../theme/app_text.dart';
+import '../../../widgets/theme_toggle_button.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
@@ -16,26 +19,26 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   static const _slides = [
     (
+      title: 'Запись\nза полминуты',
+      body: 'Выберите услугу, мастера и свободное время. Расписание — прямо из салона, занятое время сразу видно.',
       icon: Icons.content_cut,
-      title: 'Стрижки от лучших мастеров',
-      body: 'Опытные барберы, актуальные стили. Всё в одном месте.',
     ),
     (
-      icon: Icons.calendar_today_outlined,
-      title: 'Онлайн-запись 24/7',
-      body: 'Бронируй время в любой момент — без звонков и ожиданий.',
+      title: 'Бонусы\nс каждого визита',
+      body: 'Накапливайте баллы при каждом посещении. Чем чаще — тем выше уровень и больше скидка.',
+      icon: Icons.diamond_outlined,
     ),
     (
-      icon: Icons.stars_outlined,
-      title: 'Бонусы за каждый визит',
-      body: 'Накапливай баллы и получай скидки на стрижки.',
+      title: 'Уход\nиз магазина',
+      body: 'Помады, масла и машинки — те же, что в кресле у мастера. Заказ собирают в салоне, оплата на месте.',
+      icon: Icons.shopping_bag_outlined,
     ),
   ];
 
-  Future<void> _onGetStarted(BuildContext context) async {
+  Future<void> _onStart() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool('onboarding_done', true);
-    if (context.mounted) context.go('/login');
+    if (mounted) context.go('/login');
   }
 
   @override
@@ -46,104 +49,189 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
+    final bgBase = context.c.bgBase;
+    final ink = context.c.ink;
+    final inkMuted = context.c.inkMuted;
+    final bgOverlay = context.c.bgOverlay;
+    final line = context.c.line;
+    final isLast = _currentPage == _slides.length - 1;
 
     return Scaffold(
       body: SafeArea(
         child: Column(
           children: [
+            // AppBar: logo + spacer + "Пропустить" + ThemeToggleButton
+            SizedBox(
+              height: AppSpace.space14,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: AppSpace.space5),
+                child: Row(
+                  children: [
+                    Image.asset(
+                      Theme.of(context).brightness == Brightness.dark
+                          ? 'assets/images/dudes-logo-white.png'
+                          : 'assets/images/dudes-logo-black.png',
+                      height: 20,
+                      fit: BoxFit.contain,
+                    ),
+                    const Spacer(),
+                    GestureDetector(
+                      onTap: _onStart,
+                      child: Text(
+                        'Пропустить',
+                        style: AppText.bodySm.copyWith(color: inkMuted),
+                      ),
+                    ),
+                    const SizedBox(width: AppSpace.space3),
+                    const ThemeToggleButton(),
+                  ],
+                ),
+              ),
+            ),
+
+            // Slides
             Expanded(
               child: PageView.builder(
                 controller: _pageController,
                 itemCount: _slides.length,
-                onPageChanged: (index) {
-                  setState(() => _currentPage = index);
-                },
+                onPageChanged: (i) => setState(() => _currentPage = i),
                 itemBuilder: (context, index) {
                   final slide = _slides[index];
                   return Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: AppSpacing.s8,
-                    ),
+                    padding: const EdgeInsets.symmetric(horizontal: AppSpace.space5),
                     child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Icon(
-                          slide.icon,
-                          size: 80,
-                          color: colorScheme.primary,
-                        ),
-                        const SizedBox(height: AppSpacing.s6),
-                        Text(
-                          slide.title,
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(
-                            fontSize: 24,
-                            fontWeight: FontWeight.w600,
+                        // Image placeholder (300px height) — ph ph--lg
+                        Container(
+                          height: 300,
+                          margin: EdgeInsets.only(top: AppSpace.space2),
+                          decoration: BoxDecoration(
+                            color: bgOverlay,
+                            border: Border.all(color: line),
+                            borderRadius: BorderRadius.circular(AppRadius.radiusLg),
+                          ),
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(AppRadius.radiusLg),
+                            child: Stack(
+                              children: [
+                                Positioned.fill(
+                                  child: CustomPaint(
+                                    painter: _DiagonalStripePainter(color: line),
+                                  ),
+                                ),
+                                Center(
+                                  child: Icon(
+                                    slide.icon,
+                                    size: 48,
+                                    color: context.c.inkFaint,
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
                         ),
-                        const SizedBox(height: AppSpacing.s3),
+
+                        const SizedBox(height: AppSpace.space6),
+
+                        // Heading
+                        Text(
+                          slide.title.toUpperCase(),
+                          style: AppText.headingLg.copyWith(color: ink),
+                        ),
+
+                        const SizedBox(height: AppSpace.space6),
+
+                        // Body
                         Text(
                           slide.body,
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            color: colorScheme.onSurface.withOpacity(0.7),
-                          ),
+                          style: AppText.bodyMd.copyWith(color: inkMuted),
                         ),
+
+                        const Spacer(),
+
+                        // Dots
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: List.generate(_slides.length, (i) {
+                            final isActive = i == _currentPage;
+                            return Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: AppSpace.space1),
+                              child: AnimatedContainer(
+                                duration: const Duration(milliseconds: 250),
+                                width: isActive ? 22 : 7,
+                                height: 7,
+                                decoration: BoxDecoration(
+                                  color: isActive ? context.c.accent : (context.c.lineStrong),
+                                  borderRadius: BorderRadius.circular(AppRadius.radiusPill),
+                                ),
+                              ),
+                            );
+                          }),
+                        ),
+
+                        const SizedBox(height: AppSpace.space3),
                       ],
                     ),
                   );
                 },
               ),
             ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: List.generate(_slides.length, (index) {
-                final isActive = index == _currentPage;
-                return Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: AppSpacing.s1,
-                  ),
-                  child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 300),
-                    width: isActive ? 24 : 8,
-                    height: 8,
-                    decoration: BoxDecoration(
-                      color: isActive
-                          ? colorScheme.primary
-                          : colorScheme.primary.withOpacity(0.3),
-                      borderRadius: BorderRadius.circular(AppRadius.pill),
-                    ),
-                  ),
-                );
-              }),
-            ),
-            const SizedBox(height: AppSpacing.s4),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s6),
+
+            // Dock
+            Container(
+              padding: EdgeInsets.fromLTRB(
+                AppSpace.space5,
+                AppSpace.space3,
+                AppSpace.space5,
+                AppSpace.space5 + MediaQuery.of(context).padding.bottom,
+              ),
+              decoration: BoxDecoration(
+                color: bgBase,
+                border: Border(
+                  top: BorderSide(color: line),
+                ),
+              ),
               child: SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(
                   onPressed: () {
-                    if (_currentPage < _slides.length - 1) {
+                    if (isLast) {
+                      _onStart();
+                    } else {
                       _pageController.nextPage(
                         duration: const Duration(milliseconds: 300),
                         curve: Curves.easeInOut,
                       );
-                    } else {
-                      _onGetStarted(context);
                     }
                   },
-                  child: Text(
-                    _currentPage < _slides.length - 1 ? 'Далее' : 'Начать',
-                  ),
+                  child: Text(isLast ? 'НАЧАТЬ' : 'ДАЛЕЕ'),
                 ),
               ),
             ),
-            const SizedBox(height: AppSpacing.s6),
           ],
         ),
       ),
     );
   }
+}
+
+class _DiagonalStripePainter extends CustomPainter {
+  final Color color;
+  const _DiagonalStripePainter({required this.color});
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = color.withValues(alpha: 0.5)
+      ..strokeWidth = 1.0
+      ..style = PaintingStyle.stroke;
+    const step = 12.0;
+    for (double x = -size.height; x < size.width + size.height; x += step) {
+      canvas.drawLine(Offset(x, 0), Offset(x + size.height, size.height), paint);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_DiagonalStripePainter old) => old.color != color;
 }

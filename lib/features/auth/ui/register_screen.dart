@@ -1,8 +1,13 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import '../../../core/theme/app_spacing.dart';
+import '../../../theme/app_colors.dart';
+import '../../../theme/app_metrics.dart';
+import '../../../theme/app_text.dart';
+import '../../../widgets/dudes_app_bar.dart';
 import '../domain/auth_provider.dart';
+import '../../../widgets/theme_toggle_button.dart' show ThemeToggleButton;
 
 class RegisterScreen extends ConsumerStatefulWidget {
   const RegisterScreen({super.key});
@@ -14,229 +19,331 @@ class RegisterScreen extends ConsumerStatefulWidget {
 class _RegisterScreenState extends ConsumerState<RegisterScreen> {
   final _formKey = GlobalKey<FormState>();
   final _nameController = TextEditingController();
-  final _phoneController = TextEditingController();
   final _emailController = TextEditingController();
+  final _phoneController = TextEditingController();
+  final _ageController = TextEditingController();
   final _passwordController = TextEditingController();
-  final _confirmPasswordController = TextEditingController();
+  final _confirmController = TextEditingController();
   bool _obscurePassword = true;
   bool _obscureConfirm = true;
+  bool _agreeToTerms = false;
+  bool _showTermsError = false;
 
   @override
   void dispose() {
     _nameController.dispose();
-    _phoneController.dispose();
     _emailController.dispose();
+    _phoneController.dispose();
+    _ageController.dispose();
     _passwordController.dispose();
-    _confirmPasswordController.dispose();
+    _confirmController.dispose();
     super.dispose();
   }
 
-  Future<void> _register(BuildContext context) async {
+  Future<void> _register() async {
     if (!_formKey.currentState!.validate()) return;
-    final notifier = ref.read(authNotifierProvider.notifier);
-    await notifier.signUp(
-      email: _emailController.text.trim(),
-      password: _passwordController.text,
-      fullName: _nameController.text.trim(),
-      phone: _phoneController.text.trim(),
-    );
-    final state = ref.read(authNotifierProvider);
-    if (state.hasError && context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(state.error.toString()),
-          backgroundColor: Colors.red,
-        ),
-      );
-    } else if (!state.hasError && context.mounted) {
-      context.go('/verify-email');
+    if (!_agreeToTerms) {
+      setState(() => _showTermsError = true);
+      return;
     }
+    setState(() => _showTermsError = false);
+    await ref.read(authNotifierProvider.notifier).signUp(
+          email: _emailController.text.trim(),
+          password: _passwordController.text,
+          fullName: _nameController.text.trim(),
+          phone: _phoneController.text.trim(),
+        );
   }
 
   @override
   Widget build(BuildContext context) {
     final authState = ref.watch(authNotifierProvider);
-    final onSurface = Theme.of(context).colorScheme.onSurface;
+    final ink = context.c.ink;
+    final inkMuted = context.c.inkMuted;
+    final bgBase = context.c.bgBase;
+    final line = context.c.line;
 
     return Scaffold(
+      resizeToAvoidBottomInset: true,
+      appBar: DudesAppBar(
+        leading: const DudesBackButton(),
+        titleText: 'РЕГИСТРАЦИЯ',
+        actions: [
+          Image.asset(
+            Theme.of(context).brightness == Brightness.dark
+                ? 'assets/images/dudes-logo-white.png'
+                : 'assets/images/dudes-logo-black.png',
+            height: 18,
+            fit: BoxFit.contain,
+            errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+          ),
+          const SizedBox(width: AppSpace.space2),
+        ],
+      ),
       body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s6),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const SizedBox(height: AppSpacing.s6),
-              const Text(
-                'Создать аккаунт',
-                style: TextStyle(
-                  fontSize: 28,
-                  fontWeight: FontWeight.w700,
+        top: false,
+        child: Column(
+          children: [
+            Expanded(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpace.space5,
+                  AppSpace.space4,
+                  AppSpace.space5,
+                  AppSpace.space8,
                 ),
-              ),
-              const SizedBox(height: AppSpacing.s2),
-              Text(
-                'Заполните данные для регистрации',
-                style: TextStyle(
-                  color: onSurface.withOpacity(0.6),
-                ),
-              ),
-              const SizedBox(height: AppSpacing.s6),
-              Form(
-                key: _formKey,
-                child: Column(
-                  children: [
-                    TextFormField(
-                      controller: _nameController,
-                      decoration: InputDecoration(
-                        labelText: 'Полное имя',
-                        prefixIcon: const Icon(Icons.person_outline),
-                        border: OutlineInputBorder(
-                          borderRadius:
-                              BorderRadius.circular(AppRadius.md),
-                        ),
+                child: Form(
+                  key: _formKey,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // Full name
+                      _FieldLabel('Фамилия, имя, отчество'),
+                      const SizedBox(height: AppSpace.space2),
+                      TextFormField(
+                        controller: _nameController,
+                        textCapitalization: TextCapitalization.words,
+                        textInputAction: TextInputAction.next,
+                        style: AppText.bodyMd.copyWith(color: ink),
+                        validator: (v) =>
+                            v == null || v.trim().isEmpty ? 'Введите ФИО' : null,
                       ),
-                      validator: (value) {
-                        if (value == null || value.trim().isEmpty) {
-                          return 'Введите ваше имя';
-                        }
-                        return null;
-                      },
-                    ),
-                    const SizedBox(height: AppSpacing.s3),
-                    TextFormField(
-                      controller: _phoneController,
-                      keyboardType: TextInputType.phone,
-                      decoration: InputDecoration(
-                        labelText: 'Телефон',
-                        prefixIcon: const Icon(Icons.phone_outlined),
-                        border: OutlineInputBorder(
-                          borderRadius:
-                              BorderRadius.circular(AppRadius.md),
+
+                      const SizedBox(height: AppSpace.space4),
+
+                      // Email
+                      _FieldLabel('Email'),
+                      const SizedBox(height: AppSpace.space2),
+                      TextFormField(
+                        controller: _emailController,
+                        keyboardType: TextInputType.emailAddress,
+                        textInputAction: TextInputAction.next,
+                        style: AppText.bodyMd.copyWith(color: ink),
+                        decoration: InputDecoration(
+                          prefixIcon: Icon(Icons.mail_outline, size: 20, color: inkMuted),
                         ),
+                        validator: (v) =>
+                            v == null || !v.contains('@') ? 'Введите корректный email' : null,
                       ),
-                      validator: (value) {
-                        if (value == null || value.trim().isEmpty) {
-                          return 'Введите номер телефона';
-                        }
-                        return null;
-                      },
-                    ),
-                    const SizedBox(height: AppSpacing.s3),
-                    TextFormField(
-                      controller: _emailController,
-                      keyboardType: TextInputType.emailAddress,
-                      decoration: InputDecoration(
-                        labelText: 'Email',
-                        prefixIcon: const Icon(Icons.email_outlined),
-                        border: OutlineInputBorder(
-                          borderRadius:
-                              BorderRadius.circular(AppRadius.md),
-                        ),
-                      ),
-                      validator: (value) {
-                        if (value == null || !value.contains('@')) {
-                          return 'Введите корректный email';
-                        }
-                        return null;
-                      },
-                    ),
-                    const SizedBox(height: AppSpacing.s3),
-                    TextFormField(
-                      controller: _passwordController,
-                      obscureText: _obscurePassword,
-                      decoration: InputDecoration(
-                        labelText: 'Пароль',
-                        prefixIcon: const Icon(Icons.lock_outline),
-                        suffixIcon: IconButton(
-                          icon: Icon(
-                            _obscurePassword
-                                ? Icons.visibility_off
-                                : Icons.visibility,
+
+                      const SizedBox(height: AppSpace.space4),
+
+                      // Phone + Age row
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                _FieldLabel('Телефон'),
+                                const SizedBox(height: AppSpace.space2),
+                                TextFormField(
+                                  controller: _phoneController,
+                                  keyboardType: TextInputType.phone,
+                                  textInputAction: TextInputAction.next,
+                                  style: AppText.tabular.copyWith(color: ink),
+                                  decoration: InputDecoration(
+                                    prefixText: '+374 ',
+                                    prefixStyle: TextStyle(
+                                      fontFamily: 'JetBrains Mono',
+                                      color: context.c.accent,
+                                    ),
+                                  ),
+                                  validator: (v) =>
+                                      v == null || v.trim().isEmpty ? 'Введите телефон' : null,
+                                ),
+                              ],
+                            ),
                           ),
-                          onPressed: () {
-                            setState(() {
-                              _obscurePassword = !_obscurePassword;
-                            });
-                          },
-                        ),
-                        border: OutlineInputBorder(
-                          borderRadius:
-                              BorderRadius.circular(AppRadius.md),
-                        ),
-                      ),
-                      validator: (value) {
-                        if (value == null || value.length < 6) {
-                          return 'Пароль должен содержать не менее 6 символов';
-                        }
-                        return null;
-                      },
-                    ),
-                    const SizedBox(height: AppSpacing.s3),
-                    TextFormField(
-                      controller: _confirmPasswordController,
-                      obscureText: _obscureConfirm,
-                      decoration: InputDecoration(
-                        labelText: 'Подтвердите пароль',
-                        prefixIcon: const Icon(Icons.lock_outline),
-                        suffixIcon: IconButton(
-                          icon: Icon(
-                            _obscureConfirm
-                                ? Icons.visibility_off
-                                : Icons.visibility,
+                          const SizedBox(width: AppSpace.space3),
+                          SizedBox(
+                            width: 104,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                _FieldLabel('Возраст'),
+                                const SizedBox(height: AppSpace.space2),
+                                TextFormField(
+                                  controller: _ageController,
+                                  keyboardType: TextInputType.number,
+                                  inputFormatters: [
+                                    FilteringTextInputFormatter.digitsOnly,
+                                  ],
+                                  textInputAction: TextInputAction.next,
+                                  style: AppText.tabular.copyWith(color: ink),
+                                ),
+                              ],
+                            ),
                           ),
-                          onPressed: () {
-                            setState(() {
-                              _obscureConfirm = !_obscureConfirm;
-                            });
-                          },
-                        ),
-                        border: OutlineInputBorder(
-                          borderRadius:
-                              BorderRadius.circular(AppRadius.md),
-                        ),
+                        ],
                       ),
-                      validator: (value) {
-                        if (value != _passwordController.text) {
-                          return 'Пароли не совпадают';
-                        }
-                        return null;
-                      },
-                    ),
-                  ],
+
+                      const SizedBox(height: AppSpace.space4),
+
+                      // Password
+                      _FieldLabel('Пароль'),
+                      const SizedBox(height: AppSpace.space2),
+                      TextFormField(
+                        controller: _passwordController,
+                        obscureText: _obscurePassword,
+                        textInputAction: TextInputAction.next,
+                        style: AppText.bodyMd.copyWith(color: ink),
+                        decoration: InputDecoration(
+                          prefixIcon: Icon(Icons.lock_outline, size: 20, color: inkMuted),
+                          helperText: 'Минимум 8 знаков, буквы и цифры',
+                          suffixIcon: IconButton(
+                            icon: Icon(
+                              _obscurePassword
+                                  ? Icons.visibility_outlined
+                                  : Icons.visibility_off_outlined,
+                              size: 20,
+                              color: inkMuted,
+                            ),
+                            onPressed: () =>
+                                setState(() => _obscurePassword = !_obscurePassword),
+                          ),
+                        ),
+                        validator: (v) =>
+                            v == null || v.length < 8 ? 'Минимум 8 символов' : null,
+                      ),
+
+                      const SizedBox(height: AppSpace.space4),
+
+                      // Confirm password
+                      _FieldLabel('Подтверждение пароля'),
+                      const SizedBox(height: AppSpace.space2),
+                      TextFormField(
+                        controller: _confirmController,
+                        obscureText: _obscureConfirm,
+                        textInputAction: TextInputAction.done,
+                        style: AppText.bodyMd.copyWith(color: ink),
+                        decoration: InputDecoration(
+                          prefixIcon: Icon(Icons.lock_outline, size: 20, color: inkMuted),
+                          suffixIcon: IconButton(
+                            icon: Icon(
+                              _obscureConfirm
+                                  ? Icons.visibility_outlined
+                                  : Icons.visibility_off_outlined,
+                              size: 20,
+                              color: inkMuted,
+                            ),
+                            onPressed: () =>
+                                setState(() => _obscureConfirm = !_obscureConfirm),
+                          ),
+                        ),
+                        validator: (v) => v != _passwordController.text
+                            ? 'Пароли не совпадают'
+                            : null,
+                      ),
+
+                      SizedBox(height: AppSpace.space4),
+
+                      // Terms checkbox
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          GestureDetector(
+                            onTap: () =>
+                                setState(() => _agreeToTerms = !_agreeToTerms),
+                            child: Container(
+                              width: 24,
+                              height: 24,
+                              decoration: BoxDecoration(
+                                color: _agreeToTerms ? context.c.accent : Colors.transparent,
+                                border: Border.all(
+                                  color: _agreeToTerms
+                                      ? context.c.accent
+                                      : context.c.lineStrong,
+                                ),
+                                borderRadius: BorderRadius.circular(AppRadius.radiusSm),
+                              ),
+                              child: _agreeToTerms
+                                  ? Icon(
+                                      Icons.check,
+                                      size: 16,
+                                      color: context.c.onAccent,
+                                    )
+                                  : null,
+                            ),
+                          ),
+                          const SizedBox(width: AppSpace.space3),
+                          Expanded(
+                            child: Text(
+                              'Согласен на обработку данных и уведомления о записи',
+                              style: AppText.bodySm.copyWith(color: inkMuted),
+                            ),
+                          ),
+                        ],
+                      ),
+                      if (_showTermsError)
+                        Padding(
+                          padding: const EdgeInsets.only(top: AppSpace.space2),
+                          child: Text(
+                            'Нужно согласие на обработку данных',
+                            style: AppText.caption.copyWith(color: context.c.error),
+                          ),
+                        ),
+                    ],
+                  ),
                 ),
               ),
-              const SizedBox(height: AppSpacing.s6),
-              SizedBox(
-                width: double.infinity,
-                child: ElevatedButton(
-                  onPressed: authState.isLoading
-                      ? null
-                      : () => _register(context),
-                  child: authState.isLoading
-                      ? const SizedBox(
-                          height: 20,
-                          width: 20,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        )
-                      : const Text('Зарегистрироваться'),
-                ),
+            ),
+
+            // Dock
+            Container(
+              padding: EdgeInsets.fromLTRB(
+                AppSpace.space5,
+                AppSpace.space3,
+                AppSpace.space5,
+                AppSpace.space5 + MediaQuery.of(context).padding.bottom,
               ),
-              const SizedBox(height: AppSpacing.s4),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
+              decoration: BoxDecoration(
+                color: bgBase,
+                border: Border(top: BorderSide(color: line)),
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Text('Уже есть аккаунт? '),
-                  TextButton(
-                    onPressed: () => context.go('/login'),
-                    child: const Text('Войти'),
+                  if (authState.hasError)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: AppSpace.space3),
+                      child: Text(
+                        authState.error.toString(),
+                        style: AppText.caption.copyWith(color: context.c.error),
+                      ),
+                    ),
+                  SizedBox(
+                    width: double.infinity,
+                    child: ElevatedButton(
+                      onPressed: authState.isLoading ? null : _register,
+                      child: authState.isLoading
+                          ? const SizedBox(width: 20, height: 20)
+                          : const Text('СОЗДАТЬ АККАУНТ'),
+                    ),
                   ),
                 ],
               ),
-              const SizedBox(height: AppSpacing.s4),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
+    );
+  }
+}
+
+class _FieldLabel extends StatelessWidget {
+  final String text;
+  const _FieldLabel(this.text);
+
+  @override
+  Widget build(BuildContext context) {
+    final inkMuted = Theme.of(context).brightness == Brightness.dark
+        ? context.c.inkMuted
+        : context.c.inkMuted;
+    return Text(
+      text.toUpperCase(),
+      style: AppText.caption.copyWith(color: inkMuted),
     );
   }
 }
