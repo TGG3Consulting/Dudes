@@ -1,9 +1,437 @@
 import 'package:flutter/material.dart';
-import 'package:dudes_barber/core/utils/placeholder_screen.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../core/providers/theme_provider.dart';
+import '../../../core/locale/locale_provider.dart';
+import '../../../theme/app_colors.dart';
+import '../../../theme/app_metrics.dart';
+import '../../../theme/app_text.dart';
+import '../../../widgets/dudes_app_bar.dart';
 
-class SettingsScreen extends StatelessWidget {
+final _notifBookingProvider = StateProvider<bool>((ref) => true);
+final _notifPromoProvider = StateProvider<bool>((ref) => true);
+final _notifOrdersProvider = StateProvider<bool>((ref) => true);
+final _notifBonusProvider = StateProvider<bool>((ref) => false);
+
+class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
+
   @override
-  Widget build(BuildContext context) =>
-      const PlaceholderScreen(screenId: 'G-04', screenName: 'Settings');
+  Widget build(BuildContext context, WidgetRef ref) {
+    final lang = ref.watch(localeProvider).languageCode;
+    final themeMode = ref.watch(themeModeProvider);
+    final notifBooking = ref.watch(_notifBookingProvider);
+    final notifPromo = ref.watch(_notifPromoProvider);
+    final notifOrders = ref.watch(_notifOrdersProvider);
+    final notifBonus = ref.watch(_notifBonusProvider);
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
+    return Scaffold(
+      appBar: const DudesAppBar(
+        leading: DudesBackButton(),
+        titleText: 'НАСТРОЙКИ',
+      ),
+      body: ListView(
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpace.space5,
+          vertical: AppSpace.space4,
+        ),
+        children: [
+          // Language section
+          Text(
+            'ЯЗЫК',
+            style: AppText.caption.copyWith(color: context.c.inkMuted),
+          ),
+          const SizedBox(height: AppSpace.space3),
+          Container(
+            decoration: BoxDecoration(
+              color: context.c.bgRaised,
+              borderRadius: BorderRadius.circular(AppRadius.radiusMd),
+              border: Border.all(color: context.c.line),
+            ),
+            child: Column(
+              children: [
+                _RadioRow(
+                  label: 'Հայerен',
+                  selected: lang == 'hy',
+                  isLast: false,
+                  onTap: () =>
+                      ref.read(localeProvider.notifier).setLocale('hy'),
+                ),
+                _RadioRow(
+                  label: 'Русский',
+                  selected: lang == 'ru',
+                  isLast: false,
+                  onTap: () =>
+                      ref.read(localeProvider.notifier).setLocale('ru'),
+                ),
+                _RadioRow(
+                  label: 'English',
+                  selected: lang == 'en',
+                  isLast: true,
+                  onTap: () =>
+                      ref.read(localeProvider.notifier).setLocale('en'),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: AppSpace.space2),
+          Text(
+            'На этом языке приходят и уведомления',
+            style: AppText.caption.copyWith(color: context.c.inkMuted),
+          ),
+
+          const SizedBox(height: AppSpace.space5),
+
+          // Theme section
+          Text(
+            'ОФОРМЛЕНИЕ',
+            style: AppText.caption.copyWith(color: context.c.inkMuted),
+          ),
+          const SizedBox(height: AppSpace.space3),
+          Container(
+            decoration: BoxDecoration(
+              color: context.c.bgRaised,
+              borderRadius: BorderRadius.circular(AppRadius.radiusMd),
+              border: Border.all(color: context.c.line),
+            ),
+            padding: const EdgeInsets.all(AppSpace.space1),
+            child: Row(
+              children: [
+                _SegItem(
+                  label: 'Светлая',
+                  selected: themeMode == ThemeMode.light,
+                  onTap: () => ref.read(themeModeProvider.notifier).state =
+                      ThemeMode.light,
+                ),
+                _SegItem(
+                  label: 'Тёмная',
+                  selected: themeMode == ThemeMode.dark,
+                  onTap: () => ref.read(themeModeProvider.notifier).state =
+                      ThemeMode.dark,
+                ),
+                _SegItem(
+                  label: 'Как в системе',
+                  selected: themeMode == ThemeMode.system,
+                  onTap: () => ref.read(themeModeProvider.notifier).state =
+                      ThemeMode.system,
+                ),
+              ],
+            ),
+          ),
+
+          const SizedBox(height: AppSpace.space5),
+
+          // Notifications section
+          Text(
+            'УВЕДОМЛЕНИЯ',
+            style: AppText.caption.copyWith(color: context.c.inkMuted),
+          ),
+          const SizedBox(height: AppSpace.space3),
+          Container(
+            decoration: BoxDecoration(
+              color: context.c.bgRaised,
+              borderRadius: BorderRadius.circular(AppRadius.radiusMd),
+              border: Border.all(color: context.c.line),
+            ),
+            child: Column(
+              children: [
+                _ToggleRow(
+                  title: 'О записи',
+                  subtitle: 'Напоминания до визита',
+                  value: notifBooking,
+                  onChanged: (v) =>
+                      ref.read(_notifBookingProvider.notifier).state = v,
+                  isLast: false,
+                ),
+                _ToggleRow(
+                  title: 'Акции',
+                  subtitle: 'Не чаще двух раз в месяц',
+                  value: notifPromo,
+                  onChanged: (v) =>
+                      ref.read(_notifPromoProvider.notifier).state = v,
+                  isLast: false,
+                ),
+                _ToggleRow(
+                  title: 'Заказы',
+                  subtitle: 'Смена статуса',
+                  value: notifOrders,
+                  onChanged: (v) =>
+                      ref.read(_notifOrdersProvider.notifier).state = v,
+                  isLast: false,
+                ),
+                _ToggleRow(
+                  title: 'Бонусы',
+                  subtitle: 'Начисление и сгорание',
+                  value: notifBonus,
+                  onChanged: (v) =>
+                      ref.read(_notifBonusProvider.notifier).state = v,
+                  isLast: true,
+                ),
+              ],
+            ),
+          ),
+
+          const SizedBox(height: AppSpace.space4),
+
+          // Legal links
+          Container(
+            decoration: BoxDecoration(
+              color: context.c.bgRaised,
+              borderRadius: BorderRadius.circular(AppRadius.radiusMd),
+              border: Border.all(color: context.c.line),
+            ),
+            child: Column(
+              children: [
+                _LinkRow(
+                  label: 'Политика конфиденциальности',
+                  isLast: false,
+                  onTap: () {},
+                ),
+                _LinkRow(
+                  label: 'Условия использования',
+                  isLast: true,
+                  onTap: () {},
+                ),
+              ],
+            ),
+          ),
+
+          const SizedBox(height: AppSpace.space5),
+
+          // Logo + version footer
+          Center(
+            child: Opacity(
+              opacity: 0.45,
+              child: Image.asset(
+                isDark
+                    ? 'assets/images/dudes-logo-white.png'
+                    : 'assets/images/dudes-logo-black.png',
+                height: 20,
+                fit: BoxFit.contain,
+                errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+              ),
+            ),
+          ),
+          const SizedBox(height: AppSpace.space2),
+          Center(
+            child: Text(
+              "Dude's 1.0.0 (24)",
+              style: AppText.caption.copyWith(color: context.c.inkFaint),
+            ),
+          ),
+          const SizedBox(height: AppSpace.space6),
+        ],
+      ),
+    );
+  }
+}
+
+class _RadioRow extends StatelessWidget {
+  final String label;
+  final bool selected;
+  final bool isLast;
+  final VoidCallback onTap;
+
+  const _RadioRow({
+    required this.label,
+    required this.selected,
+    required this.isLast,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpace.space4,
+          vertical: AppSpace.space3,
+        ),
+        decoration: BoxDecoration(
+          border: isLast
+              ? null
+              : Border(bottom: BorderSide(color: context.c.line)),
+        ),
+        child: Row(
+          children: [
+            Expanded(
+              child: Text(
+                label,
+                style: AppText.bodyMd.copyWith(color: context.c.ink),
+              ),
+            ),
+            Container(
+              width: 20,
+              height: 20,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                border: Border.all(
+                  color: selected ? context.c.accent : context.c.line,
+                  width: selected ? 2 : 1.5,
+                ),
+              ),
+              child: selected
+                  ? Center(
+                      child: Container(
+                        width: 10,
+                        height: 10,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: context.c.accent,
+                        ),
+                      ),
+                    )
+                  : null,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _SegItem extends StatelessWidget {
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  const _SegItem({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Expanded(
+      child: GestureDetector(
+        onTap: onTap,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 150),
+          padding: const EdgeInsets.symmetric(
+            vertical: AppSpace.space2,
+            horizontal: AppSpace.space2,
+          ),
+          decoration: BoxDecoration(
+            color: selected ? context.c.bgBase : context.c.bgRaised,
+            borderRadius: BorderRadius.circular(AppRadius.radiusSm),
+            border: selected ? Border.all(color: context.c.line) : null,
+            boxShadow: selected
+                ? [BoxShadow(color: context.c.scrim, blurRadius: 4)]
+                : null,
+          ),
+          child: Center(
+            child: Text(
+              label,
+              style: AppText.caption.copyWith(
+                color: selected ? context.c.ink : context.c.inkMuted,
+                fontWeight: selected ? FontWeight.w600 : FontWeight.normal,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _ToggleRow extends StatelessWidget {
+  final String title;
+  final String subtitle;
+  final bool value;
+  final ValueChanged<bool> onChanged;
+  final bool isLast;
+
+  const _ToggleRow({
+    required this.title,
+    required this.subtitle,
+    required this.value,
+    required this.onChanged,
+    required this.isLast,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpace.space4,
+        vertical: AppSpace.space3,
+      ),
+      decoration: BoxDecoration(
+        border: isLast
+            ? null
+            : Border(bottom: BorderSide(color: context.c.line)),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: AppText.bodyMd.copyWith(color: context.c.ink),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  subtitle,
+                  style: AppText.caption.copyWith(color: context.c.inkMuted),
+                ),
+              ],
+            ),
+          ),
+          Switch(
+            value: value,
+            onChanged: onChanged,
+            activeColor: context.c.onAccent,
+            activeTrackColor: context.c.accent,
+            inactiveThumbColor: context.c.bgBase,
+            inactiveTrackColor: context.c.line,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _LinkRow extends StatelessWidget {
+  final String label;
+  final bool isLast;
+  final VoidCallback onTap;
+
+  const _LinkRow({
+    required this.label,
+    required this.isLast,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpace.space4,
+          vertical: AppSpace.space3,
+        ),
+        decoration: BoxDecoration(
+          border: isLast
+              ? null
+              : Border(bottom: BorderSide(color: context.c.line)),
+        ),
+        child: Row(
+          children: [
+            Expanded(
+              child: Text(
+                label,
+                style: AppText.bodyMd.copyWith(color: context.c.ink),
+              ),
+            ),
+            Icon(Icons.chevron_right, size: 18, color: context.c.inkMuted),
+          ],
+        ),
+      ),
+    );
+  }
 }
