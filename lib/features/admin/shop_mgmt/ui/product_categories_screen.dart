@@ -224,9 +224,11 @@ class _ProductCategoriesScreenState
 
                                   // Name
                                   Expanded(
-                                    child: Text(cat.name,
-                                        style: AppText.bodySm
-                                            .copyWith(fontWeight: FontWeight.w600)),
+                                    child: Text(
+                                      cat.nameRu.isNotEmpty ? cat.nameRu : cat.name,
+                                      style: AppText.bodySm
+                                          .copyWith(fontWeight: FontWeight.w600),
+                                    ),
                                   ),
 
                                   // Edit button
@@ -286,7 +288,7 @@ class _ProductCategoriesScreenState
       context: context,
       builder: (_) => AlertDialog(
         title: Text(context.l10n.deleteCategoryDialogTitle),
-        content: Text('«${cat.name}» будет удалена без возможности восстановления.'),
+        content: Text('«${cat.nameRu.isNotEmpty ? cat.nameRu : cat.name}» будет удалена без возможности восстановления.'),
         actions: [
           TextButton(
               onPressed: () => Navigator.pop(context),
@@ -317,7 +319,9 @@ class _CategoryFormSheet extends StatefulWidget {
 }
 
 class _CategoryFormSheetState extends State<_CategoryFormSheet> {
-  late final TextEditingController _nameCtrl;
+  late final TextEditingController _nameRuCtrl;
+  late final TextEditingController _nameHyCtrl;
+  late final TextEditingController _nameEnCtrl;
   late final TextEditingController _imageCtrl;
   bool _saving = false;
   String? _error;
@@ -325,26 +329,39 @@ class _CategoryFormSheetState extends State<_CategoryFormSheet> {
   @override
   void initState() {
     super.initState();
-    _nameCtrl = TextEditingController(text: widget.category?.name ?? '');
+    _nameRuCtrl = TextEditingController(text: widget.category?.nameRu ?? widget.category?.name ?? '');
+    _nameHyCtrl = TextEditingController(text: widget.category?.nameHy ?? '');
+    _nameEnCtrl = TextEditingController(text: widget.category?.nameEn ?? '');
     _imageCtrl = TextEditingController(text: widget.category?.imageUrl ?? '');
   }
 
   @override
   void dispose() {
-    _nameCtrl.dispose();
+    _nameRuCtrl.dispose();
+    _nameHyCtrl.dispose();
+    _nameEnCtrl.dispose();
     _imageCtrl.dispose();
     super.dispose();
   }
 
   Future<void> _save() async {
-    final name = _nameCtrl.text.trim();
-    if (name.isEmpty) {
+    final nameRu = _nameRuCtrl.text.trim();
+    final nameHy = _nameHyCtrl.text.trim();
+    final nameEn = _nameEnCtrl.text.trim();
+    if (nameRu.isEmpty) {
       setState(() => _error = context.l10n.emptyNameError);
       return;
     }
     setState(() { _saving = true; _error = null; });
     try {
       final imageUrl = _imageCtrl.text.trim().isEmpty ? null : _imageCtrl.text.trim();
+      final data = {
+        'name': nameRu,
+        'name_ru': nameRu,
+        'name_hy': nameHy,
+        'name_en': nameEn,
+        'image_url': imageUrl,
+      };
       if (widget.category == null) {
         // Create
         final existing = await Supabase.instance.client
@@ -356,15 +373,14 @@ class _CategoryFormSheetState extends State<_CategoryFormSheet> {
             ? ((existing.first['sort_order'] as int?) ?? 0) + 1
             : 0;
         await Supabase.instance.client.from('product_categories').insert({
-          'name': name,
-          'image_url': imageUrl,
+          ...data,
           'sort_order': maxOrder,
         });
       } else {
         // Update
         await Supabase.instance.client
             .from('product_categories')
-            .update({'name': name, 'image_url': imageUrl})
+            .update(data)
             .eq('id', widget.category!.id);
       }
       widget.onSaved();
@@ -476,34 +492,26 @@ class _CategoryFormSheetState extends State<_CategoryFormSheet> {
             ),
             const SizedBox(height: AppSpace.space4),
 
-            // Name
+            // Name (3 languages)
             Text(context.l10n.categoryNameLabel,
                 style: AppText.caption.copyWith(color: context.c.inkMuted)),
             const SizedBox(height: AppSpace.space2),
-            TextField(
-              controller: _nameCtrl,
-              autofocus: true,
-              style: AppText.bodyMd,
-              decoration: InputDecoration(
-                hintText: context.l10n.categoryNameHint,
-                hintStyle: AppText.bodyMd.copyWith(color: context.c.inkMuted),
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(AppRadius.radiusMd),
-                  borderSide: BorderSide(color: context.c.line),
-                ),
-                enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(AppRadius.radiusMd),
-                  borderSide: BorderSide(color: context.c.line),
-                ),
-                focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(AppRadius.radiusMd),
-                  borderSide: BorderSide(color: context.c.accent, width: 2),
-                ),
-                filled: true,
-                fillColor: context.c.bgRaised,
+            Container(
+              decoration: BoxDecoration(
+                color: context.c.bgRaised,
+                borderRadius: BorderRadius.circular(AppRadius.radiusMd),
+                border: Border.all(color: context.c.line),
+              ),
+              child: Column(
+                children: [
+                  _NameLangRow(label: 'Հայ', controller: _nameHyCtrl, autofocus: true),
+                  Container(height: 1, color: context.c.line),
+                  _NameLangRow(label: 'Рус', controller: _nameRuCtrl),
+                  Container(height: 1, color: context.c.line),
+                  _NameLangRow(label: 'Eng', controller: _nameEnCtrl),
+                ],
               ),
             ),
-
             if (_error != null) ...[
               const SizedBox(height: AppSpace.space2),
               Text(_error!,
@@ -525,6 +533,47 @@ class _CategoryFormSheetState extends State<_CategoryFormSheet> {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _NameLangRow extends StatelessWidget {
+  final String label;
+  final TextEditingController controller;
+  final bool autofocus;
+
+  const _NameLangRow({
+    required this.label,
+    required this.controller,
+    this.autofocus = false,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+          horizontal: AppSpace.space4, vertical: AppSpace.space2),
+      child: Row(
+        children: [
+          SizedBox(
+            width: 40,
+            child: Text(label,
+                style: AppText.caption.copyWith(color: context.c.inkMuted)),
+          ),
+          Expanded(
+            child: TextField(
+              controller: controller,
+              autofocus: autofocus,
+              style: AppText.bodyMd.copyWith(color: context.c.ink),
+              decoration: const InputDecoration(
+                border: InputBorder.none,
+                isDense: true,
+                contentPadding: EdgeInsets.zero,
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

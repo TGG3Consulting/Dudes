@@ -11,6 +11,7 @@ import '../../bonuses/domain/bonus_provider.dart';
 import '../../bonuses/domain/bonus_models.dart';
 import '../../shop/domain/shop_provider.dart';
 import '../../../core/locale/l10n_extension.dart';
+import '../../../core/locale/locale_provider.dart';
 
 class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});
@@ -55,6 +56,7 @@ class ProfileScreen extends ConsumerWidget {
 
     final bonus = bonusAsync.valueOrNull;
     final currentTier = currentTierAsync.valueOrNull;
+    final lang = ref.watch(localeProvider).languageCode;
 
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
@@ -164,7 +166,7 @@ class ProfileScreen extends ConsumerWidget {
                               const SizedBox(width: AppSpace.space1),
                               Flexible(
                                 child: Text(
-                                  currentTier?.name ?? context.l10n.defaultTierName,
+                                  currentTier?.localizedName(lang) ?? context.l10n.defaultTierName,
                                   style: AppText.caption
                                       .copyWith(color: context.c.accent),
                                   overflow: TextOverflow.ellipsis,

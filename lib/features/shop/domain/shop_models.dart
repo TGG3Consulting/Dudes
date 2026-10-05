@@ -1,19 +1,39 @@
 class ProductCategory {
   final String id;
   final String name;
+  final String nameRu;
+  final String nameHy;
+  final String nameEn;
   final String? imageUrl;
   final int sortOrder;
 
   const ProductCategory({
     required this.id,
     required this.name,
+    this.nameRu = '',
+    this.nameHy = '',
+    this.nameEn = '',
     this.imageUrl,
     this.sortOrder = 0,
   });
 
+  String localizedName(String languageCode) {
+    switch (languageCode) {
+      case 'hy':
+        return nameHy.isNotEmpty ? nameHy : (nameRu.isNotEmpty ? nameRu : name);
+      case 'en':
+        return nameEn.isNotEmpty ? nameEn : (nameRu.isNotEmpty ? nameRu : name);
+      default:
+        return nameRu.isNotEmpty ? nameRu : name;
+    }
+  }
+
   factory ProductCategory.fromJson(Map<String, dynamic> json) => ProductCategory(
         id: json['id'] as String,
         name: json['name'] as String,
+        nameRu: json['name_ru'] as String? ?? '',
+        nameHy: json['name_hy'] as String? ?? '',
+        nameEn: json['name_en'] as String? ?? '',
         imageUrl: json['image_url'] as String?,
         sortOrder: json['sort_order'] as int? ?? 0,
       );

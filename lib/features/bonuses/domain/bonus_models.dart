@@ -1,6 +1,9 @@
 class LoyaltyTier {
   final String id;
   final String name;
+  final String nameRu;
+  final String nameHy;
+  final String nameEn;
   final int minVisits;
   final double bonusPercent;
   final String? description;
@@ -10,6 +13,9 @@ class LoyaltyTier {
   const LoyaltyTier({
     required this.id,
     required this.name,
+    this.nameRu = '',
+    this.nameHy = '',
+    this.nameEn = '',
     required this.minVisits,
     required this.bonusPercent,
     this.description,
@@ -17,9 +23,23 @@ class LoyaltyTier {
     required this.sortOrder,
   });
 
+  String localizedName(String languageCode) {
+    switch (languageCode) {
+      case 'hy':
+        return nameHy.isNotEmpty ? nameHy : (nameRu.isNotEmpty ? nameRu : name);
+      case 'en':
+        return nameEn.isNotEmpty ? nameEn : (nameRu.isNotEmpty ? nameRu : name);
+      default:
+        return nameRu.isNotEmpty ? nameRu : name;
+    }
+  }
+
   factory LoyaltyTier.fromJson(Map<String, dynamic> json) => LoyaltyTier(
         id: json['id'] as String,
         name: json['name'] as String,
+        nameRu: json['name_ru'] as String? ?? '',
+        nameHy: json['name_hy'] as String? ?? '',
+        nameEn: json['name_en'] as String? ?? '',
         minVisits: json['min_visits'] as int,
         bonusPercent: (json['bonus_percent'] as num).toDouble(),
         description: json['description'] as String?,

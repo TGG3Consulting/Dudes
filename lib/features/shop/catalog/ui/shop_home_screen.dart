@@ -8,6 +8,7 @@ import '../../domain/shop_provider.dart';
 import '../../../../widgets/dudes_app_bar.dart';
 import '../../../../widgets/theme_toggle_button.dart' show ThemeToggleButton;
 import '../../../../core/locale/l10n_extension.dart';
+import '../../../../core/locale/locale_provider.dart';
 
 class ShopHomeScreen extends ConsumerWidget {
   const ShopHomeScreen({super.key});
@@ -16,6 +17,7 @@ class ShopHomeScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final categoriesAsync = ref.watch(productCategoriesProvider);
     final cartCount = ref.watch(cartItemCountProvider);
+    final lang = ref.watch(localeProvider).languageCode;
 
     return Scaffold(
       appBar: DudesAppBar(
@@ -101,9 +103,9 @@ class ShopHomeScreen extends ConsumerWidget {
             itemBuilder: (context, index) {
               final cat = categories[index];
               return _CategoryCard(
-                name: cat.name,
+                name: cat.localizedName(lang),
                 imageUrl: cat.imageUrl,
-                onTap: () => context.push('/shop/category/${cat.id}', extra: cat.name),
+                onTap: () => context.push('/shop/category/${cat.id}', extra: cat.localizedName(lang)),
               );
             },
           );

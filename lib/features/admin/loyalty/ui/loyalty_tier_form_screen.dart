@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../../core/locale/l10n_extension.dart';
 import '../../../../theme/app_colors.dart';
 import '../../../../theme/app_metrics.dart';
@@ -20,12 +21,14 @@ class LoyaltyTierFormScreen extends ConsumerStatefulWidget {
 
 class _LoyaltyTierFormScreenState
     extends ConsumerState<LoyaltyTierFormScreen> {
-  final _nameHyCtrl = TextEditingController(text: 'Gegheckouhi');
-  final _nameRuCtrl = TextEditingController(text: 'Красавчик');
-  final _nameEnCtrl = TextEditingController(text: 'Handsome');
-  final _thresholdCtrl = TextEditingController(text: '35 000');
+  final _nameHyCtrl = TextEditingController();
+  final _nameRuCtrl = TextEditingController();
+  final _nameEnCtrl = TextEditingController();
+  final _thresholdCtrl = TextEditingController();
   int _percent = 10;
   bool _isActive = true;
+  bool _initialized = false;
+  bool _saving = false;
 
   @override
   void dispose() {
@@ -42,6 +45,21 @@ class _LoyaltyTierFormScreenState
     final existingTier = tiersAsync.valueOrNull
         ?.where((t) => t.id == widget.tierId)
         .firstOrNull;
+
+    if (existingTier != null && !_initialized) {
+      _initialized = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        _nameHyCtrl.text = existingTier.nameHy;
+        _nameRuCtrl.text = existingTier.nameRu.isNotEmpty ? existingTier.nameRu : existingTier.name;
+        _nameEnCtrl.text = existingTier.nameEn;
+        _thresholdCtrl.text = '${existingTier.minVisits}';
+        setState(() {
+          _percent = existingTier.bonusPercent.round();
+        });
+      });
+    } else if (widget.tierId == null && !_initialized) {
+      _initialized = true;
+    }
 
     final adminBadge = Container(
       padding: const EdgeInsets.symmetric(
@@ -292,8 +310,50 @@ class _LoyaltyTierFormScreenState
                 SizedBox(
                   width: double.infinity,
                   child: ElevatedButton(
-                    onPressed: () => context.pop(),
-                    child: Text(context.l10n.saveTierButton),
+                    onPressed: _saving ? null : () async {
+                      final nameRu = _nameRuCtrl.text.trim();
+                      if (nameRu.isEmpty) return;
+                      setState(() => _saving = true);
+                      try {
+                        final minVisits = int.tryParse(
+                          _thresholdCtrl.text.replaceAll(RegExp(r'\D'), ''),
+                        ) ?? 0;
+                        final data = {
+                          'name': nameRu,
+                          'name_ru': nameRu,
+                          'name_hy': _nameHyCtrl.text.trim(),
+                          'name_en': _nameEnCtrl.text.trim(),
+                          'min_visits': minVisits,
+                          'bonus_percent': _percent,
+                        };
+                        if (widget.tierId == null) {
+                          await Supabase.instance.client
+                              .from('loyalty_tiers')
+                              .insert(data);
+                        } else {
+                          await Supabase.instance.client
+                              .from('loyalty_tiers')
+                              .update(data)
+                              .eq('id', widget.tierId!);
+                        }
+                        ref.invalidate(loyaltyTiersProvider);
+                        if (mounted) context.pop();
+                      } catch (e) {
+                        if (mounted) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(content: Text('Ошибка: $e')),
+                          );
+                        }
+                      } finally {
+                        if (mounted) setState(() => _saving = false);
+                      }
+                    },
+                    child: _saving
+                        ? const SizedBox(
+                            width: 20,
+                            height: 20,
+                            child: CircularProgressIndicator(strokeWidth: 2))
+                        : Text(context.l10n.saveTierButton),
                   ),
                 ),
                 if (widget.tierId != null) ...[

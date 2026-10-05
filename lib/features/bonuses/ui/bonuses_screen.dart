@@ -7,6 +7,7 @@ import '../../../theme/app_metrics.dart';
 import '../../../widgets/dudes_app_bar.dart';
 import '../../../widgets/theme_toggle_button.dart' show ThemeToggleButton;
 import '../../../core/locale/l10n_extension.dart';
+import '../../../core/locale/locale_provider.dart';
 import '../domain/bonus_provider.dart';
 import '../domain/bonus_models.dart';
 
@@ -19,6 +20,7 @@ class BonusesScreen extends ConsumerWidget {
     final currentTierAsync = ref.watch(currentTierProvider);
     final nextTierAsync = ref.watch(nextTierProvider);
     final txAsync = ref.watch(bonusTransactionsProvider);
+    final lang = ref.watch(localeProvider).languageCode;
 
     return Scaffold(
       appBar: DudesAppBar(
@@ -78,6 +80,7 @@ class BonusesScreen extends ConsumerWidget {
                 visitCount: userBonus.visitCount,
                 currentTier: currentTier,
                 nextTier: nextTier,
+                lang: lang,
               ),
               const SizedBox(height: AppSpace.space4),
               SizedBox(
@@ -136,12 +139,14 @@ class _BalanceCard extends StatelessWidget {
   final int visitCount;
   final LoyaltyTier? currentTier;
   final LoyaltyTier? nextTier;
+  final String lang;
 
   const _BalanceCard({
     required this.balance,
     required this.visitCount,
     required this.currentTier,
     required this.nextTier,
+    required this.lang,
   });
 
   String _fmt(double v) {
@@ -166,7 +171,7 @@ class _BalanceCard extends StatelessWidget {
       final from = currentTier!.minVisits;
       final to = nextTier!.minVisits;
       progress = ((visitCount - from) / (to - from)).clamp(0.0, 1.0);
-      progressText = '$visitCount из $to визитов до ${nextTier!.name}';
+      progressText = '$visitCount из $to визитов до ${nextTier!.localizedName(lang)}';
     }
 
     return Container(
@@ -196,7 +201,7 @@ class _BalanceCard extends StatelessWidget {
                     const SizedBox(width: AppSpace.space1),
                     Flexible(
                       child: Text(
-                        currentTier?.name ?? 'Новичок',
+                        currentTier?.localizedName(lang) ?? 'Новичок',
                         style: AppText.caption.copyWith(color: context.c.accent),
                         overflow: TextOverflow.ellipsis,
                       ),
