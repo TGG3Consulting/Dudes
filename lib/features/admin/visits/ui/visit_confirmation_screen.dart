@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../../theme/app_colors.dart';
 import '../../../../theme/app_metrics.dart';
 import '../../../../theme/app_text.dart';
@@ -23,19 +21,13 @@ class VisitConfirmationScreen extends ConsumerStatefulWidget {
 class _VisitConfirmationScreenState
     extends ConsumerState<VisitConfirmationScreen> {
   final _searchCtrl = TextEditingController();
-  final _amountCtrl = TextEditingController(text: '0');
   String _searchText = '';
   AdminClient? _foundClient;
   int _selectedBookingIdx = 0;
-  bool _deductBonuses = false;
-  int _bonusDeduct = 0;
-  bool _loading = false;
-  String? _error;
 
   @override
   void dispose() {
     _searchCtrl.dispose();
-    _amountCtrl.dispose();
     super.dispose();
   }
 
@@ -61,78 +53,11 @@ class _VisitConfirmationScreenState
     return tiers.last.name;
   }
 
-  double _bonusPercentForVisits(int visits, List<LoyaltyTier> tiers) {
-    if (tiers.isEmpty) return 3.0;
-    final sorted = List<LoyaltyTier>.from(tiers)
-      ..sort((a, b) => b.minVisits.compareTo(a.minVisits));
-    for (final t in sorted) {
-      if (visits >= t.minVisits) return t.bonusPercent;
-    }
-    return tiers.last.bonusPercent;
-  }
-
-  int get _cashToPay {
-    final amount = int.tryParse(_amountCtrl.text.trim()) ?? 0;
-    if (!_deductBonuses) return amount;
-    return (amount - _bonusDeduct).clamp(0, amount);
-  }
-
   void _onClientSelected(AdminClient client) {
     setState(() {
       _foundClient = client;
       _selectedBookingIdx = 0;
-      _bonusDeduct = client.bonusBalance.toInt().clamp(0, 3000);
-      _deductBonuses = client.bonusBalance > 0;
     });
-  }
-
-  Future<void> _confirm() async {
-    final client = _foundClient;
-    if (client == null) return;
-
-    setState(() {
-      _loading = true;
-      _error = null;
-    });
-
-    try {
-      final bookings =
-          ref.read(adminClientBookingsProvider(client.id)).valueOrNull ?? [];
-      final selectedBooking =
-          bookings.isNotEmpty && _selectedBookingIdx < bookings.length
-              ? bookings[_selectedBookingIdx]
-              : null;
-
-      final desc =
-          selectedBooking?.serviceName ?? context.l10n.defaultVisitDescription;
-
-      final tiers = await ref.read(loyaltyTiersProvider.future);
-      final bonusPct = _bonusPercentForVisits(client.visitCount, tiers);
-      final amount = int.tryParse(_amountCtrl.text.trim()) ?? 0;
-      final bonusEarned = (amount * bonusPct / 100).round();
-
-      final result = await Supabase.instance.client.rpc('confirm_visit',
-          params: {
-            'p_user_id': client.id,
-            'p_description': desc,
-            'p_earn_amount': bonusEarned,
-            'p_deduct_amount': _deductBonuses ? _bonusDeduct : 0,
-          });
-
-      if (result is Map && result['error'] != null) {
-        throw Exception(result['error']);
-      }
-
-      if (mounted) context.pop();
-    } catch (e) {
-      if (mounted) setState(() => _error = e.toString());
-    } finally {
-      if (mounted) setState(() => _loading = false);
-    }
-  }
-
-  void _noShow() {
-    if (mounted) context.pop();
   }
 
   @override
@@ -327,7 +252,6 @@ class _VisitConfirmationScreenState
                     child: GestureDetector(
                       onTap: () => setState(() {
                         _selectedBookingIdx = i;
-                        _amountCtrl.text = b.price.toInt().toString();
                       }),
                       child: Container(
                         padding: const EdgeInsets.all(AppSpace.space4),
@@ -396,237 +320,7 @@ class _VisitConfirmationScreenState
                   );
                 }),
 
-                // Amount field
-                const SizedBox(height: AppSpace.space2),
-                Text('${context.l10n.visitAmountLabel} ${context.l10n.visitAmountFromAltegio}',
-                    style:
-                        AppText.caption.copyWith(color: context.c.inkMuted)),
-                const SizedBox(height: AppSpace.space2),
-                Container(
-                  decoration: BoxDecoration(
-                    color: context.c.bgRaised,
-                    borderRadius: BorderRadius.circular(AppRadius.radiusMd),
-                    border: Border.all(color: context.c.accent),
-                  ),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: TextField(
-                          controller: _amountCtrl,
-                          keyboardType: TextInputType.number,
-                          style:
-                              AppText.amountMd.copyWith(color: context.c.ink),
-                          decoration: const InputDecoration(
-                            border: InputBorder.none,
-                            contentPadding: EdgeInsets.symmetric(
-                                horizontal: AppSpace.space4,
-                                vertical: AppSpace.space3),
-                          ),
-                          onChanged: (_) => setState(() {}),
-                        ),
-                      ),
-                      Padding(
-                        padding:
-                            const EdgeInsets.only(right: AppSpace.space4),
-                        child: Text('֏',
-                            style: AppText.amountMd
-                                .copyWith(color: context.c.inkMuted)),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: AppSpace.space4),
-
-                // Bonus card
-                if (_foundClient != null) ...[
-                  Container(
-                    padding: const EdgeInsets.all(AppSpace.space4),
-                    decoration: BoxDecoration(
-                      color: context.c.bgRaised,
-                      borderRadius: BorderRadius.circular(AppRadius.radiusMd),
-                      border: Border.all(color: context.c.line),
-                    ),
-                    child: Column(
-                      children: [
-                        Row(
-                          children: [
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(context.l10n.deductBonusesLabel,
-                                      style: AppText.bodySm
-                                          .copyWith(color: context.c.ink)),
-                                  Text(
-                                    context.l10n.availableBonusesForDeduction(_foundClient!.bonusBalance.toInt(), _bonusDeduct),
-                                    style: AppText.caption
-                                        .copyWith(color: context.c.inkMuted),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            Switch(
-                              value: _deductBonuses,
-                              onChanged: (v) =>
-                                  setState(() => _deductBonuses = v),
-                              activeColor: context.c.accent,
-                            ),
-                          ],
-                        ),
-                        if (_deductBonuses) ...[
-                          const SizedBox(height: AppSpace.space4),
-                          Container(height: 1, color: context.c.line),
-                          const SizedBox(height: AppSpace.space4),
-                          Row(
-                            children: [
-                              _Stepper(
-                                value: _bonusDeduct,
-                                onDecrement: () => setState(() {
-                                  _bonusDeduct = (_bonusDeduct - 100)
-                                      .clamp(0, _foundClient!.bonusBalance.toInt());
-                                }),
-                                onIncrement: () => setState(() {
-                                  _bonusDeduct = (_bonusDeduct + 100)
-                                      .clamp(0, _foundClient!.bonusBalance.toInt());
-                                }),
-                              ),
-                              const Spacer(),
-                              Column(
-                                crossAxisAlignment: CrossAxisAlignment.end,
-                                children: [
-                                  Text(context.l10n.cashToPayLabel,
-                                      style: AppText.caption
-                                          .copyWith(color: context.c.inkMuted)),
-                                  Text('$_cashToPay ֏',
-                                      style: AppText.amountMd
-                                          .copyWith(color: context.c.ink)),
-                                ],
-                              ),
-                            ],
-                          ),
-                        ],
-                      ],
-                    ),
-                  ),
-                ],
-
-                if (_error != null) ...[
-                  const SizedBox(height: AppSpace.space3),
-                  Container(
-                    padding: const EdgeInsets.all(AppSpace.space3),
-                    decoration: BoxDecoration(
-                      color: context.c.error.withValues(alpha: 0.1),
-                      borderRadius: BorderRadius.circular(AppRadius.radiusMd),
-                    ),
-                    child: Text(_error!,
-                        style: AppText.bodySm
-                            .copyWith(color: context.c.error)),
-                  ),
-                ],
               ],
-            ),
-          ),
-
-          // Dock
-          Container(
-            padding: EdgeInsets.fromLTRB(
-              AppSpace.space5,
-              AppSpace.space3,
-              AppSpace.space5,
-              AppSpace.space5 + MediaQuery.of(context).padding.bottom,
-            ),
-            decoration: BoxDecoration(
-              color: context.c.bgBase,
-              border: Border(top: BorderSide(color: context.c.line)),
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                SizedBox(
-                  width: double.infinity,
-                  child: ElevatedButton(
-                    onPressed:
-                        _loading || _foundClient == null ? null : _confirm,
-                    child: Text(context.l10n.confirmVisitButton),
-                  ),
-                ),
-                const SizedBox(height: AppSpace.space2),
-                SizedBox(
-                  width: double.infinity,
-                  child: TextButton(
-                    onPressed: _loading ? null : _noShow,
-                    child: Text(context.l10n.clientNoShowButton,
-                        style: AppText.bodySm
-                            .copyWith(color: context.c.inkMuted)),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _Stepper extends StatelessWidget {
-  final int value;
-  final VoidCallback onDecrement;
-  final VoidCallback onIncrement;
-
-  const _Stepper({
-    required this.value,
-    required this.onDecrement,
-    required this.onIncrement,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(AppSpace.space1),
-      decoration: BoxDecoration(
-        color: context.c.bgBase,
-        borderRadius: BorderRadius.circular(AppRadius.radiusSm),
-        border: Border.all(color: context.c.line),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          GestureDetector(
-            onTap: onDecrement,
-            child: Container(
-              width: 32,
-              height: 32,
-              decoration: BoxDecoration(
-                color: context.c.bgRaised,
-                borderRadius: BorderRadius.circular(AppRadius.radiusSm),
-              ),
-              child: Center(
-                child: Text('−',
-                    style: AppText.bodyMd.copyWith(color: context.c.ink)),
-              ),
-            ),
-          ),
-          SizedBox(
-            width: 64,
-            child: Center(
-              child: Text('$value',
-                  style: AppText.bodyMd.copyWith(color: context.c.ink)),
-            ),
-          ),
-          GestureDetector(
-            onTap: onIncrement,
-            child: Container(
-              width: 32,
-              height: 32,
-              decoration: BoxDecoration(
-                color: context.c.bgRaised,
-                borderRadius: BorderRadius.circular(AppRadius.radiusSm),
-              ),
-              child: Center(
-                child: Text('+',
-                    style: AppText.bodyMd.copyWith(color: context.c.ink)),
-              ),
             ),
           ),
         ],

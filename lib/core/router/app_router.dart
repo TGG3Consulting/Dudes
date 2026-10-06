@@ -42,7 +42,6 @@ import '../../features/admin/ui/admin_dashboard_screen.dart';
 import '../../features/admin/users/ui/clients_list_screen.dart';
 import '../../features/admin/users/ui/client_detail_screen.dart';
 import '../../features/admin/users/ui/bonus_adjustment_screen.dart';
-import '../../features/admin/visits/ui/visit_confirmation_screen.dart';
 import '../../features/admin/visits/ui/visits_history_screen.dart';
 import '../../features/admin/orders/ui/admin_orders_screen.dart';
 import '../../features/admin/orders/ui/admin_order_detail_screen.dart';
@@ -170,8 +169,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             path: '/admin/clients/:id/bonus',
             builder: (_, state) => BonusAdjustmentScreen(clientId: state.pathParameters['id']!),
           ),
-          GoRoute(path: '/admin/visits',         builder: (_, __) => const VisitConfirmationScreen()),
-          GoRoute(path: '/admin/visits/history', builder: (_, __) => const VisitsHistoryScreen()),
+          GoRoute(path: '/admin/visits',         builder: (_, __) => const VisitsHistoryScreen()),
           GoRoute(path: '/admin/orders',         builder: (_, __) => const AdminOrdersScreen()),
           GoRoute(
             path: '/admin/orders/:id',

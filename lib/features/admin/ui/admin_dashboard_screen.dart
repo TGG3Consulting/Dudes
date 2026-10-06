@@ -243,11 +243,6 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
             child: Column(
               children: [
                 _NavRow(
-                  icon: Icons.check_circle_outline,
-                  label: context.l10n.navVisitConfirmation,
-                  onTap: () => context.push('/admin/visits/confirm'),
-                ),
-                _NavRow(
                   icon: Icons.people_outline,
                   label: context.l10n.navClients,
                   onTap: () => context.push('/admin/clients'),
