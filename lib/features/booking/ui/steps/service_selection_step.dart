@@ -35,7 +35,7 @@ class _ServiceSelectionStepState extends ConsumerState<ServiceSelectionStep> {
     final line = context.c.line;
 
     return servicesAsync.when(
-      loading: () => const SizedBox.shrink(),
+      loading: () => const Center(child: CircularProgressIndicator()),
       error: (err, _) => Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,

@@ -41,7 +41,7 @@ class StaffSelectionStep extends ConsumerWidget {
         context.l10n.step2SubtitleTemplate(service.name, service.durationMinutes);
 
     return staffAsync.when(
-      loading: () => const SizedBox.shrink(),
+      loading: () => const Center(child: CircularProgressIndicator()),
       error: (err, _) => Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,

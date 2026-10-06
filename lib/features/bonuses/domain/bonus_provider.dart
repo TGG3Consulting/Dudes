@@ -82,3 +82,13 @@ final nextTierProvider = Provider.autoDispose<AsyncValue<LoyaltyTier?>>((ref) {
     error: (e, s) => AsyncError(e, s),
   );
 });
+
+/// Returns the bonus fraction for the current user's loyalty tier (e.g. 0.05 for 5%).
+/// Falls back to 0.05 if tier data is not yet loaded.
+final bonusPercentProvider = Provider.autoDispose<double>((ref) {
+  final tierAsync = ref.watch(currentTierProvider);
+  return tierAsync.maybeWhen(
+    data: (tier) => (tier?.bonusPercent ?? 5.0) / 100.0,
+    orElse: () => 0.05,
+  );
+});

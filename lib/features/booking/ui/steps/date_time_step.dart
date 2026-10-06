@@ -166,7 +166,7 @@ class _DateTimeStepState extends ConsumerState<DateTimeStep> {
 
                 // Slots
                 slotsAsync.when(
-                  loading: () => const SizedBox.shrink(),
+                  loading: () => const Center(child: CircularProgressIndicator()),
                   error: (err, _) => Center(
                     child: Column(
                       mainAxisSize: MainAxisSize.min,

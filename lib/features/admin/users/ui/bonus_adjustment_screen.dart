@@ -60,7 +60,7 @@ class _BonusAdjustmentScreenState
       await db.from('bonus_transactions').insert({
         'user_id': widget.clientId,
         'amount': actualAmount,
-        'type': _isAdd ? 'admin_add' : 'admin_deduct',
+        'type': 'admin_adjustment',
         'description': reason,
       });
 

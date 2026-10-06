@@ -9,6 +9,7 @@ import '../../../theme/app_text.dart';
 import '../../../widgets/dudes_app_bar.dart';
 import '../../../widgets/theme_toggle_button.dart' show ThemeToggleButton;
 import '../domain/booking_provider.dart' show cancelBeforeMinutesProvider;
+import '../../bonuses/domain/bonus_provider.dart' show bonusPercentProvider;
 import '../../locations/domain/location_provider.dart';
 import '../../../core/locale/l10n_extension.dart';
 
@@ -556,7 +557,7 @@ class _UpcomingCardState extends ConsumerState<_UpcomingCard> {
   }
 }
 
-class _HistoryItem extends StatelessWidget {
+class _HistoryItem extends ConsumerWidget {
   final AltegioRecord record;
   final bool isDark;
   final Color ink;
@@ -572,7 +573,8 @@ class _HistoryItem extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final bonusFraction = ref.watch(bonusPercentProvider);
     final dt = record.datetime.toLocal();
     final dateStr =
         '${dt.day.toString().padLeft(2, '0')}.${dt.month.toString().padLeft(2, '0')} · '
@@ -582,7 +584,7 @@ class _HistoryItem extends StatelessWidget {
     final isNoShow = record.attendance == -1;
     final isCame = record.attendance == 1 || record.attendance == 2;
     final bonus = record.servicePrice != null
-        ? '+${(record.servicePrice! * 0.1).round()}'
+        ? '+${(record.servicePrice! * bonusFraction).round()}'
         : '';
 
     return Padding(

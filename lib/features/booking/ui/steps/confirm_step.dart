@@ -8,6 +8,7 @@ import '../../../../theme/app_metrics.dart';
 import '../../../../theme/app_text.dart';
 import '../../domain/booking_provider.dart';
 import '../my_bookings_screen.dart' show myBookingsProvider;
+import '../../../bonuses/domain/bonus_provider.dart' show bonusPercentProvider;
 import '../../../../core/locale/l10n_extension.dart';
 
 class ConfirmStep extends ConsumerStatefulWidget {
@@ -281,9 +282,10 @@ class _ConfirmStepState extends ConsumerState<ConfirmStep> {
     final inkInverse = context.c.inkInverse;
     final line = context.c.line;
 
-    // Bonus estimate: 10% of price
-    final bonusEstimate = service != null ? (service.price * 0.1).round() : 0;
-    final bonusPct = '10%';
+    // Bonus estimate: read from loyalty tier settings
+    final bonusFraction = ref.watch(bonusPercentProvider);
+    final bonusEstimate = service != null ? (service.price * bonusFraction).round() : 0;
+    final bonusPct = '${(bonusFraction * 100).round()}%';
 
     // Format when
     String whenStr = '—';
@@ -446,7 +448,14 @@ class _ConfirmStepState extends ConsumerState<ConfirmStep> {
             child: ElevatedButton(
               onPressed: _loading ? null : _confirm,
               child: _loading
-                  ? const SizedBox(width: 20, height: 20)
+                  ? const SizedBox(
+                      width: 20,
+                      height: 20,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: Colors.white,
+                      ),
+                    )
                   : Text(widget.rescheduleRecordId != null
                       ? context.l10n.editBookingButton
                       : context.l10n.confirmBookingButton),

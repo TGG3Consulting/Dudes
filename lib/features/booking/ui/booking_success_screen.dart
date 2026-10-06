@@ -1,4 +1,5 @@
 ﻿import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import '../../../theme/app_colors.dart';
@@ -7,8 +8,9 @@ import '../../../theme/app_text.dart';
 import '../../../widgets/dudes_app_bar.dart';
 import '../../../widgets/theme_toggle_button.dart' show ThemeToggleButton;
 import '../../../core/locale/l10n_extension.dart';
+import '../../bonuses/domain/bonus_provider.dart' show bonusPercentProvider;
 
-class BookingSuccessScreen extends StatelessWidget {
+class BookingSuccessScreen extends ConsumerWidget {
   final String serviceName;
   final String staffName;
   final String datetime;
@@ -33,11 +35,10 @@ class BookingSuccessScreen extends StatelessWidget {
     }
   }
 
-  int _bonusEstimate() =>
-      price != null ? (price! * 0.1).round() : 0;
-
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final bonusFraction = ref.watch(bonusPercentProvider);
+    final bonus = price != null ? (price! * bonusFraction).round() : 0;
     final ink = context.c.ink;
     final inkMuted = context.c.inkMuted;
     final bgBase = context.c.bgBase;
@@ -46,7 +47,6 @@ class BookingSuccessScreen extends StatelessWidget {
 
     final lang = Localizations.localeOf(context).languageCode;
     final formattedDt = _formatDatetime(datetime, lang);
-    final bonus = _bonusEstimate();
 
     return Scaffold(
       appBar: DudesAppBar(
