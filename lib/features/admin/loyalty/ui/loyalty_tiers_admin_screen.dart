@@ -77,8 +77,7 @@ class LoyaltyTiersAdminScreen extends ConsumerWidget {
                     return Padding(
                       padding: const EdgeInsets.only(bottom: AppSpace.space3),
                       child: GestureDetector(
-                        onTap: () => context.push(
-                            '/admin/loyalty/tiers/edit?id=${tier.id}'),
+                        onTap: () => context.push('/admin/loyalty/${tier.id}'),
                         child: Container(
                           padding: const EdgeInsets.all(AppSpace.space4),
                           decoration: BoxDecoration(
@@ -150,7 +149,7 @@ class LoyaltyTiersAdminScreen extends ConsumerWidget {
             child: SizedBox(
               width: double.infinity,
               child: ElevatedButton.icon(
-                onPressed: () => context.push('/admin/loyalty/tiers/new'),
+                onPressed: () => context.push('/admin/loyalty/new'),
                 icon: const Icon(Icons.add),
                 label: Text(context.l10n.addLoyaltyTierButton),
               ),
