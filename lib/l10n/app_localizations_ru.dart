@@ -273,7 +273,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get homeShopLinkTitle => 'Магазин ухода';
 
   @override
-  String get homeShopLinkSubtitle => 'Помады, масла, машинки';
+  String get homeShopLinkSubtitle => 'Средства по уходу';
 
   @override
   String get homePromoSectionLabel => 'АКЦИИ';

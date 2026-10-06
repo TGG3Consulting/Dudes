@@ -601,7 +601,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeShopLinkSubtitle.
   ///
   /// In ru, this message translates to:
-  /// **'Помады, масла, машинки'**
+  /// **'Средства по уходу'**
   String get homeShopLinkSubtitle;
 
   /// No description provided for @homePromoSectionLabel.

@@ -275,7 +275,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeShopLinkTitle => 'Care shop';
 
   @override
-  String get homeShopLinkSubtitle => 'Pomades, oils, clippers';
+  String get homeShopLinkSubtitle => 'Care products';
 
   @override
   String get homePromoSectionLabel => 'PROMOTIONS';

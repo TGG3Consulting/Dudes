@@ -273,7 +273,7 @@ class AppLocalizationsHy extends AppLocalizations {
   String get homeShopLinkTitle => 'Խնամքի խանութ';
 
   @override
-  String get homeShopLinkSubtitle => 'Тример';
+  String get homeShopLinkSubtitle => 'Խնամqի мijocner';
 
   @override
   String get homePromoSectionLabel => 'ԱԿՑԻԱՆԵՐ';
