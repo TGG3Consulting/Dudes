@@ -1,4 +1,4 @@
-{
+﻿{
   "@@locale": "en",
 
   "tabHome": "Home",
@@ -811,7 +811,7 @@
   "campaignAudienceCountDemo": "1 482 people",
   "campaignSentAtDemoArg": "May 24 at 11:00",
   "campaignAudienceLangDemo": "РУС · ՀԱՅ",
-  "campaignDemoBodyHay": "Վarпетĸĸε ǝǝǝ",
+  "campaignDemoBodyHay": "Your barber misses you",
   "campaignDemoBodyRus": "Мастер соскучился",
   "campaignDemoBodyEng": "Your barber misses you"
 }

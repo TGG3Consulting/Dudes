@@ -273,7 +273,7 @@ class AppLocalizationsHy extends AppLocalizations {
   String get homeShopLinkTitle => 'Խնամքի խանութ';
 
   @override
-  String get homeShopLinkSubtitle => 'Պոմադ, յուղ, մեքենաներ';
+  String get homeShopLinkSubtitle => 'Тример';
 
   @override
   String get homePromoSectionLabel => 'ԱԿՑԻԱՆԵՐ';
@@ -922,17 +922,17 @@ class AppLocalizationsHy extends AppLocalizations {
 
   @override
   String broadcastToFiltered(Object count) {
-    return 'Ցրում այս $count-ին';
+    return 'Հaghordagruthjuneri vogharkum';
   }
 
   @override
   String get tierVip => 'VIP';
 
   @override
-  String get tierHandsome => 'Կտրիճ';
+  String get tierHandsome => 'Гехецик';
 
   @override
-  String get tierRegular => 'Ծանոթ';
+  String get tierRegular => 'Гехецик';
 
   @override
   String get tierNewcomer => 'Նորեկ';
@@ -1133,7 +1133,7 @@ class AppLocalizationsHy extends AppLocalizations {
 
   @override
   String get pushNoteText =>
-      'Կարգավիճակի յուրաքանչյուր փոփոխության դեպքում հաճախորդը ստանում է push ծանուցում իր լեզվով:';
+      'Կարգավիճակի յուրաքանչյուր փոփոխության դեպքում հաճախորդը ստանում է փouш ծանուցում իր լեզվով:';
 
   @override
   String get cancelOrderButton => 'Չեղարկել պատվերը';
@@ -1533,7 +1533,7 @@ class AppLocalizationsHy extends AppLocalizations {
   String get cancelDeadlineUnit => 'ժ';
 
   @override
-  String get quietHoursPushNote => 'Push ծանուցումները տեղափոխվում են առավոտ';
+  String get quietHoursPushNote => 'փouш ծանուցումները տեղափոխվում են առավոտ';
 
   @override
   String get privacyPolicyNavLabel => 'Գաղտնիության քաղաքականություն';
@@ -1551,7 +1551,7 @@ class AppLocalizationsHy extends AppLocalizations {
   String get altegioConnectedStatus => 'Altegio-ն միացված է';
 
   @override
-  String get pushesWorkingStatus => 'Push ծանուցումներն աշխատում են';
+  String get pushesWorkingStatus => 'փouш ծանուցումներն աշխատում են';
 
   @override
   String get settingsSavedSnackbar => 'Կարգավորումները պահպանվել են';
@@ -1987,7 +1987,7 @@ class AppLocalizationsHy extends AppLocalizations {
 
   @override
   String sendCampaignToFilteredButton(Object count) {
-    return 'Ցրում այս $count-ին';
+    return 'Հaghordagruthjuneri vogharkum';
   }
 
   @override
@@ -2111,7 +2111,7 @@ class AppLocalizationsHy extends AppLocalizations {
 
   @override
   String get campaignRecipientsInfo =>
-      'Ստացողներ՝ push ծանուցումները թույլատրված են 154-ից 128-ի մոտ';
+      'Ստացողներ՝ փouш ծանուցումները թույլատրված են 154-ից 128-ի մոտ';
 
   @override
   String get reminderOffset1 => '1 օր առաջ';

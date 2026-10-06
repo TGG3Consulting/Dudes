@@ -2243,7 +2243,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get campaignAudienceLangDemo => 'РУС · ՀԱՅ';
 
   @override
-  String get campaignDemoBodyHay => 'Վarпетĸĸε ǝǝǝ';
+  String get campaignDemoBodyHay => 'Your barber misses you';
 
   @override
   String get campaignDemoBodyRus => 'Мастер соскучился';

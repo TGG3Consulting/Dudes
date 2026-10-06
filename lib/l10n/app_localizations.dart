@@ -4267,7 +4267,7 @@ abstract class AppLocalizations {
   /// No description provided for @campaignDemoBodyHay.
   ///
   /// In ru, this message translates to:
-  /// **'Վarпетĸĸε ǝǝǝ'**
+  /// **'Мастер соскучился'**
   String get campaignDemoBodyHay;
 
   /// No description provided for @campaignDemoBodyRus.
