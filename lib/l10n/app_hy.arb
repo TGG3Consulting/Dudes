@@ -632,10 +632,10 @@
   "@untilNextTierLabel": { "placeholders": { "tier": {} } },
   "visitsRemainingCount": "{count} այցեր",
   "@visitsRemainingCount": { "placeholders": { "count": {} } },
-  "bonusExchangeRateShort": "1 bal = 1 ֏ кtram кtrvacdman",
+  "bonusExchangeRateShort": "1 bal = 1 ֏ կտրամ կտրվացդման",
   "bonusPercentPerVisit": "{percent}% այցով",
   "@bonusPercentPerVisit": { "placeholders": { "percent": {} } },
-  "allLoyaltyLevelsButton": "Bаjc. kargeri bnakardumery",
+  "allLoyaltyLevelsButton": "Բայց. կարգերի բնակարդումերյ",
 
   "updateStatusError": "Katusi кnornatsмan skhаl",
   "bonusesAccruedPushTitle": "Bоnусner кhasvel en",
