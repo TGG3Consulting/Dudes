@@ -6,8 +6,6 @@ import '../../../../theme/app_colors.dart';
 import '../../../../theme/app_metrics.dart';
 import '../../../../theme/app_text.dart';
 import '../../../../widgets/dudes_app_bar.dart';
-import '../../../../widgets/theme_toggle_button.dart' show ThemeToggleButton;
-import '../../domain/admin_provider.dart';
 
 class CampaignStatsScreen extends ConsumerWidget {
   final String campaignId;
@@ -15,9 +13,6 @@ class CampaignStatsScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final clientsAsync = ref.watch(adminClientsProvider);
-    final totalClients = clientsAsync.valueOrNull?.length ?? 0;
-
     final adminBadge = Container(
       padding: const EdgeInsets.symmetric(
           horizontal: AppSpace.space2, vertical: 2),

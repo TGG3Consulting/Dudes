@@ -50,7 +50,6 @@ import '../../features/admin/shop_mgmt/ui/product_form_screen.dart';
 import '../../features/admin/shop_mgmt/ui/product_categories_screen.dart';
 import '../../features/admin/campaigns/ui/campaigns_list_screen.dart';
 import '../../features/admin/campaigns/ui/create_campaign_screen.dart';
-import '../../features/admin/campaigns/ui/campaign_stats_screen.dart';
 import '../../features/admin/reminders/ui/reminder_settings_screen.dart';
 import '../../features/admin/reminders/ui/reminder_form_screen.dart';
 import '../../features/admin/locations/ui/admin_locations_screen.dart';
@@ -186,7 +185,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           GoRoute(path: '/admin/campaigns/new', builder: (_, __) => const CreateCampaignScreen()),
           GoRoute(
             path: '/admin/campaigns/:id',
-            builder: (_, state) => CampaignStatsScreen(campaignId: state.pathParameters['id']!),
+            builder: (_, state) => CreateCampaignScreen(campaignId: state.pathParameters['id']),
           ),
           GoRoute(path: '/admin/reminders',     builder: (_, __) => const ReminderSettingsScreen()),
           GoRoute(path: '/admin/reminders/new', builder: (_, __) => const ReminderFormScreen()),
