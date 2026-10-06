@@ -39,12 +39,12 @@ class _ReminderFormScreenState extends ConsumerState<ReminderFormScreen> {
     super.dispose();
   }
 
-  String get _offsetLabel {
+  String _buildOffsetLabel(BuildContext context) {
     final parts = <String>[];
-    if (_days > 0) parts.add('$_days дн');
-    if (_hours > 0) parts.add('$_hours ч');
-    if (_minutes > 0) parts.add('$_minutes мин');
-    return parts.isEmpty ? '0 мин' : parts.join(' ');
+    if (_days > 0) parts.add('$_days ${context.l10n.unitDays}');
+    if (_hours > 0) parts.add('$_hours ${context.l10n.unitHours}');
+    if (_minutes > 0) parts.add('$_minutes ${context.l10n.unitMinutes}');
+    return parts.isEmpty ? '0 ${context.l10n.unitMinutes}' : parts.join(' ');
   }
 
   @override
@@ -136,7 +136,7 @@ class _ReminderFormScreenState extends ConsumerState<ReminderFormScreen> {
                     border: Border.all(color: context.c.line),
                   ),
                   child: Text(
-                    'Отправить за $_offsetLabel\nЗапись 5 июня в 14:30 уйдёт в 14:00',
+                    '${context.l10n.reminderSendPreview(_buildOffsetLabel(context))}\nЗапись 5 июня в 14:30 уйдёт в 14:00',
                     style: AppText.caption.copyWith(color: context.c.inkMuted),
                   ),
                 ),

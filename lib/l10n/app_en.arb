@@ -776,5 +776,13 @@
   "reminderSendsAt3": "sends Jun 5 at 14:00",
   "reminderOffset4": "15 minutes before",
   "reminderPreview4": "Ready and waiting",
-  "reminderSendsAt4": "disabled"
+  "reminderSendsAt4": "disabled",
+
+  "staffAndDurationFormat": "{staff} · {minutes} min",
+  "@staffAndDurationFormat": { "placeholders": { "staff": {}, "minutes": {} } },
+  "unitDays": "d",
+  "unitHours": "h",
+  "unitMinutes": "min",
+  "reminderSendPreview": "Send {offset} before",
+  "@reminderSendPreview": { "placeholders": { "offset": {} } }
 }

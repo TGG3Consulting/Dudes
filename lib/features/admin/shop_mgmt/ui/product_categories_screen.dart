@@ -288,7 +288,7 @@ class _ProductCategoriesScreenState
       context: context,
       builder: (_) => AlertDialog(
         title: Text(context.l10n.deleteCategoryDialogTitle),
-        content: Text('«${cat.nameRu.isNotEmpty ? cat.nameRu : cat.name}» будет удалена без возможности восстановления.'),
+        content: Text(context.l10n.deleteCategoryName(cat.nameRu.isNotEmpty ? cat.nameRu : cat.name)),
         actions: [
           TextButton(
               onPressed: () => Navigator.pop(context),

@@ -23,6 +23,7 @@ class _AdminProductsScreenState extends ConsumerState<AdminProductsScreen> {
   String? _filterCategoryId; // null = Все
   bool _syncing = false;
   String? _syncResult;
+  bool? _syncSuccess;
 
   Future<void> _syncProducts() async {
     setState(() { _syncing = true; _syncResult = null; });
@@ -36,12 +37,21 @@ class _AdminProductsScreenState extends ConsumerState<AdminProductsScreen> {
       final data = res.data as Map<String, dynamic>?;
       if (data?['success'] == true) {
         ref.invalidate(adminAllProductsProvider);
-        setState(() => _syncResult = 'Готово: ${data!['synced']} товаров из ${data['total']}');
+        setState(() {
+          _syncSuccess = true;
+          _syncResult = context.l10n.syncResultSuccess(data!['synced'], data['total']);
+        });
       } else {
-        setState(() => _syncResult = 'Ошибка синхронизации');
+        setState(() {
+          _syncSuccess = false;
+          _syncResult = context.l10n.syncErrorLabel;
+        });
       }
     } catch (e) {
-      setState(() => _syncResult = 'Ошибка: $e');
+      setState(() {
+        _syncSuccess = false;
+        _syncResult = context.l10n.errorWithDetails('$e');
+      });
     } finally {
       setState(() => _syncing = false);
     }
@@ -163,19 +173,19 @@ class _AdminProductsScreenState extends ConsumerState<AdminProductsScreen> {
                     Container(
                       padding: const EdgeInsets.all(AppSpace.space3),
                       decoration: BoxDecoration(
-                        color: _syncResult!.startsWith('Готово')
+                        color: (_syncSuccess ?? false)
                             ? context.c.success.withAlpha(20)
                             : context.c.error.withAlpha(20),
                         borderRadius: BorderRadius.circular(AppRadius.radiusMd),
                         border: Border.all(
-                          color: _syncResult!.startsWith('Готово')
+                          color: (_syncSuccess ?? false)
                               ? context.c.success
                               : context.c.error,
                         ),
                       ),
                       child: Text(_syncResult!,
                           style: AppText.caption.copyWith(
-                            color: _syncResult!.startsWith('Готово')
+                            color: (_syncSuccess ?? false)
                                 ? context.c.success
                                 : context.c.error,
                           )),
@@ -258,7 +268,7 @@ class _AdminProductsScreenState extends ConsumerState<AdminProductsScreen> {
                                             .copyWith(fontWeight: FontWeight.w600)),
                                     const SizedBox(height: 2),
                                     Text(
-                                      '${p.price.toInt()} ֏ · остаток: ${p.stock}',
+                                      context.l10n.productPriceStockFormat(p.price.toInt(), p.stock),
                                       style: AppText.caption
                                           .copyWith(color: context.c.inkMuted),
                                     ),

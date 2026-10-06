@@ -90,7 +90,7 @@ class AppLocalizationsHy extends AppLocalizations {
   String get onboardingButtonStart => 'ՍԿՍԵԼ';
 
   @override
-  String get loginHeading => 'ԲԱՐ ԳԱԼ';
+  String get loginHeading => 'ԲԱՐԻ ՎԵՐԱԴԱՐՁ';
 
   @override
   String get loginFieldEmail => 'Էլ. հասցե';
@@ -180,10 +180,10 @@ class AppLocalizationsHy extends AppLocalizations {
 
   @override
   String get emailVerificationSpamHint =>
-      'Նամակ չկա՞: Ստուգեք «Գովազդ» և «Spam» թղթապանակները:';
+      'Նամակ չկա՞: Ստուգեք «Գովազդ» և «Սպամ» թղթապանակները՝ երբեմն այնտեղ է լինում:';
 
   @override
-  String get emailVerificationResendCountdown => 'Կրկին ուղարկել';
+  String get emailVerificationResendCountdown => 'Կրկին ուղարկել՝';
 
   @override
   String get emailVerificationResendButton => 'ԿՐԿԻՆ ՈՒՂԱՐԿԵԼ';
@@ -236,7 +236,7 @@ class AppLocalizationsHy extends AppLocalizations {
   String get homeLoyaltyMaxLevel => 'Առավելագույն մակարդակ!';
 
   @override
-  String get homeLoyaltyFirstVisit => 'Առաջին այցն ակտիվացնի «Ծանոթ» մակարդակը';
+  String get homeLoyaltyFirstVisit => 'Առաջին այցը կբացի «Ծանոթ» մակարդակը';
 
   @override
   String homeBonusPercent(Object percent) {
@@ -279,7 +279,7 @@ class AppLocalizationsHy extends AppLocalizations {
   String get homePromoSectionLabel => 'ԱԿՑԻԱՆԵՐ';
 
   @override
-  String get homePromoSeeAll => 'Բոլոր';
+  String get homePromoSeeAll => 'Բոլորը';
 
   @override
   String get homeServiceFallback => 'Ծառայություն';
@@ -288,14 +288,14 @@ class AppLocalizationsHy extends AppLocalizations {
   String get locationPickerTitle => 'ՍՐԱՀ';
 
   @override
-  String get locationPickerLoadError => 'Հնարավոր չեղավ բեռնել սրահների ցանկը';
+  String get locationPickerLoadError => 'Չհաջողվեց բեռնել սրահների ցանկը';
 
   @override
   String get locationPickerRetryButton => 'ԿՐԿՆԵԼ';
 
   @override
   String get locationPickerDescription =>
-      'Ժամանակացույց, վարպետներ և ինքնավստահ — ընտրված սրահից:';
+      'Ժամանակացույցը, վարպետները և պատվերների ստացումը՝ ընտրված սրահից:';
 
   @override
   String get locationPickerSelectedBadge => 'Ընտրված';
@@ -1566,7 +1566,7 @@ class AppLocalizationsHy extends AppLocalizations {
   String get adminBadgeLabel => 'Admin';
 
   @override
-  String get defaultClientName => 'Հաճախ.';
+  String get defaultClientName => 'Հաճախորդ';
 
   @override
   String errorWithDetails(Object details) {
@@ -1578,22 +1578,22 @@ class AppLocalizationsHy extends AppLocalizations {
 
   @override
   String greetingHello(Object name) {
-    return 'ԲԱՐԵՒ, $name';
+    return 'ԲԱՐԵՎ, $name';
   }
 
   @override
   String loyaltyProgressText(Object visitCount, Object to, Object tier) {
-    return '$visitCount $to-ից մինչ «$tier»';
+    return '$visitCount/$to այց մինչև «$tier»';
   }
 
   @override
   String get promoCard1Title => 'Մորուք −20%';
 
   @override
-  String get promoCard1Subtitle => 'Աշխ. օրեր մինչ 15:00';
+  String get promoCard1Subtitle => 'Աշխատանքային օրերին՝ մինչև 15:00';
 
   @override
-  String get promoCard2Title => 'Պոմադ նվեր';
+  String get promoCard2Title => 'Պոմադ՝ նվեր';
 
   @override
   String get promoCard2Subtitle => '15 000 ֏-ից';
@@ -1611,189 +1611,189 @@ class AppLocalizationsHy extends AppLocalizations {
   String get selectServiceFirst => 'Նախ ընտրեք ծառայությունը';
 
   @override
-  String get step1Subtitle => 'Քայ. 1/3 · Dude\'s Պուշկ.';
+  String get step1Subtitle => 'Քայլ 1/3 · Dude\'s Պուշկինի';
 
   @override
   String step2SubtitleTemplate(Object service, Object duration) {
-    return 'Քայ. 2/3 · $service, $duration րոպե';
+    return 'Քայլ 2/3 · $service, $duration րոպե';
   }
 
   @override
   String step3SubtitleTemplate(Object staffName) {
-    return 'Քայ. 3/3 · $staffName';
+    return 'Քայլ 3/3 · $staffName';
   }
 
   @override
-  String get step3SubtitleAnyStaff => 'Քայ. 3/3 · Ցանկ. վարպ.';
+  String get step3SubtitleAnyStaff => 'Քայլ 3/3 · Ցանկացած վարպետ';
 
   @override
   String get anyAvailableStaff => 'Ցանկացած ազատ վարպետ';
 
   @override
-  String get anyStaffSubtitle => 'Կընտրենք ըստ ժամի — սովոր. ավելի արագ';
+  String get anyStaffSubtitle => 'Կընտրենք ըստ ժամի — սովորաբար ավելի արագ է';
 
   @override
-  String get anyStaff => 'Ցանկ. վարպ.';
+  String get anyStaff => 'Ցանկացած վարպետ';
 
   @override
   String nextAvailableSlot(Object slot) {
-    return 'Ամ. մոտ ժ. $slot';
+    return 'Մոտակա ազատ ժամը՝ $slot';
   }
 
   @override
-  String get slotsLoadError => 'Չhаջողվ. բeռ. ժ.';
+  String get slotsLoadError => 'Չհաջողվեց բեռնել ժամերը';
 
   @override
-  String get noSlotsForDay => 'Այս օրն ազատ ժամ չkа';
+  String get noSlotsForDay => 'Այս օրը ազատ ժամ չկա';
 
   @override
-  String get periodMorning => 'Առավոt';
+  String get periodMorning => 'Առավոտ';
 
   @override
-  String get periodDay => 'Ցeреk';
+  String get periodDay => 'Ցերեկ';
 
   @override
-  String get periodEvening => 'Eреko';
+  String get periodEvening => 'Երեկո';
 
   @override
-  String get slotAvailable => 'ազat';
+  String get slotAvailable => 'ազատ';
 
   @override
-  String get slotOccupied => 'зbаղ.';
+  String get slotOccupied => 'զբաղված';
 
   @override
-  String get bookingStepNextButton => 'ՀАJORD';
+  String get bookingStepNextButton => 'ՀԱՋՈՐԴ';
 
   @override
-  String get emptyResponse => 'Datark pat.';
+  String get emptyResponse => 'Դատարկ պատասխան';
 
   @override
   String durationMinutesValue(Object count) {
-    return '$count rop.';
+    return '$count րոպե';
   }
 
   @override
-  String get slotAlreadyTaken => 'Այd жамn ardej зbаղv. e:\nOrronex ayl жam:';
+  String get slotAlreadyTaken => 'Այս ժամն արդեն զբաղված է:\nԸնտրեք այլ ժամ:';
 
   @override
   String get noFreeStaffForTime =>
-      'Azat varpchet chi аyl жami.\nOrronex ayl жam:';
+      'Այս ժամին ազատ վարպետ չկա:\nԸնտրեք այլ ժամ:';
 
   @override
   String get invalidPhoneFormat =>
-      'Herrak. chetevorn format skhаl.\nMutek +374XXXXXXXX format:';
+      'Հեռախոսահամարի ձևաչափը սխալ է:\nՄուտքագրեք +374XXXXXXXX ձևաչափով:';
 
   @override
   String get bookingUnavailableForPhone =>
-      'Girkagram. anhang. аys hat. chetevori.';
+      'Այս հեռախոսահամարով ամրագրումն անհասանելի է:';
 
   @override
   String get timeOverlap =>
-      'Yntrvac жame petecvum a urish grancman het.\nOrronex ayl жam:';
+      'Ընտրված ժամը համընկնում է մեկ այլ ամրագրման հետ:\nԸնտրեք այլ ժամ:';
 
   @override
-  String get authError => 'Авt. skhаl. Pokatrex avtap.';
+  String get authError => 'Նույնականացման սխալ: Փորձեք ավելի ուշ:';
 
   @override
   String get bookingCreateError =>
-      'Чhаjogvec сtexcel grancumы. Наjord pokatrex:';
+      'Չհաջողվեց ստեղծել ամրագրումը: Փորձեք կրկին:';
 
   @override
-  String get bookingFailedTitle => 'Чstaccav';
+  String get bookingFailedTitle => 'Չստացվեց';
 
   @override
-  String get chooseAnotherTime => 'Orronel ayl жam';
+  String get chooseAnotherTime => 'Ընտրել այլ ժամ';
 
   @override
-  String get understood => 'Hаskanam';
+  String get understood => 'Հասկանալի է';
 
   @override
-  String get commentToMasterLabel => 'ΜΕΚ. ВАРП. · ΟΧΙ ПАPAR.';
+  String get commentToMasterLabel => 'ՄԵԿՆԱԲԱՆՈՒԹՅՈՒՆ ՎԱՐՊԵՏԻՆ · ՈՉ ՊԱՐՏԱԴԻՐ';
 
   @override
-  String get commentToMasterHint => 'Vor.: кokерdneры kaрcer, bаjcеr naxordk:';
+  String get commentToMasterHint =>
+      'Օրինակ՝ քունքերը ավելի կարճ, քան նախորդ անգամ';
 
   @override
-  String get bonusWillBeEarned => 'Аys ayцi hamar кhasvcоum e';
+  String get bonusWillBeEarned => 'Այս այցի համար կհաշվեգրենք';
 
   @override
   String bonusEstimateText(Object estimate) {
-    return '+$estimate bоnус';
+    return '+$estimate բոնուս';
   }
 
   @override
   String get rescheduleNote =>
-      'Hin grancumы квartакvum е, эrb nor-ы кhastenоum e:';
+      'Հին ամրագրումը կչեղարկվի հենց որ նորը հաստատվի:';
 
   @override
   String get paymentAndCancelPolicy =>
-      'Varc. tegum. Ekarabеr — oc ouchar 2 жam ard:';
+      'Վճարումը՝ տեղում: Չեղարկումը՝ այցից ոչ ուշ, քան 2 ժամ առաջ:';
 
   @override
-  String get editBookingButton => 'КPOKHEL GRANCOUM';
+  String get editBookingButton => 'ՓՈԽԵԼ ԱՄՐԱԳՐՈՒՄԸ';
 
   @override
-  String get confirmBookingButton => 'HASTATCNEL GRANCOUM';
+  String get confirmBookingButton => 'ՀԱՍՏԱՏԵԼ ԱՄՐԱԳՐՈՒՄԸ';
 
   @override
   String get phoneNotInProfile =>
-      'Herrak. chi кayq profili меj. Аvelacrex Profil → Xmbagrуm:';
+      'Հեռախոսահամարը նշված չէ պրոֆիլում: Ավելացրեք այն՝ Պրոֆիլ → Խմբագրել:';
 
   @override
-  String get noConnectionError =>
-      'Кapoughutycun chka. Veratsrex internety ev кrkel:';
+  String get noConnectionError => 'Կապ չկա: Ստուգեք ինտերնետը և փորձեք կրկին:';
 
   @override
   String get cancelOldBookingError =>
-      'Чhаjogvec ekarabеrel hin grancoumы. Hadjord кrkel:';
+      'Չհաջողվեց չեղարկել հին ամրագրումը: Փորձեք կրկին:';
 
   @override
   String get oldCancelledNewFailed =>
-      'Hin grancoumы ekarabervel e, bаjc nor-ы сtexcel chstaccav...';
+      'Հին ամրագրումը չեղարկվել է, բայց նորը ստեղծել չհաջողվեց...';
 
   @override
   String untilNextTierLabel(Object tier) {
-    return 'MINCHEV $tier';
+    return 'ՄԻՆՉԵՎ $tier ՄՆԱՑԵԼ Է';
   }
 
   @override
   String visitsRemainingCount(Object count) {
-    return '$count аycер';
+    return '$count այց';
   }
 
   @override
-  String get bonusExchangeRateShort => '1 bal = 1 ֏ кtram кtrvacdman';
+  String get bonusExchangeRateShort => '1 միավոր = 1 ֏ զեղչ սանրվածքի համար';
 
   @override
   String bonusPercentPerVisit(Object percent) {
-    return '$percent% аycov';
+    return '$percent% այցից';
   }
 
   @override
-  String get allLoyaltyLevelsButton => 'Bаjc. kargeri bnakardumery';
+  String get allLoyaltyLevelsButton => 'Ծրագրի բոլոր մակարդակները';
 
   @override
-  String get updateStatusError => 'Katusi кnornatsмan skhаl';
+  String get updateStatusError => 'Կարգավիճակի թարմացման սխալ';
 
   @override
-  String get bonusesAccruedPushTitle => 'Bоnусner кhasvel en';
+  String get bonusesAccruedPushTitle => 'Բոնուսները հաշվեգրվել են';
 
   @override
   String bonusesAccruedPushBody(Object amount, Object reason) {
-    return '$amount bоnус кhasvel e. Патchар: $reason';
+    return 'Ձեզ հաշվեգրվել է $amount բոնուս: Պատճառը՝ $reason';
   }
 
   @override
-  String get bonusesDeductedPushTitle => 'Bоnусner graнvел en';
+  String get bonusesDeductedPushTitle => 'Բոնուսները դուրս են գրվել';
 
   @override
   String bonusesDeductedPushBody(Object amount, Object reason) {
-    return '$amount bоnус graнvел e. Патchар: $reason';
+    return 'Դուրս է գրվել $amount բոնուս: Պատճառը՝ $reason';
   }
 
   @override
   String visitsCountLabel(Object count) {
-    return 'Aycer: $count';
+    return 'Այցեր՝ $count';
   }
 
   @override
@@ -1802,70 +1802,70 @@ class AppLocalizationsHy extends AppLocalizations {
   }
 
   @override
-  String get visitAmountFromAltegio => '· Altegio-ic, кaxveli e';
+  String get visitAmountFromAltegio => '· Altegio-ից, կարելի է ուղղել';
 
   @override
   String availableBonusesForDeduction(Object available, Object max) {
-    return 'Herel. $available · maximal. $max ֏';
+    return 'Հասանելի է $available · առավելագույնը $max ֏';
   }
 
   @override
-  String get defaultVisitDescription => 'Ayc barbershop';
+  String get defaultVisitDescription => 'Այց բարբերշոփ';
 
   @override
   String outOfTotal(Object total) {
-    return '$total-ic';
+    return '$total-ից';
   }
 
   @override
   String oldestOrderWaitingDays(Object days) {
-    return 'Han. hadk. spas. $days or.';
+    return 'Ամենահինը սպասում է $days օր';
   }
 
   @override
   String oldestOrderWaitingHours(Object hours) {
-    return 'Han. hadk. spas. $hours jаm';
+    return 'Ամենահինը սպասում է $hours ժ';
   }
 
   @override
-  String get justReceived => 'Hima mendac';
+  String get justReceived => 'Նոր է ստացվել';
 
   @override
   String pendingOrdersAlertText(Object count) {
-    return '$count pat. hasstatman.';
+    return '$count պատվեր սպասում է հաստատման';
   }
 
   @override
-  String get productFormTitle => 'АПРАНК';
+  String get productFormTitle => 'ԱՊՐԱՆՔ';
 
   @override
-  String get productFormPhotosSection => 'LUSANAK.';
+  String get productFormPhotosSection => 'ԼՈՒՍԱՆԿԱՐՆԵՐ';
 
   @override
-  String get productFormNameLabel => 'Anvanun';
+  String get productFormNameLabel => 'Անվանում';
 
   @override
-  String get productFormDescriptionLabel => 'Nakarakr.';
+  String get productFormDescriptionLabel => 'Նկարագրություն';
 
   @override
-  String get productFormCategoryLabel => 'Kateg.';
+  String get productFormCategoryLabel => 'Կատեգորիա';
 
   @override
-  String get productFormPriceLabel => 'Gin, ֏';
+  String get productFormPriceLabel => 'Գին, ֏';
 
   @override
-  String get productFormAvailableToggle => 'Ark.';
+  String get productFormAvailableToggle => 'Առկա է';
 
   @override
   String get productFormAvailableHint =>
-      'Aпndzв. apranqy teranali e, beyl petcvum chi';
+      'Անջատված ապրանքը տեսանելի է, բայց չի պատվիրվում';
 
   @override
-  String get productFormDeleteButton => 'Djndjel apranqы';
+  String get productFormDeleteButton => 'Ջնջել ապրանքը';
 
   @override
   String productPriceStockFormat(Object price, Object stock) {
-    return '$price ֏ · mnaс.: $stock';
+    return '$price ֏ · մնացորդ՝ $stock';
   }
 
   @override
@@ -1881,163 +1881,166 @@ class AppLocalizationsHy extends AppLocalizations {
   String get langLabelEn => 'Eng';
 
   @override
-  String get tierThresholdHint => '«Koqmic» (20 000)-i ev VIP (50 000)-i mijew';
+  String get tierThresholdHint =>
+      '«Ծանոթ» (20 000) և VIP (50 000) մակարդակների միջև';
 
   @override
-  String get tierBonusPreviewPrefix => 'Ktrem 6 000 ֏ → ';
+  String get tierBonusPreviewPrefix => 'Սանրվածք 6 000 ֏ → ';
 
   @override
   String tierClientsCountHint(Object count) {
-    return 'Hima $count hachakhord аys kargi vra';
+    return 'Այժմ այս մակարդակում $count հաճախորդ կա';
   }
 
   @override
   String get tierPercentChangeNote =>
-      'Toxm. kheratin tokosy gorcum е hаdjord аycov. Ardy. hashvv. ketekernerы chi vercahashvum.';
+      'Տոկոսի փոփոխությունը գործում է հաջորդ այցից: Արդեն հաշվեգրված միավորները չեն վերահաշվարկվում:';
 
   @override
-  String get tierSaveError => 'Pahpanмan skhаl';
+  String get tierSaveError => 'Պահպանման սխալ';
 
   @override
-  String get settingsBonusRateReadonlyNote => 'Tonakan, fоkhvum e кodi меj';
+  String get settingsBonusRateReadonlyNote =>
+      'Տեղեկատվական է, փոխվում է կոդում';
 
   @override
-  String get settingsMaxSpendSubtitle => 'Кani ккаreli e graнel аycov';
+  String get settingsMaxSpendSubtitle =>
+      'Որքան կարելի է դուրս գրել մեկ այցի համար';
 
   @override
-  String get settingsBurnLabel => 'Vаjеlum';
+  String get settingsBurnLabel => 'Ժամկետի լրացում';
 
   @override
   String settingsBurnValueFormat(Object months) {
-    return '$months аmso aycer chkа';
+    return '$months ամիս առանց այցի';
   }
 
   @override
-  String get langNameHy => 'Հայерեն';
+  String get langNameHy => 'Հայերեն';
 
   @override
   String get langNameEn => 'English';
 
   @override
-  String get ordersReadyBadge1 => '1 պատ.';
+  String get ordersReadyBadge1 => '1 պատրաստ է';
 
   @override
   String ordersReadyBadgeN(Object count) {
-    return '$count պատ.';
+    return '$count պատրաստ են';
   }
 
   @override
-  String get bookingLoadFailed => 'Granc. berrnel chi staccav';
+  String get bookingLoadFailed => 'Չհաջողվեց բեռնել ամրագրումը';
 
   @override
-  String get bookingCancelFailed => 'Granc. ekaraberel chi staccav';
+  String get bookingCancelFailed => 'Չհաջողվեց չեղարկել ամրագրումը';
 
   @override
-  String get rescheduleButton => 'ТEGHAFOX';
+  String get rescheduleButton => 'ՏԵՂԱՓՈԽԵԼ';
 
   @override
   String campaignStepIndicator(Object step) {
-    return 'Qayl $step 2-ic';
+    return 'Քայլ $step/2';
   }
 
   @override
-  String get campaignStep1Header => 'Qayl 1 2-ic · Tekst';
+  String get campaignStep1Header => 'Քայլ 1/2 · Տեքստ';
 
   @override
   String get campaignNoEngWarning =>
-      'Aranc angliacin bnagire kardaca merknery hayerenum ev ruserenum';
+      'Առանց անգլերեն տեքստի ցրումը կուղարկվի միայն նրանց, ում լեզուն ՀԱՅ կամ РУС է';
 
   @override
-  String get campaignStep2Header => 'Qayl 2 2-ic · Lezovayin bazma';
+  String get campaignStep2Header => 'Քայլ 2/2 · Լսարան';
 
   @override
-  String get scheduleCampaignButton => 'NSHANAKEL';
+  String get scheduleCampaignButton => 'ՊԼԱՆԱՎՈՐԵԼ';
 
   @override
-  String get campaignAudienceAtSendLabel => 'Lsaranakanutyan bazman';
+  String get campaignAudienceAtSendLabel => 'Լսարանն ուղարկման պահին';
 
   @override
-  String get campaignTextsLabel => 'Tekstery';
+  String get campaignTextsLabel => 'Տեքստեր';
 
   @override
   String locationMissingAltegioIdWarning(Object name) {
-    return '«$name»-um Altegio ID-n nshvac chi — zgrafaky chi bercvi.';
+    return '«$name» սրահի Altegio ID-ն նշված չէ — ժամանակացույցը և ամրագրումները դրա համար չեն բեռնվի:';
   }
 
   @override
   String locationDeleteConfirmContent(Object name) {
-    return '$name. Granerery ev paymanagrerery kazm ev patmutyun, bayc nor-i stexcel chi karogh lini.';
+    return '$name: Ամրագրումները և պատվերները կմնան պատմության մեջ, բայց նորերը հնարավոր չի լինի անել:';
   }
 
   @override
   String locationActiveOrdersWarning(Object count) {
-    return 'Aysor $count aktiv paymanagir ka — naxapatrastek';
+    return 'Այժմ կա $count ակտիվ պատվեր՝ տեղից ստանալու համար — նախ փակեք դրանք';
   }
 
   @override
   String clientsFoundText(Object found, Object total) {
-    return 'Grancvec $found $total-ic';
+    return 'Գտնվել է $found՝ $total-ից';
   }
 
   @override
-  String get clearSearchButton => 'Masrel';
+  String get clearSearchButton => 'Մաքրել';
 
   @override
   String sendCampaignToFilteredButton(Object count) {
-    return 'Bnagir $count-i hamar';
+    return 'Ցրում այս $count-ին';
   }
 
   @override
-  String get okButton => 'OK';
+  String get okButton => 'Լավ';
 
   @override
-  String get emptyCartMessage => 'Zamsagic datel';
+  String get emptyCartMessage => 'Զամբյուղը դատարկ է';
 
   @override
-  String get backToShopButton => 'Depers kang';
+  String get backToShopButton => 'Դեպի խանութ';
 
   @override
   String orderNumberPrefix(Object id) {
-    return 'Paymanagir #$id';
+    return 'Պատվեր #$id';
   }
 
   @override
-  String get orderStatusUpdateError => 'Statusi patraskhani sekhalty';
+  String get orderStatusUpdateError => 'Կարգավիճակի թարմացման սխալ';
 
   @override
-  String get firstNameHintExample => 'Tigran';
+  String get firstNameHintExample => 'Տիգրան';
 
   @override
-  String get orderNoteLabel => 'Maeknutyun';
+  String get orderNoteLabel => 'Մեկնաբանություն';
 
   @override
-  String get pushOrderStatusTitle => 'Paymanagri statuse patraskhvel e';
+  String get pushOrderStatusTitle => 'Պատվերի կարգավիճակը թարմացվել է';
 
   @override
-  String get pushBookingReminderTitle => 'Hishetsuyts grancu masin';
+  String get pushBookingReminderTitle => 'Հիշեցում ամրագրման մասին';
 
   @override
-  String get campaignDemoTitle => 'Veradardzu ko varchin mot';
+  String get campaignDemoTitle => 'Վերադարձիր քո վարպետի մոտ';
 
   @override
   String campaignSentAt(Object dateTime) {
-    return 'Uxarkvac $dateTime';
+    return 'Ուղարկվել է $dateTime';
   }
 
   @override
-  String get failedToLoadServices => 'Ծառայությունները բեռնել չհաջողվեց';
+  String get failedToLoadServices => 'Չհաջողվեց բեռնել ծառայությունները';
 
   @override
-  String get orderStatusShipped => 'Ճանապարհին';
+  String get orderStatusShipped => 'Ճանապարհին է';
 
   @override
-  String get orderStatusDelivered => 'Հանձնված';
+  String get orderStatusDelivered => 'Առաքված է';
 
   @override
   String get filterLabelNotVisited => 'Չի եկել';
 
   @override
-  String get filterLabelVisitsFrom => 'Այցերից';
+  String get filterLabelVisitsFrom => 'Այցեր՝ առնվազն';
 
   @override
   String get filterLabelLanguage => 'Լեզու';
@@ -2046,10 +2049,10 @@ class AppLocalizationsHy extends AppLocalizations {
   String get filterNotVisitedFor => 'Չի եկել ավելի քան';
 
   @override
-  String get campaignListTitle1 => 'Մորուք −20% մինչ հունիսի 15';
+  String get campaignListTitle1 => 'Մորուք −20% մինչև հունիսի 15-ը';
 
   @override
-  String get campaignListDate1 => 'Ուղարկել հունիս 6 · 11:00';
+  String get campaignListDate1 => 'Ուղարկում՝ հունիսի 6 · 11:00';
 
   @override
   String get campaignListAudience1 => 'Չի եկել 60 օր · Բոնուս >500';
@@ -2058,35 +2061,35 @@ class AppLocalizationsHy extends AppLocalizations {
   String get campaignListTitle2 => 'Ծննդյան օր — 500 բոնուս';
 
   @override
-  String get campaignListAudience2 => 'Տեքստ կա միայն RUS-ով';
+  String get campaignListAudience2 => 'Տեքստը կա միայն РУС-ով';
 
   @override
-  String get campaignListDate3 => 'Մայիս 24 · 11:00';
+  String get campaignListDate3 => 'Մայիսի 24 · 11:00';
 
   @override
   String get campaignListTitle4 => 'Նոր մեքենա վաճառքում';
 
   @override
-  String get campaignListDate4 => 'Մայիս 18 · 10:00';
+  String get campaignListDate4 => 'Մայիսի 18 · 10:00';
 
   @override
   String get campaignListAudience4 =>
-      'Չի ուղարկվել. ENG տեքստ բացակայում է 54 հաճախորդի մոտ';
+      'Չի ուղարկվել. ENG-ի համար տեքստը դատարկ է 54 հաճախորդի մոտ';
 
   @override
-  String get failedToLoadBarbers => 'Վարպետներին բեռնել չհաջողվեց';
+  String get failedToLoadBarbers => 'Չհաջողվեց բեռնել վարպետներին';
 
   @override
-  String get bonusTypeEarned => 'Կուտակվել է';
+  String get bonusTypeEarned => 'Հաշվեգրվել է';
 
   @override
-  String get bonusTypeRedeemed => 'Ծախսվել է';
+  String get bonusTypeRedeemed => 'Դուրս է գրվել';
 
   @override
   String get bonusTypeAdjustment => 'Ճշգրտում';
 
   @override
-  String get bonusTypeExpired => 'Վաղկացել է';
+  String get bonusTypeExpired => 'Ժամկետն անցել է';
 
   @override
   String get bookingStatusConfirmed => 'Հաստատված';
@@ -2101,31 +2104,32 @@ class AppLocalizationsHy extends AppLocalizations {
   String get bookingStatusPending => 'Սպասում է';
 
   @override
-  String get pickupAddressFull => 'Պուշկինա 21, Երևան';
+  String get pickupAddressFull => 'Պուշկինի 21, Երևան';
 
   @override
   String get productsFallbackTitle => 'Ապրանքներ';
 
   @override
-  String get campaignRecipientsInfo => 'Ստացողներ. push-ն թույլ է 128-ի 154-ից';
+  String get campaignRecipientsInfo =>
+      'Ստացողներ՝ push ծանուցումները թույլատրված են 154-ից 128-ի մոտ';
 
   @override
   String get reminderOffset1 => '1 օր առաջ';
 
   @override
-  String get reminderPreview1 => 'Վաղը ժամը 14:30-ին Աշոտը սպասում է';
+  String get reminderPreview1 => 'Վաղը ժամը 14:30-ին սպասում ենք Աշոտի մոտ';
 
   @override
-  String get reminderSendsAt1 => 'կուղարկվի հունիս 4-ին ժամը 14:30-ին';
+  String get reminderSendsAt1 => 'կուղարկվի հունիսի 4-ին, ժամը 14:30-ին';
 
   @override
   String get reminderOffset2 => '3 ժամ առաջ';
 
   @override
-  String get reminderPreview2 => 'Այսօր ժամը 14:30-ին, Պուշկինա 21';
+  String get reminderPreview2 => 'Այսօր ժամը 14:30-ին, Պուշկինի 21';
 
   @override
-  String get reminderSendsAt2 => 'կուղարկվի հունիս 5-ին ժամը 11:30-ին';
+  String get reminderSendsAt2 => 'կուղարկվի հունիսի 5-ին, ժամը 11:30-ին';
 
   @override
   String get reminderOffset3 => '30 րոպե առաջ';
@@ -2134,7 +2138,7 @@ class AppLocalizationsHy extends AppLocalizations {
   String get reminderPreview3 => 'Դուրս եկեք, Աշոտը պատրաստում է բազկաթոռը';
 
   @override
-  String get reminderSendsAt3 => 'կուղարկվի հունիս 5-ին ժամը 14:00-ին';
+  String get reminderSendsAt3 => 'կուղարկվի հունիսի 5-ին, ժամը 14:00-ին';
 
   @override
   String get reminderOffset4 => '15 րոպե առաջ';
@@ -2143,5 +2147,5 @@ class AppLocalizationsHy extends AppLocalizations {
   String get reminderPreview4 => 'Պատրաստ ենք, սպասում ենք';
 
   @override
-  String get reminderSendsAt4 => 'անջատված';
+  String get reminderSendsAt4 => 'անջատված է';
 }

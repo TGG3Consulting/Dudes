@@ -776,5 +776,13 @@
   "reminderSendsAt3": "уйдёт 5 июня в 14:00",
   "reminderOffset4": "За 15 минут",
   "reminderPreview4": "Мы готовы, ждём вас",
-  "reminderSendsAt4": "выключено"
+  "reminderSendsAt4": "выключено",
+
+  "staffAndDurationFormat": "{staff} · {minutes} мин",
+  "@staffAndDurationFormat": { "placeholders": { "staff": {}, "minutes": {} } },
+  "unitDays": "дн",
+  "unitHours": "ч",
+  "unitMinutes": "мин",
+  "reminderSendPreview": "Отправить за {offset}",
+  "@reminderSendPreview": { "placeholders": { "offset": {} } }
 }

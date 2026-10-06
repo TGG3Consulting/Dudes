@@ -365,7 +365,7 @@ class _VisitConfirmationScreenState
                                       style: AppText.bodySm
                                           .copyWith(color: context.c.ink)),
                                   Text(
-                                    '${b.staffName ?? '—'} · ${b.durationMinutes} мин',
+                                    context.l10n.staffAndDurationFormat(b.staffName ?? '—', b.durationMinutes),
                                     style: AppText.caption.copyWith(
                                         color: context.c.inkMuted),
                                   ),
