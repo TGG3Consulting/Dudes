@@ -503,6 +503,10 @@
   "reminderActiveSubLabel": "Անջատվածը չի ուղարկվում, բայց պահպանվում է",
   "saveReminderButton": "Պահպանել",
   "deleteReminderButton": "Ջնջել հիշեցումը",
+  "reminderSavedSnackbar": "Հիշեցումը պահպանված է",
+  "reminderDeletedSnackbar": "Հիշեցումը ջնջված է",
+  "deleteReminderConfirm": "Ջնջե՞լ այս հիշեցումը",
+  "errorGeneric": "Սխալ",
 
   "locationsTitle": "ՍՐԱՀՆԵՐ",
   "locationActiveStatus": "Ակտիվ է",
@@ -813,5 +817,24 @@
   "campaignAudienceLangDemo": "РУС · ՀԱՅ",
   "campaignDemoBodyHay": "Վարպետը կարոտել է քեզ",
   "campaignDemoBodyRus": "Мастер соскучился",
-  "campaignDemoBodyEng": "Your barber misses you"
+  "campaignDemoBodyEng": "Your barber misses you",
+
+  "campaignStatusSending": "Ուղարկվում է",
+  "campaignAudienceLabel": "Լսարան",
+  "campaignFilterLangAll": "ԲՈԼ",
+  "campaignMinVisitsLabel": "Նվ. այցեր",
+  "campaignMinBonusLabel": "Նվ. բոնուս",
+  "campaignRecipientsPreview": "Ստացող: {count}",
+  "@campaignRecipientsPreview": { "placeholders": { "count": { "type": "int" } } },
+  "campaignSendNowButton": "Ուղարկել հիմա",
+  "campaignConfirmSendTitle": "Հաստատել ուղարկումը",
+  "campaignConfirmSendBody": "Ուղարկե՞լ {count} ստացողի",
+  "@campaignConfirmSendBody": { "placeholders": { "count": { "type": "int" } } },
+  "campaignConfirmButton": "Ուղարկել",
+  "campaignCancelButton": "Չեղարկել",
+  "campaignDraftSavedSnack": "Սևագիրը պահպանված է",
+  "campaignSentSnack": "Ցրումն ուղարկվել է",
+  "campaignDeleteButton": "Ջնջել սևագիրը",
+  "campaignSentAtInfo": "Ուղարկվել է {dateTime}",
+  "@campaignSentAtInfo": { "placeholders": { "dateTime": {} } }
 }

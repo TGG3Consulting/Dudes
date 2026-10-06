@@ -503,6 +503,10 @@
   "reminderActiveSubLabel": "Disabled reminders are saved but not sent",
   "saveReminderButton": "Save",
   "deleteReminderButton": "Delete reminder",
+  "reminderSavedSnackbar": "Reminder saved",
+  "reminderDeletedSnackbar": "Reminder deleted",
+  "deleteReminderConfirm": "Are you sure you want to delete this reminder?",
+  "errorGeneric": "Error",
 
   "locationsTitle": "SALONS",
   "locationActiveStatus": "Active",
@@ -813,5 +817,24 @@
   "campaignAudienceLangDemo": "РУС · ՀԱՅ",
   "campaignDemoBodyHay": "Your barber misses you",
   "campaignDemoBodyRus": "Мастер соскучился",
-  "campaignDemoBodyEng": "Your barber misses you"
+  "campaignDemoBodyEng": "Your barber misses you",
+
+  "campaignStatusSending": "Sending",
+  "campaignAudienceLabel": "Audience",
+  "campaignFilterLangAll": "ALL",
+  "campaignMinVisitsLabel": "Min. visits",
+  "campaignMinBonusLabel": "Min. bonus",
+  "campaignRecipientsPreview": "Recipients: {count}",
+  "@campaignRecipientsPreview": { "placeholders": { "count": { "type": "int" } } },
+  "campaignSendNowButton": "Send now",
+  "campaignConfirmSendTitle": "Confirm send",
+  "campaignConfirmSendBody": "Send to {count} recipients?",
+  "@campaignConfirmSendBody": { "placeholders": { "count": { "type": "int" } } },
+  "campaignConfirmButton": "Send",
+  "campaignCancelButton": "Cancel",
+  "campaignDraftSavedSnack": "Draft saved",
+  "campaignSentSnack": "Campaign sent",
+  "campaignDeleteButton": "Delete draft",
+  "campaignSentAtInfo": "Sent {dateTime}",
+  "@campaignSentAtInfo": { "placeholders": { "dateTime": {} } }
 }

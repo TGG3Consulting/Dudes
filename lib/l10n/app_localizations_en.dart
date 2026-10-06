@@ -1406,6 +1406,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deleteReminderButton => 'Delete reminder';
 
   @override
+  String get reminderSavedSnackbar => 'Reminder saved';
+
+  @override
+  String get reminderDeletedSnackbar => 'Reminder deleted';
+
+  @override
+  String get deleteReminderConfirm =>
+      'Are you sure you want to delete this reminder?';
+
+  @override
+  String get errorGeneric => 'Error';
+
+  @override
   String get locationsTitle => 'SALONS';
 
   @override
@@ -2250,4 +2263,55 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get campaignDemoBodyEng => 'Your barber misses you';
+
+  @override
+  String get campaignStatusSending => 'Sending';
+
+  @override
+  String get campaignAudienceLabel => 'Audience';
+
+  @override
+  String get campaignFilterLangAll => 'ALL';
+
+  @override
+  String get campaignMinVisitsLabel => 'Min. visits';
+
+  @override
+  String get campaignMinBonusLabel => 'Min. bonus';
+
+  @override
+  String campaignRecipientsPreview(int count) {
+    return 'Recipients: $count';
+  }
+
+  @override
+  String get campaignSendNowButton => 'Send now';
+
+  @override
+  String get campaignConfirmSendTitle => 'Confirm send';
+
+  @override
+  String campaignConfirmSendBody(int count) {
+    return 'Send to $count recipients?';
+  }
+
+  @override
+  String get campaignConfirmButton => 'Send';
+
+  @override
+  String get campaignCancelButton => 'Cancel';
+
+  @override
+  String get campaignDraftSavedSnack => 'Draft saved';
+
+  @override
+  String get campaignSentSnack => 'Campaign sent';
+
+  @override
+  String get campaignDeleteButton => 'Delete draft';
+
+  @override
+  String campaignSentAtInfo(Object dateTime) {
+    return 'Sent $dateTime';
+  }
 }

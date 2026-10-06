@@ -1403,6 +1403,18 @@ class AppLocalizationsRu extends AppLocalizations {
   String get deleteReminderButton => 'Удалить напоминание';
 
   @override
+  String get reminderSavedSnackbar => 'Напоминание сохранено';
+
+  @override
+  String get reminderDeletedSnackbar => 'Напоминание удалено';
+
+  @override
+  String get deleteReminderConfirm => 'Удалить это напоминание?';
+
+  @override
+  String get errorGeneric => 'Ошибка';
+
+  @override
   String get locationsTitle => 'САЛОНЫ';
 
   @override
@@ -2246,4 +2258,55 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get campaignDemoBodyEng => 'Your barber misses you';
+
+  @override
+  String get campaignStatusSending => 'Отправляется';
+
+  @override
+  String get campaignAudienceLabel => 'Аудитория';
+
+  @override
+  String get campaignFilterLangAll => 'ВСЕ';
+
+  @override
+  String get campaignMinVisitsLabel => 'Мин. визитов';
+
+  @override
+  String get campaignMinBonusLabel => 'Мин. бонусов';
+
+  @override
+  String campaignRecipientsPreview(int count) {
+    return 'Получателей: $count';
+  }
+
+  @override
+  String get campaignSendNowButton => 'Отправить сейчас';
+
+  @override
+  String get campaignConfirmSendTitle => 'Подтвердить отправку';
+
+  @override
+  String campaignConfirmSendBody(int count) {
+    return 'Отправить $count получателям?';
+  }
+
+  @override
+  String get campaignConfirmButton => 'Отправить';
+
+  @override
+  String get campaignCancelButton => 'Отмена';
+
+  @override
+  String get campaignDraftSavedSnack => 'Черновик сохранён';
+
+  @override
+  String get campaignSentSnack => 'Рассылка отправлена';
+
+  @override
+  String get campaignDeleteButton => 'Удалить черновик';
+
+  @override
+  String campaignSentAtInfo(Object dateTime) {
+    return 'Отправлено $dateTime';
+  }
 }

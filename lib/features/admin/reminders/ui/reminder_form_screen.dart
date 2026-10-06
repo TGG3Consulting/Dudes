@@ -6,8 +6,8 @@ import '../../../../theme/app_colors.dart';
 import '../../../../theme/app_metrics.dart';
 import '../../../../theme/app_text.dart';
 import '../../../../widgets/dudes_app_bar.dart';
-import '../../../../widgets/theme_toggle_button.dart' show ThemeToggleButton;
-import '../../domain/admin_provider.dart';
+import '../domain/reminder_models.dart';
+import '../domain/reminder_provider.dart';
 
 class ReminderFormScreen extends ConsumerStatefulWidget {
   final String? reminderId;
@@ -22,22 +22,32 @@ class _ReminderFormScreenState extends ConsumerState<ReminderFormScreen> {
   int _days = 0;
   int _hours = 0;
   int _minutes = 30;
-  int _langIdx = 1;
+  int _langIdx = 1; // 0=Hay 1=Рус 2=Eng
   bool _isActive = true;
 
   final _titleCtrl = TextEditingController();
   final _bodyCtrl = TextEditingController();
+
   bool _initialized = false;
+  bool _isSaving = false;
+  bool _isDeleting = false;
+
   static const _masterToken = '{мастер}';
   static const _tokens = ['{имя}', '{мастер}', '{время}', '{услуга}', '{салон}'];
+
+  static const _langCodes = ['hy', 'ru', 'en'];
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (!_initialized) {
       _initialized = true;
-      _titleCtrl.text = context.l10n.reminderDefaultTitle;
-      _bodyCtrl.text = context.l10n.reminderDefaultBody(_masterToken);
+      if (widget.reminderId == null) {
+        // New reminder — set defaults
+        _titleCtrl.text = context.l10n.reminderDefaultTitle;
+        _bodyCtrl.text = context.l10n.reminderDefaultBody(_masterToken);
+      }
+      // If editing, data is loaded from provider in build via AsyncValue
     }
   }
 
@@ -48,6 +58,26 @@ class _ReminderFormScreenState extends ConsumerState<ReminderFormScreen> {
     super.dispose();
   }
 
+  // ── Populate form from loaded config ──────────────────────────────────────
+
+  void _populateFrom(ReminderConfig config) {
+    final parts = config.offsetParts;
+    _days = parts.days;
+    _hours = parts.hours;
+    _minutes = parts.minutes;
+    _isActive = config.isActive;
+    _titleCtrl.text = config.title;
+    _bodyCtrl.text = config.body;
+    // Map language code to tab index
+    final codeIdx = _langCodes.indexOf(config.language);
+    _langIdx = codeIdx >= 0 ? codeIdx : 1;
+  }
+
+  // ── Offset helpers ────────────────────────────────────────────────────────
+
+  int get _totalOffsetMinutes =>
+      _days * 24 * 60 + _hours * 60 + _minutes;
+
   String _buildOffsetLabel(BuildContext context) {
     final parts = <String>[];
     if (_days > 0) parts.add('$_days ${context.l10n.unitDays}');
@@ -56,10 +86,118 @@ class _ReminderFormScreenState extends ConsumerState<ReminderFormScreen> {
     return parts.isEmpty ? '0 ${context.l10n.unitMinutes}' : parts.join(' ');
   }
 
+  // ── Save ──────────────────────────────────────────────────────────────────
+
+  Future<void> _save() async {
+    if (_isSaving) return;
+    setState(() => _isSaving = true);
+    try {
+      final config = ReminderConfig(
+        id: widget.reminderId,
+        offsetMinutes: _totalOffsetMinutes,
+        title: _titleCtrl.text.trim(),
+        body: _bodyCtrl.text.trim(),
+        language: _langCodes[_langIdx],
+        isActive: _isActive,
+      );
+      await saveReminderConfig(config);
+      // Invalidate list so ReminderSettingsScreen refreshes
+      ref.invalidate(reminderConfigsProvider);
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(context.l10n.reminderSavedSnackbar),
+            behavior: SnackBarBehavior.floating,
+          ),
+        );
+        context.pop();
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('${context.l10n.errorGeneric}: $e'),
+            behavior: SnackBarBehavior.floating,
+            backgroundColor: context.c.error,
+          ),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _isSaving = false);
+    }
+  }
+
+  // ── Delete ────────────────────────────────────────────────────────────────
+
+  Future<void> _delete() async {
+    if (_isDeleting || widget.reminderId == null) return;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(context.l10n.deleteReminderButton),
+        content: Text(context.l10n.deleteReminderConfirm),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(context.l10n.cancelButton),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(
+              context.l10n.deleteReminderButton,
+              style: TextStyle(color: context.c.error),
+            ),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true) return;
+
+    setState(() => _isDeleting = true);
+    try {
+      await deleteReminderConfig(widget.reminderId!);
+      ref.invalidate(reminderConfigsProvider);
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(context.l10n.reminderDeletedSnackbar),
+            behavior: SnackBarBehavior.floating,
+          ),
+        );
+        context.pop();
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('${context.l10n.errorGeneric}: $e'),
+            behavior: SnackBarBehavior.floating,
+            backgroundColor: context.c.error,
+          ),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _isDeleting = false);
+    }
+  }
+
+  // ── Build ─────────────────────────────────────────────────────────────────
+
   @override
   Widget build(BuildContext context) {
-    final clientsAsync = ref.watch(adminClientsProvider);
-    final totalClients = clientsAsync.valueOrNull?.length ?? 0;
+    // When editing an existing reminder, watch provider and populate once loaded
+    if (widget.reminderId != null) {
+      final asyncConfig = ref.watch(reminderConfigProvider(widget.reminderId!));
+      asyncConfig.whenData((config) {
+        if (config != null && _titleCtrl.text.isEmpty) {
+          // Use post-frame to avoid setState during build
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (mounted) setState(() => _populateFrom(config));
+          });
+        }
+      });
+    }
+
     final langs = [context.l10n.langTabHay, context.l10n.langTabRus, context.l10n.langTabEng];
 
     final adminBadge = Container(
@@ -278,11 +416,15 @@ class _ReminderFormScreenState extends ConsumerState<ReminderFormScreen> {
                         onTap: () {
                           final sel = _bodyCtrl.selection;
                           final text = _bodyCtrl.text;
+                          final safeStart =
+                              sel.start.clamp(0, text.length);
+                          final safeEnd =
+                              sel.end.clamp(0, text.length);
                           final newText =
-                              text.replaceRange(sel.start, sel.end, t);
+                              text.replaceRange(safeStart, safeEnd, t);
                           _bodyCtrl.text = newText;
                           _bodyCtrl.selection = TextSelection.collapsed(
-                              offset: sel.start + t.length);
+                              offset: safeStart + t.length);
                           setState(() {});
                         },
                         child: Container(
@@ -325,8 +467,9 @@ class _ReminderFormScreenState extends ConsumerState<ReminderFormScreen> {
                           style: AppText.bodySm
                               .copyWith(color: context.c.ink)),
                       Text(
-                          _bodyCtrl.text
-                              .replaceAll(_masterToken, context.l10n.reminderPreviewBarberSample),
+                          _bodyCtrl.text.replaceAll(
+                              _masterToken,
+                              context.l10n.reminderPreviewBarberSample),
                           style: AppText.caption
                               .copyWith(color: context.c.inkMuted)),
                     ],
@@ -361,7 +504,7 @@ class _ReminderFormScreenState extends ConsumerState<ReminderFormScreen> {
                       Switch(
                         value: _isActive,
                         onChanged: (v) => setState(() => _isActive = v),
-                        activeColor: context.c.accent,
+                        activeThumbColor: context.c.accent,
                       ),
                     ],
                   ),
@@ -369,6 +512,8 @@ class _ReminderFormScreenState extends ConsumerState<ReminderFormScreen> {
               ],
             ),
           ),
+
+          // ── Bottom action bar ────────────────────────────────────────────
           Container(
             padding: EdgeInsets.fromLTRB(
               AppSpace.space5,
@@ -386,8 +531,14 @@ class _ReminderFormScreenState extends ConsumerState<ReminderFormScreen> {
                 SizedBox(
                   width: double.infinity,
                   child: ElevatedButton(
-                    onPressed: () => context.pop(),
-                    child: Text(context.l10n.saveReminderButton),
+                    onPressed: _isSaving ? null : _save,
+                    child: _isSaving
+                        ? const SizedBox(
+                            width: 20,
+                            height: 20,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : Text(context.l10n.saveReminderButton),
                   ),
                 ),
                 if (widget.reminderId != null) ...[
@@ -395,9 +546,18 @@ class _ReminderFormScreenState extends ConsumerState<ReminderFormScreen> {
                   SizedBox(
                     width: double.infinity,
                     child: TextButton.icon(
-                      onPressed: () {},
-                      icon: Icon(Icons.delete_outline,
-                          size: 16, color: context.c.error),
+                      onPressed: _isDeleting ? null : _delete,
+                      icon: _isDeleting
+                          ? SizedBox(
+                              width: 16,
+                              height: 16,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                color: context.c.error,
+                              ),
+                            )
+                          : Icon(Icons.delete_outline,
+                              size: 16, color: context.c.error),
                       label: Text(context.l10n.deleteReminderButton,
                           style: AppText.bodySm
                               .copyWith(color: context.c.error)),
@@ -412,6 +572,8 @@ class _ReminderFormScreenState extends ConsumerState<ReminderFormScreen> {
     );
   }
 }
+
+// ── Offset column widget ──────────────────────────────────────────────────────
 
 class _OffsetCol extends StatelessWidget {
   final String label;

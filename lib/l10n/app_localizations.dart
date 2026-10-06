@@ -2776,6 +2776,30 @@ abstract class AppLocalizations {
   /// **'Удалить напоминание'**
   String get deleteReminderButton;
 
+  /// No description provided for @reminderSavedSnackbar.
+  ///
+  /// In ru, this message translates to:
+  /// **'Напоминание сохранено'**
+  String get reminderSavedSnackbar;
+
+  /// No description provided for @reminderDeletedSnackbar.
+  ///
+  /// In ru, this message translates to:
+  /// **'Напоминание удалено'**
+  String get reminderDeletedSnackbar;
+
+  /// No description provided for @deleteReminderConfirm.
+  ///
+  /// In ru, this message translates to:
+  /// **'Удалить это напоминание?'**
+  String get deleteReminderConfirm;
+
+  /// No description provided for @errorGeneric.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ошибка'**
+  String get errorGeneric;
+
   /// No description provided for @locationsTitle.
   ///
   /// In ru, this message translates to:
@@ -4281,6 +4305,96 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Your barber misses you'**
   String get campaignDemoBodyEng;
+
+  /// No description provided for @campaignStatusSending.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отправляется'**
+  String get campaignStatusSending;
+
+  /// No description provided for @campaignAudienceLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Аудитория'**
+  String get campaignAudienceLabel;
+
+  /// No description provided for @campaignFilterLangAll.
+  ///
+  /// In ru, this message translates to:
+  /// **'ВСЕ'**
+  String get campaignFilterLangAll;
+
+  /// No description provided for @campaignMinVisitsLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Мин. визитов'**
+  String get campaignMinVisitsLabel;
+
+  /// No description provided for @campaignMinBonusLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Мин. бонусов'**
+  String get campaignMinBonusLabel;
+
+  /// No description provided for @campaignRecipientsPreview.
+  ///
+  /// In ru, this message translates to:
+  /// **'Получателей: {count}'**
+  String campaignRecipientsPreview(int count);
+
+  /// No description provided for @campaignSendNowButton.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отправить сейчас'**
+  String get campaignSendNowButton;
+
+  /// No description provided for @campaignConfirmSendTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Подтвердить отправку'**
+  String get campaignConfirmSendTitle;
+
+  /// No description provided for @campaignConfirmSendBody.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отправить {count} получателям?'**
+  String campaignConfirmSendBody(int count);
+
+  /// No description provided for @campaignConfirmButton.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отправить'**
+  String get campaignConfirmButton;
+
+  /// No description provided for @campaignCancelButton.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отмена'**
+  String get campaignCancelButton;
+
+  /// No description provided for @campaignDraftSavedSnack.
+  ///
+  /// In ru, this message translates to:
+  /// **'Черновик сохранён'**
+  String get campaignDraftSavedSnack;
+
+  /// No description provided for @campaignSentSnack.
+  ///
+  /// In ru, this message translates to:
+  /// **'Рассылка отправлена'**
+  String get campaignSentSnack;
+
+  /// No description provided for @campaignDeleteButton.
+  ///
+  /// In ru, this message translates to:
+  /// **'Удалить черновик'**
+  String get campaignDeleteButton;
+
+  /// No description provided for @campaignSentAtInfo.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отправлено {dateTime}'**
+  String campaignSentAtInfo(Object dateTime);
 }
 
 class _AppLocalizationsDelegate

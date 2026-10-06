@@ -503,6 +503,10 @@
   "reminderActiveSubLabel": "Выключенное не уходит, но сохраняется",
   "saveReminderButton": "Сохранить",
   "deleteReminderButton": "Удалить напоминание",
+  "reminderSavedSnackbar": "Напоминание сохранено",
+  "reminderDeletedSnackbar": "Напоминание удалено",
+  "deleteReminderConfirm": "Удалить это напоминание?",
+  "errorGeneric": "Ошибка",
 
   "locationsTitle": "САЛОНЫ",
   "locationActiveStatus": "Активен",
@@ -813,5 +817,24 @@
   "campaignAudienceLangDemo": "РУС · ՀԱՅ",
   "campaignDemoBodyHay": "Мастер соскучился",
   "campaignDemoBodyRus": "Мастер соскучился",
-  "campaignDemoBodyEng": "Your barber misses you"
+  "campaignDemoBodyEng": "Your barber misses you",
+
+  "campaignStatusSending": "Отправляется",
+  "campaignAudienceLabel": "Аудитория",
+  "campaignFilterLangAll": "ВСЕ",
+  "campaignMinVisitsLabel": "Мин. визитов",
+  "campaignMinBonusLabel": "Мин. бонусов",
+  "campaignRecipientsPreview": "Получателей: {count}",
+  "@campaignRecipientsPreview": { "placeholders": { "count": { "type": "int" } } },
+  "campaignSendNowButton": "Отправить сейчас",
+  "campaignConfirmSendTitle": "Подтвердить отправку",
+  "campaignConfirmSendBody": "Отправить {count} получателям?",
+  "@campaignConfirmSendBody": { "placeholders": { "count": { "type": "int" } } },
+  "campaignConfirmButton": "Отправить",
+  "campaignCancelButton": "Отмена",
+  "campaignDraftSavedSnack": "Черновик сохранён",
+  "campaignSentSnack": "Рассылка отправлена",
+  "campaignDeleteButton": "Удалить черновик",
+  "campaignSentAtInfo": "Отправлено {dateTime}",
+  "@campaignSentAtInfo": { "placeholders": { "dateTime": {} } }
 }

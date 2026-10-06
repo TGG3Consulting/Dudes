@@ -1404,6 +1404,18 @@ class AppLocalizationsHy extends AppLocalizations {
   String get deleteReminderButton => 'Ջնջել հիշեցումը';
 
   @override
+  String get reminderSavedSnackbar => 'Հիշեցումը պահպանված է';
+
+  @override
+  String get reminderDeletedSnackbar => 'Հիշեցումը ջնջված է';
+
+  @override
+  String get deleteReminderConfirm => 'Ջնջե՞լ այս հիշեցումը';
+
+  @override
+  String get errorGeneric => 'Սխալ';
+
+  @override
   String get locationsTitle => 'ՍՐԱՀՆԵՐ';
 
   @override
@@ -2251,4 +2263,55 @@ class AppLocalizationsHy extends AppLocalizations {
 
   @override
   String get campaignDemoBodyEng => 'Your barber misses you';
+
+  @override
+  String get campaignStatusSending => 'Ուղարկվում է';
+
+  @override
+  String get campaignAudienceLabel => 'Լսարան';
+
+  @override
+  String get campaignFilterLangAll => 'ԲՈԼ';
+
+  @override
+  String get campaignMinVisitsLabel => 'Նվ. այցեր';
+
+  @override
+  String get campaignMinBonusLabel => 'Նվ. բոնուս';
+
+  @override
+  String campaignRecipientsPreview(int count) {
+    return 'Ստացող: $count';
+  }
+
+  @override
+  String get campaignSendNowButton => 'Ուղարկել հիմա';
+
+  @override
+  String get campaignConfirmSendTitle => 'Հաստատել ուղարկումը';
+
+  @override
+  String campaignConfirmSendBody(int count) {
+    return 'Ուղարկե՞լ $count ստացողի';
+  }
+
+  @override
+  String get campaignConfirmButton => 'Ուղարկել';
+
+  @override
+  String get campaignCancelButton => 'Չեղարկել';
+
+  @override
+  String get campaignDraftSavedSnack => 'Սևագիրը պահպանված է';
+
+  @override
+  String get campaignSentSnack => 'Ցրումն ուղարկվել է';
+
+  @override
+  String get campaignDeleteButton => 'Ջնջել սևագիրը';
+
+  @override
+  String campaignSentAtInfo(Object dateTime) {
+    return 'Ուղարկվել է $dateTime';
+  }
 }
