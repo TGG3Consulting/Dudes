@@ -24,9 +24,9 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
     return "${context.l10n.salonFullName} · ${fmt.format(now)}";
   }
 
-  String _fmtBonuses(int n) {
-    if (n >= 1000000) return '${(n / 1000000).toStringAsFixed(1)}М';
-    if (n >= 1000) return '${n ~/ 1000}К';
+  String _fmtBonuses(BuildContext context, int n) {
+    if (n >= 1000000) return '${(n / 1000000).toStringAsFixed(1)}${context.l10n.millionSuffix}';
+    if (n >= 1000) return '${n ~/ 1000}${context.l10n.thousandSuffix}';
     return '$n';
   }
 
@@ -163,7 +163,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
               Expanded(
                 child: _StatCard(
                   label: context.l10n.bonusesThisMonthLabel,
-                  value: _fmtBonuses(bonusTotal),
+                  value: _fmtBonuses(context, bonusTotal),
                 ),
               ),
             ],

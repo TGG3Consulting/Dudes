@@ -29,22 +29,22 @@ class AdminLocationsScreen extends ConsumerWidget {
           style: AppText.caption.copyWith(color: context.c.accent)),
     );
 
-    const locations = [
+    final locations = [
       _Location(
-        name: "Dude's на Пушкина",
-        address: 'Пушкина 21, Ереван',
+        name: context.l10n.locationNamePushkin,
+        address: context.l10n.locationAddressPushkin,
         altegioId: '342118',
         isActive: true,
       ),
       _Location(
-        name: "Dude's · Северный",
-        address: 'Северный проспект 8',
+        name: context.l10n.locationNameNorthern,
+        address: context.l10n.locationAddressNorthern,
         altegioId: '342119',
         isActive: true,
       ),
       _Location(
-        name: "Dude's · Арабкир",
-        address: 'Комитаса 44/2',
+        name: context.l10n.locationNameArabkir,
+        address: context.l10n.locationAddressArabkir,
         altegioId: null,
         isActive: false,
       ),
@@ -172,7 +172,7 @@ class AdminLocationsScreen extends ConsumerWidget {
                         const SizedBox(width: AppSpace.space3),
                         Expanded(
                           child: Text(
-                            context.l10n.locationMissingAltegioIdWarning('Арабкира'),
+                            context.l10n.locationMissingAltegioIdWarning(context.l10n.locationNameArabkirGenitive),
                             style: AppText.caption
                                 .copyWith(color: context.c.error),
                           ),

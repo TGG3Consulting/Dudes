@@ -64,7 +64,7 @@ class CampaignStatsScreen extends ConsumerWidget {
                       Text(context.l10n.campaignDemoTitle,
                           style: AppText.bodyMd.copyWith(color: context.c.ink)),
                       const SizedBox(height: 2),
-                      Text(context.l10n.campaignSentAt('24 мая в 11:00'),
+                      Text(context.l10n.campaignSentAt(context.l10n.campaignSentAtDemoArg),
                           style: AppText.caption
                               .copyWith(color: context.c.inkMuted)),
                     ],
@@ -117,9 +117,9 @@ class CampaignStatsScreen extends ConsumerWidget {
                   ),
                   child: Column(
                     children: [
-                      _KVRow(label: context.l10n.filterLabelNotVisited, value: '45 дн'),
+                      _KVRow(label: context.l10n.filterLabelNotVisited, value: '45 ${context.l10n.unitDays}'),
                       _KVRow(label: context.l10n.filterLabelVisitsFrom, value: '2'),
-                      _KVRow(label: context.l10n.filterLabelLanguage, value: 'РУС · ՀԱՅ', isLast: true),
+                      _KVRow(label: context.l10n.filterLabelLanguage, value: context.l10n.campaignAudienceLangDemo, isLast: true),
                     ],
                   ),
                 ),
@@ -137,12 +137,12 @@ class CampaignStatsScreen extends ConsumerWidget {
                     border: Border.all(color: context.c.line),
                   ),
                   child: Column(
-                    children: const [
-                      _TextRow(lang: 'ՀԱՅ', text: 'Վարпетĸĸε ǝǝǝ'),
-                      _TextRow(lang: 'РУС', text: 'Мастер соскучился'),
+                    children: [
+                      _TextRow(lang: context.l10n.langTabHay, text: context.l10n.campaignDemoBodyHay),
+                      _TextRow(lang: context.l10n.langTabRus, text: context.l10n.campaignDemoBodyRus),
                       _TextRow(
-                          lang: 'ENG',
-                          text: 'Your barber misses you',
+                          lang: context.l10n.langTabEng,
+                          text: context.l10n.campaignDemoBodyEng,
                           isLast: true),
                     ],
                   ),

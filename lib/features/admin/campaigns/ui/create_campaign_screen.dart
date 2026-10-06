@@ -29,9 +29,6 @@ class _CreateCampaignScreenState extends ConsumerState<CreateCampaignScreen> {
   String _scheduleDate = '';
   String _scheduleTime = '11:00';
 
-  static const _langs = ['ՀԱՅ', 'РУС', 'ENG'];
-
-
   @override
   void dispose() {
     _nameCtrl.dispose();
@@ -44,13 +41,14 @@ class _CreateCampaignScreenState extends ConsumerState<CreateCampaignScreen> {
   Widget build(BuildContext context) {
     final clientsAsync = ref.watch(adminClientsProvider);
     final totalClients = clientsAsync.valueOrNull?.length ?? 0;
+    final langs = [context.l10n.langTabHay, context.l10n.langTabRus, context.l10n.langTabEng];
     final audienceFilters = [
-      _Filter(label: context.l10n.filterLangApp, value: 'ՀԱՅ · РУС'),
-      _Filter(label: context.l10n.filterLoyaltyLevel, value: 'Свой, Красавчик, VIP'),
+      _Filter(label: context.l10n.filterLangApp, value: context.l10n.campaignFilterLangValue),
+      _Filter(label: context.l10n.filterLoyaltyLevel, value: '${context.l10n.tierRegular}, ${context.l10n.tierHandsome}, VIP'),
       _Filter(label: context.l10n.filterBonusBalance, value: 'от 500 до ∞'),
       _Filter(label: context.l10n.filterTotalVisits, value: 'от 3'),
       _Filter(label: context.l10n.filterAge, value: '18–45'),
-      _Filter(label: context.l10n.filterNotVisitedFor, value: '60 дн'),
+      _Filter(label: context.l10n.filterNotVisitedFor, value: '60 ${context.l10n.unitDays}'),
     ];
 
     final adminBadge = Container(
@@ -165,7 +163,7 @@ class _CreateCampaignScreenState extends ConsumerState<CreateCampaignScreen> {
           ),
           padding: const EdgeInsets.all(AppSpace.space1),
           child: Row(
-            children: _langs.asMap().entries.map((e) {
+            children: langs.asMap().entries.map((e) {
               final isOn = _langIdx == e.key;
               return Expanded(
                 child: GestureDetector(
@@ -348,7 +346,7 @@ class _CreateCampaignScreenState extends ConsumerState<CreateCampaignScreen> {
                     Text(context.l10n.allClientsLabel,
                         style:
                             AppText.bodySm.copyWith(color: context.c.ink)),
-                    Text('1 482 человека',
+                    Text(context.l10n.campaignAudienceCountDemo,
                         style: AppText.caption
                             .copyWith(color: context.c.inkMuted)),
                   ],

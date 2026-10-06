@@ -2144,4 +2144,106 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get reminderSendsAt4 => 'выключено';
+
+  @override
+  String staffAndDurationFormat(Object staff, Object minutes) {
+    return '$staff · $minutes мин';
+  }
+
+  @override
+  String get unitDays => 'дн';
+
+  @override
+  String get unitHours => 'ч';
+
+  @override
+  String get unitMinutes => 'мин';
+
+  @override
+  String reminderSendPreview(Object offset) {
+    return 'Отправить за $offset';
+  }
+
+  @override
+  String get millionSuffix => 'М';
+
+  @override
+  String get thousandSuffix => 'К';
+
+  @override
+  String get locationNamePushkin => 'Dude\'s на Пушкина';
+
+  @override
+  String get locationAddressPushkin => 'Пушкина 21, Ереван';
+
+  @override
+  String get locationNameNorthern => 'Dude\'s · Северный';
+
+  @override
+  String get locationAddressNorthern => 'Северный проспект 8';
+
+  @override
+  String get locationNameArabkir => 'Dude\'s · Арабкир';
+
+  @override
+  String get locationAddressArabkir => 'Комитаса 44/2';
+
+  @override
+  String get locationNameArabkirGenitive => 'Арабкира';
+
+  @override
+  String get workdaysMondayFriday => 'Пн–Пт';
+
+  @override
+  String get workdaySaturday => 'Сб';
+
+  @override
+  String get workdaySunday => 'Вс';
+
+  @override
+  String get langTabHay => 'ՀԱՅ';
+
+  @override
+  String get langTabRus => 'РУС';
+
+  @override
+  String get langTabEng => 'ENG';
+
+  @override
+  String get reminderDefaultTitle => 'Через 30 минут';
+
+  @override
+  String reminderDefaultBody(Object token) {
+    return 'Выходите, $token готовит кресло';
+  }
+
+  @override
+  String get reminderNotificationSenderPreview => 'DUDE\'S  14:00';
+
+  @override
+  String get reminderSendExampleLine => 'Запись 5 июня в 14:30 уйдёт в 14:00';
+
+  @override
+  String get reminderPreviewBarberSample => 'Ашот';
+
+  @override
+  String get campaignFilterLangValue => 'ՀԱՅ · РУС';
+
+  @override
+  String get campaignAudienceCountDemo => '1 482 человека';
+
+  @override
+  String get campaignSentAtDemoArg => '24 мая в 11:00';
+
+  @override
+  String get campaignAudienceLangDemo => 'РУС · ՀԱՅ';
+
+  @override
+  String get campaignDemoBodyHay => 'Վarпетĸĸε ǝǝǝ';
+
+  @override
+  String get campaignDemoBodyRus => 'Мастер соскучился';
+
+  @override
+  String get campaignDemoBodyEng => 'Your barber misses you';
 }

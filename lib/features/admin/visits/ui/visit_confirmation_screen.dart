@@ -46,12 +46,12 @@ class _VisitConfirmationScreenState
     return '${parts[0][0]}${parts[1][0]}'.toUpperCase();
   }
 
-  String _tierNameForVisits(int visits, List<LoyaltyTier> tiers) {
+  String _tierNameForVisits(BuildContext context, int visits, List<LoyaltyTier> tiers) {
     if (tiers.isEmpty) {
-      if (visits >= 15) return 'VIP';
-      if (visits >= 8) return 'Красавчик';
-      if (visits >= 3) return 'Свой';
-      return 'Новичок';
+      if (visits >= 15) return context.l10n.tierVip;
+      if (visits >= 8) return context.l10n.tierHandsome;
+      if (visits >= 3) return context.l10n.tierRegular;
+      return context.l10n.tierNewcomer;
     }
     final sorted = List<LoyaltyTier>.from(tiers)
       ..sort((a, b) => b.minVisits.compareTo(a.minVisits));
@@ -271,7 +271,7 @@ class _VisitConfirmationScreenState
                                   [
                                     if (shown.phone != null) shown.phone!,
                                     _tierNameForVisits(
-                                        shown.visitCount, tiers),
+                                        context, shown.visitCount, tiers),
                                     '${shown.bonusBalance.toInt()} ֏',
                                   ].join(' · '),
                                   style: AppText.caption

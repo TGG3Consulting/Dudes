@@ -26,8 +26,6 @@ class _ProductFormScreenState extends ConsumerState<ProductFormScreen> {
   bool _isAvailable = true;
   bool _saving = false;
 
-  static const _langs = ['ՀԱՅ', 'РУС', 'ENG'];
-
   @override
   void dispose() {
     _nameCtrl.dispose();
@@ -40,6 +38,7 @@ class _ProductFormScreenState extends ConsumerState<ProductFormScreen> {
   Widget build(BuildContext context) {
     final categoriesAsync = ref.watch(productCategoriesProvider);
     final categories = categoriesAsync.valueOrNull ?? [];
+    final langs = [context.l10n.langTabHay, context.l10n.langTabRus, context.l10n.langTabEng];
 
     final adminBadge = Container(
       padding: const EdgeInsets.symmetric(
@@ -49,7 +48,7 @@ class _ProductFormScreenState extends ConsumerState<ProductFormScreen> {
         borderRadius: BorderRadius.circular(AppRadius.radiusPill),
         border: Border.all(color: context.c.accent),
       ),
-      child: Text('Admin',
+      child: Text(context.l10n.adminBadgeLabel,
           style: AppText.caption.copyWith(color: context.c.accent)),
     );
 
@@ -117,7 +116,7 @@ class _ProductFormScreenState extends ConsumerState<ProductFormScreen> {
                   ),
                   padding: const EdgeInsets.all(AppSpace.space1),
                   child: Row(
-                    children: _langs.asMap().entries.map((e) {
+                    children: langs.asMap().entries.map((e) {
                       final isOn = _langIdx == e.key;
                       return Expanded(
                         child: GestureDetector(

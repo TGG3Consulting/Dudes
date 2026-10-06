@@ -4089,6 +4089,198 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'выключено'**
   String get reminderSendsAt4;
+
+  /// No description provided for @staffAndDurationFormat.
+  ///
+  /// In ru, this message translates to:
+  /// **'{staff} · {minutes} мин'**
+  String staffAndDurationFormat(Object staff, Object minutes);
+
+  /// No description provided for @unitDays.
+  ///
+  /// In ru, this message translates to:
+  /// **'дн'**
+  String get unitDays;
+
+  /// No description provided for @unitHours.
+  ///
+  /// In ru, this message translates to:
+  /// **'ч'**
+  String get unitHours;
+
+  /// No description provided for @unitMinutes.
+  ///
+  /// In ru, this message translates to:
+  /// **'мин'**
+  String get unitMinutes;
+
+  /// No description provided for @reminderSendPreview.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отправить за {offset}'**
+  String reminderSendPreview(Object offset);
+
+  /// No description provided for @millionSuffix.
+  ///
+  /// In ru, this message translates to:
+  /// **'М'**
+  String get millionSuffix;
+
+  /// No description provided for @thousandSuffix.
+  ///
+  /// In ru, this message translates to:
+  /// **'К'**
+  String get thousandSuffix;
+
+  /// No description provided for @locationNamePushkin.
+  ///
+  /// In ru, this message translates to:
+  /// **'Dude\'s на Пушкина'**
+  String get locationNamePushkin;
+
+  /// No description provided for @locationAddressPushkin.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пушкина 21, Ереван'**
+  String get locationAddressPushkin;
+
+  /// No description provided for @locationNameNorthern.
+  ///
+  /// In ru, this message translates to:
+  /// **'Dude\'s · Северный'**
+  String get locationNameNorthern;
+
+  /// No description provided for @locationAddressNorthern.
+  ///
+  /// In ru, this message translates to:
+  /// **'Северный проспект 8'**
+  String get locationAddressNorthern;
+
+  /// No description provided for @locationNameArabkir.
+  ///
+  /// In ru, this message translates to:
+  /// **'Dude\'s · Арабкир'**
+  String get locationNameArabkir;
+
+  /// No description provided for @locationAddressArabkir.
+  ///
+  /// In ru, this message translates to:
+  /// **'Комитаса 44/2'**
+  String get locationAddressArabkir;
+
+  /// No description provided for @locationNameArabkirGenitive.
+  ///
+  /// In ru, this message translates to:
+  /// **'Арабкира'**
+  String get locationNameArabkirGenitive;
+
+  /// No description provided for @workdaysMondayFriday.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пн–Пт'**
+  String get workdaysMondayFriday;
+
+  /// No description provided for @workdaySaturday.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сб'**
+  String get workdaySaturday;
+
+  /// No description provided for @workdaySunday.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вс'**
+  String get workdaySunday;
+
+  /// No description provided for @langTabHay.
+  ///
+  /// In ru, this message translates to:
+  /// **'ՀԱՅ'**
+  String get langTabHay;
+
+  /// No description provided for @langTabRus.
+  ///
+  /// In ru, this message translates to:
+  /// **'РУС'**
+  String get langTabRus;
+
+  /// No description provided for @langTabEng.
+  ///
+  /// In ru, this message translates to:
+  /// **'ENG'**
+  String get langTabEng;
+
+  /// No description provided for @reminderDefaultTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Через 30 минут'**
+  String get reminderDefaultTitle;
+
+  /// No description provided for @reminderDefaultBody.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выходите, {token} готовит кресло'**
+  String reminderDefaultBody(Object token);
+
+  /// No description provided for @reminderNotificationSenderPreview.
+  ///
+  /// In ru, this message translates to:
+  /// **'DUDE\'S  14:00'**
+  String get reminderNotificationSenderPreview;
+
+  /// No description provided for @reminderSendExampleLine.
+  ///
+  /// In ru, this message translates to:
+  /// **'Запись 5 июня в 14:30 уйдёт в 14:00'**
+  String get reminderSendExampleLine;
+
+  /// No description provided for @reminderPreviewBarberSample.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ашот'**
+  String get reminderPreviewBarberSample;
+
+  /// No description provided for @campaignFilterLangValue.
+  ///
+  /// In ru, this message translates to:
+  /// **'ՀԱՅ · РУС'**
+  String get campaignFilterLangValue;
+
+  /// No description provided for @campaignAudienceCountDemo.
+  ///
+  /// In ru, this message translates to:
+  /// **'1 482 человека'**
+  String get campaignAudienceCountDemo;
+
+  /// No description provided for @campaignSentAtDemoArg.
+  ///
+  /// In ru, this message translates to:
+  /// **'24 мая в 11:00'**
+  String get campaignSentAtDemoArg;
+
+  /// No description provided for @campaignAudienceLangDemo.
+  ///
+  /// In ru, this message translates to:
+  /// **'РУС · ՀԱՅ'**
+  String get campaignAudienceLangDemo;
+
+  /// No description provided for @campaignDemoBodyHay.
+  ///
+  /// In ru, this message translates to:
+  /// **'Վarпетĸĸε ǝǝǝ'**
+  String get campaignDemoBodyHay;
+
+  /// No description provided for @campaignDemoBodyRus.
+  ///
+  /// In ru, this message translates to:
+  /// **'Мастер соскучился'**
+  String get campaignDemoBodyRus;
+
+  /// No description provided for @campaignDemoBodyEng.
+  ///
+  /// In ru, this message translates to:
+  /// **'Your barber misses you'**
+  String get campaignDemoBodyEng;
 }
 
 class _AppLocalizationsDelegate

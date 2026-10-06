@@ -25,12 +25,21 @@ class _ReminderFormScreenState extends ConsumerState<ReminderFormScreen> {
   int _langIdx = 1;
   bool _isActive = true;
 
-  final _titleCtrl = TextEditingController(text: 'Через 30 минут');
-  final _bodyCtrl =
-      TextEditingController(text: 'Выходите, {мастер} готовит кресло');
-
-  static const _langs = ['ՀԱՅ', 'РУС', 'ENG'];
+  final _titleCtrl = TextEditingController();
+  final _bodyCtrl = TextEditingController();
+  bool _initialized = false;
+  static const _masterToken = '{мастер}';
   static const _tokens = ['{имя}', '{мастер}', '{время}', '{услуга}', '{салон}'];
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_initialized) {
+      _initialized = true;
+      _titleCtrl.text = context.l10n.reminderDefaultTitle;
+      _bodyCtrl.text = context.l10n.reminderDefaultBody(_masterToken);
+    }
+  }
 
   @override
   void dispose() {
@@ -51,6 +60,7 @@ class _ReminderFormScreenState extends ConsumerState<ReminderFormScreen> {
   Widget build(BuildContext context) {
     final clientsAsync = ref.watch(adminClientsProvider);
     final totalClients = clientsAsync.valueOrNull?.length ?? 0;
+    final langs = [context.l10n.langTabHay, context.l10n.langTabRus, context.l10n.langTabEng];
 
     final adminBadge = Container(
       padding: const EdgeInsets.symmetric(
@@ -136,7 +146,7 @@ class _ReminderFormScreenState extends ConsumerState<ReminderFormScreen> {
                     border: Border.all(color: context.c.line),
                   ),
                   child: Text(
-                    '${context.l10n.reminderSendPreview(_buildOffsetLabel(context))}\nЗапись 5 июня в 14:30 уйдёт в 14:00',
+                    '${context.l10n.reminderSendPreview(_buildOffsetLabel(context))}\n${context.l10n.reminderSendExampleLine}',
                     style: AppText.caption.copyWith(color: context.c.inkMuted),
                   ),
                 ),
@@ -151,7 +161,7 @@ class _ReminderFormScreenState extends ConsumerState<ReminderFormScreen> {
                   ),
                   padding: const EdgeInsets.all(AppSpace.space1),
                   child: Row(
-                    children: _langs.asMap().entries.map((e) {
+                    children: langs.asMap().entries.map((e) {
                       final isOn = _langIdx == e.key;
                       return Expanded(
                         child: GestureDetector(
@@ -307,7 +317,7 @@ class _ReminderFormScreenState extends ConsumerState<ReminderFormScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text("DUDE'S  14:00",
+                      Text(context.l10n.reminderNotificationSenderPreview,
                           style: AppText.caption
                               .copyWith(color: context.c.inkMuted)),
                       const SizedBox(height: AppSpace.space1),
@@ -316,7 +326,7 @@ class _ReminderFormScreenState extends ConsumerState<ReminderFormScreen> {
                               .copyWith(color: context.c.ink)),
                       Text(
                           _bodyCtrl.text
-                              .replaceAll('{мастер}', 'Ашот'),
+                              .replaceAll(_masterToken, context.l10n.reminderPreviewBarberSample),
                           style: AppText.caption
                               .copyWith(color: context.c.inkMuted)),
                     ],

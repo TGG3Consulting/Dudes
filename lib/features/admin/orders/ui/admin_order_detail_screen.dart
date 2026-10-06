@@ -227,7 +227,7 @@ class _AdminOrderDetailScreenState
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                                order?.phone ?? 'Клиент',
+                                order?.phone ?? context.l10n.defaultClientName,
                                 style: AppText.bodySm
                                     .copyWith(color: context.c.ink)),
                           ],

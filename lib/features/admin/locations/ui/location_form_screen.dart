@@ -19,20 +19,23 @@ class LocationFormScreen extends ConsumerStatefulWidget {
 }
 
 class _LocationFormScreenState extends ConsumerState<LocationFormScreen> {
-  final _nameCtrl =
-      TextEditingController(text: "Dude's на Пушкина");
-  final _addressCtrl =
-      TextEditingController(text: 'Пушкина 21, Ереван');
+  final _nameCtrl = TextEditingController();
+  final _addressCtrl = TextEditingController();
   final _phoneCtrl =
       TextEditingController(text: '+374 10 54 21 90');
   final _altegioCtrl = TextEditingController(text: '342118');
   bool _isActive = true;
+  bool _initialized = false;
 
-  static const _workingHours = [
-    _WorkDay(days: 'Пн–Пт', hours: '10:00–21:00'),
-    _WorkDay(days: 'Сб', hours: '10:00–20:00'),
-    _WorkDay(days: 'Вс', hours: '11:00–18:00'),
-  ];
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_initialized) {
+      _initialized = true;
+      _nameCtrl.text = context.l10n.locationNamePushkin;
+      _addressCtrl.text = context.l10n.locationAddressPushkin;
+    }
+  }
 
   @override
   void dispose() {
@@ -214,8 +217,14 @@ class _LocationFormScreenState extends ConsumerState<LocationFormScreen> {
                     borderRadius: BorderRadius.circular(AppRadius.radiusMd),
                     border: Border.all(color: context.c.line),
                   ),
-                  child: Column(
-                    children: _workingHours
+                  child: Builder(builder: (context) {
+                    final workingHours = [
+                      _WorkDay(days: context.l10n.workdaysMondayFriday, hours: '10:00–21:00'),
+                      _WorkDay(days: context.l10n.workdaySaturday, hours: '10:00–20:00'),
+                      _WorkDay(days: context.l10n.workdaySunday, hours: '11:00–18:00'),
+                    ];
+                    return Column(
+                    children: workingHours
                         .asMap()
                         .entries
                         .map((e) => Column(
@@ -251,7 +260,8 @@ class _LocationFormScreenState extends ConsumerState<LocationFormScreen> {
                               ],
                             ))
                         .toList(),
-                  ),
+                  );
+                  }),
                 ),
                 const SizedBox(height: AppSpace.space4),
 
