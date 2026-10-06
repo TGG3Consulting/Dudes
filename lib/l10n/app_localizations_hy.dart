@@ -2155,7 +2155,7 @@ class AppLocalizationsHy extends AppLocalizations {
   }
 
   @override
-  String get unitDays => 'o.';
+  String get unitDays => 'օր';
 
   @override
   String get unitHours => 'ժ.';
@@ -2181,28 +2181,28 @@ class AppLocalizationsHy extends AppLocalizations {
   String get locationAddressPushkin => 'Պուշկինի 21, Երևան';
 
   @override
-  String get locationNameNorthern => 'Dude\'s · Հուսիսային';
+  String get locationNameNorthern => 'Dude\'s · Հյուսիսային';
 
   @override
-  String get locationAddressNorthern => 'Հուսիսային 8';
+  String get locationAddressNorthern => 'Հյուսիսային պողոտա 8';
 
   @override
-  String get locationNameArabkir => 'Dude\'s · Arabkir';
+  String get locationNameArabkir => 'Dude\'s · Արաբկիր';
 
   @override
-  String get locationAddressArabkir => 'Komitas 44/2';
+  String get locationAddressArabkir => 'Կոմիտասի 44/2';
 
   @override
-  String get locationNameArabkirGenitive => 'Առաբկիրի';
+  String get locationNameArabkirGenitive => 'Արաբկիրի';
 
   @override
-  String get workdaysMondayFriday => 'ԵՌԿ–ՈւՌԲ';
+  String get workdaysMondayFriday => 'ԵՐԿ–ՈՒՐԲ';
 
   @override
   String get workdaySaturday => 'ՇԱԲ';
 
   @override
-  String get workdaySunday => 'ԿԻՌ';
+  String get workdaySunday => 'ԿԻՐ';
 
   @override
   String get langTabHay => 'ՀԱՅ';
@@ -2214,7 +2214,7 @@ class AppLocalizationsHy extends AppLocalizations {
   String get langTabEng => 'ENG';
 
   @override
-  String get reminderDefaultTitle => '30 րոպե առաջ';
+  String get reminderDefaultTitle => '30 րոպեից';
 
   @override
   String reminderDefaultBody(Object token) {
@@ -2229,13 +2229,13 @@ class AppLocalizationsHy extends AppLocalizations {
       'Ամրագրումը հունիսի 5-ին, ժամը 14:30-ին կուղարկվի ժամը 14:00-ին';
 
   @override
-  String get reminderPreviewBarberSample => 'Ашот';
+  String get reminderPreviewBarberSample => 'Աշոտ';
 
   @override
   String get campaignFilterLangValue => 'ՀԱՅ · РУС';
 
   @override
-  String get campaignAudienceCountDemo => '1 482 Հաճախորդներ';
+  String get campaignAudienceCountDemo => '1 482 մարդ';
 
   @override
   String get campaignSentAtDemoArg => 'Մայիսի 24-ին, ժամը 11:00-ին';
@@ -2244,7 +2244,7 @@ class AppLocalizationsHy extends AppLocalizations {
   String get campaignAudienceLangDemo => 'РУС · ՀԱՅ';
 
   @override
-  String get campaignDemoBodyHay => 'Վարպետը կարոտ է քեզ';
+  String get campaignDemoBodyHay => 'Վարպետը կարոտել է քեզ';
 
   @override
   String get campaignDemoBodyRus => 'Мастер соскучился';
