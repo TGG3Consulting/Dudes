@@ -2175,16 +2175,16 @@ class AppLocalizationsHy extends AppLocalizations {
   String get thousandSuffix => 'Հ';
 
   @override
-  String get locationNamePushkin => 'Dude\'s Պուշkinyan';
+  String get locationNamePushkin => 'Dude\'s Պուշկինի';
 
   @override
-  String get locationAddressPushkin => 'Пushkini 21, Երевan';
+  String get locationAddressPushkin => 'Պուշկինի 21, Երևան';
 
   @override
-  String get locationNameNorthern => 'Dude\'s · Hyussisayin';
+  String get locationNameNorthern => 'Dude\'s · Հուսիսային';
 
   @override
-  String get locationAddressNorthern => 'Hyussisayin 8';
+  String get locationAddressNorthern => 'Հուսիսային 8';
 
   @override
   String get locationNameArabkir => 'Dude\'s · Arabkir';
@@ -2193,16 +2193,16 @@ class AppLocalizationsHy extends AppLocalizations {
   String get locationAddressArabkir => 'Komitas 44/2';
 
   @override
-  String get locationNameArabkirGenitive => 'Arabkiri';
+  String get locationNameArabkirGenitive => 'Առաբկիրի';
 
   @override
-  String get workdaysMondayFriday => 'Mon–Fri';
+  String get workdaysMondayFriday => 'ԵՌԿ–ՈւՌԲ';
 
   @override
-  String get workdaySaturday => 'Sat';
+  String get workdaySaturday => 'ՇԱԲ';
 
   @override
-  String get workdaySunday => 'Sun';
+  String get workdaySunday => 'ԿԻՌ';
 
   @override
   String get langTabHay => 'ՀԱՅ';
@@ -2214,18 +2214,19 @@ class AppLocalizationsHy extends AppLocalizations {
   String get langTabEng => 'ENG';
 
   @override
-  String get reminderDefaultTitle => 'Через 30 минут';
+  String get reminderDefaultTitle => '30 րոպե առաջ';
 
   @override
   String reminderDefaultBody(Object token) {
-    return 'Выходите, $token готовит кресло';
+    return 'Դուրս եկեք, $tokenը պատրաստում է բազկաթոռը';
   }
 
   @override
   String get reminderNotificationSenderPreview => 'DUDE\'S  14:00';
 
   @override
-  String get reminderSendExampleLine => 'Запись 5 июня в 14:30 уйдёт в 14:00';
+  String get reminderSendExampleLine =>
+      'Ամրագրումը հունիսի 5-ին, ժամը 14:30-ին կուղարկվի ժամը 14:00-ին';
 
   @override
   String get reminderPreviewBarberSample => 'Ашот';
@@ -2234,16 +2235,16 @@ class AppLocalizationsHy extends AppLocalizations {
   String get campaignFilterLangValue => 'ՀԱՅ · РУС';
 
   @override
-  String get campaignAudienceCountDemo => '1 482 Հաճaxorд';
+  String get campaignAudienceCountDemo => '1 482 Հաճախորդներ';
 
   @override
-  String get campaignSentAtDemoArg => '24 мая в 11:00';
+  String get campaignSentAtDemoArg => 'Մայիսի 24-ին, ժամը 11:00-ին';
 
   @override
   String get campaignAudienceLangDemo => 'РУС · ՀԱՅ';
 
   @override
-  String get campaignDemoBodyHay => 'Վarпетĸĸε ǝǝǝ';
+  String get campaignDemoBodyHay => 'Վարպետը կարոտ է քեզ';
 
   @override
   String get campaignDemoBodyRus => 'Мастер соскучился';
