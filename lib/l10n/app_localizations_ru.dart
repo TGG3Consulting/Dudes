@@ -1924,6 +1924,9 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get settingsBurnMonthsUnit => 'мес';
+
+  @override
   String get langNameHy => 'Հայerեн';
 
   @override

@@ -38,9 +38,13 @@ class _AppSettingsScreenState extends ConsumerState<AppSettingsScreen> {
             .maybeSingle();
         if (data != null && mounted) {
           final mins = (data['cancel_before_minutes'] as int?) ?? 120;
+          final maxSpend = (data['max_bonus_spend_percent'] as int?) ?? 50;
+          final burnMonths = (data['burn_months'] as int?) ?? 12;
           setState(() {
             _settingsId = data['id'] as String?;
             _cancelHoursCtrl.text = (mins / 60).round().toString();
+            _maxSpendCtrl.text = maxSpend.toString();
+            _burnMonthsCtrl.text = burnMonths.toString();
           });
         }
       } catch (_) {}
@@ -49,17 +53,25 @@ class _AppSettingsScreenState extends ConsumerState<AppSettingsScreen> {
 
   Future<void> _save() async {
     final cancelMins = (int.tryParse(_cancelHoursCtrl.text) ?? 2) * 60;
+    final maxSpend = int.tryParse(_maxSpendCtrl.text) ?? 50;
+    final burnMonths = int.tryParse(_burnMonthsCtrl.text) ?? 12;
     setState(() => _saving = true);
     try {
       if (_settingsId != null) {
         await Supabase.instance.client.from('app_settings').update({
           'cancel_before_minutes': cancelMins,
+          'max_bonus_spend_percent': maxSpend.clamp(1, 100),
+          'burn_months': burnMonths.clamp(1, 120),
           'updated_at': DateTime.now().toIso8601String(),
         }).eq('id', _settingsId!);
       } else {
         final result = await Supabase.instance.client
             .from('app_settings')
-            .insert({'cancel_before_minutes': cancelMins})
+            .insert({
+              'cancel_before_minutes': cancelMins,
+              'max_bonus_spend_percent': maxSpend.clamp(1, 100),
+              'burn_months': burnMonths.clamp(1, 120),
+            })
             .select()
             .single();
         _settingsId = result['id'] as String?;
@@ -170,14 +182,48 @@ class _AppSettingsScreenState extends ConsumerState<AppSettingsScreen> {
                           ],
                         ),
                       ),
-                      // Max spend
-                      _SettingsRow(
-                        label: context.l10n.maxBonusSpendLabel,
-                        sub: context.l10n.settingsMaxSpendSubtitle,
-                        value: '${_maxSpendCtrl.text}%',
-                        onTap: () {},
+                      // Max spend — editable
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: AppSpace.space4,
+                            vertical: AppSpace.space3),
+                        decoration: BoxDecoration(
+                          border: Border(
+                              bottom: BorderSide(color: context.c.line)),
+                        ),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(context.l10n.maxBonusSpendLabel,
+                                      style: AppText.bodySm
+                                          .copyWith(color: context.c.ink)),
+                                  Text(context.l10n.settingsMaxSpendSubtitle,
+                                      style: AppText.caption
+                                          .copyWith(color: context.c.inkMuted)),
+                                ],
+                              ),
+                            ),
+                            SizedBox(
+                              width: 48,
+                              child: TextFormField(
+                                controller: _maxSpendCtrl,
+                                keyboardType: TextInputType.number,
+                                textAlign: TextAlign.center,
+                                style: AppText.bodySm
+                                    .copyWith(color: context.c.ink),
+                              ),
+                            ),
+                            const SizedBox(width: 4),
+                            Text('%',
+                                style: AppText.bodySm
+                                    .copyWith(color: context.c.inkMuted)),
+                          ],
+                        ),
                       ),
-                      // Burn
+                      // Burn months — editable
                       Container(
                         padding: const EdgeInsets.symmetric(
                             horizontal: AppSpace.space4,
@@ -189,7 +235,18 @@ class _AppSettingsScreenState extends ConsumerState<AppSettingsScreen> {
                                   style: AppText.bodySm
                                       .copyWith(color: context.c.ink)),
                             ),
-                            Text(context.l10n.settingsBurnValueFormat(_burnMonthsCtrl.text),
+                            SizedBox(
+                              width: 48,
+                              child: TextFormField(
+                                controller: _burnMonthsCtrl,
+                                keyboardType: TextInputType.number,
+                                textAlign: TextAlign.center,
+                                style: AppText.bodySm
+                                    .copyWith(color: context.c.ink),
+                              ),
+                            ),
+                            const SizedBox(width: AppSpace.space2),
+                            Text(context.l10n.settingsBurnMonthsUnit,
                                 style: AppText.bodySm
                                     .copyWith(color: context.c.inkMuted)),
                           ],

@@ -1929,6 +1929,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get settingsBurnMonthsUnit => 'mo';
+
+  @override
   String get langNameHy => 'Armenian';
 
   @override

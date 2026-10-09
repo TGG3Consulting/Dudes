@@ -696,6 +696,7 @@
   "settingsBurnLabel": "Ժամկետի լրացում",
   "settingsBurnValueFormat": "{months} ամիս առանց այցի",
   "@settingsBurnValueFormat": { "placeholders": { "months": {} } },
+  "settingsBurnMonthsUnit": "ամիս",
 
   "langNameHy": "Հայերեն",
   "langNameEn": "English",

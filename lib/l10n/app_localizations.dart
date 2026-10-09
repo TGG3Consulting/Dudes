@@ -3688,6 +3688,12 @@ abstract class AppLocalizations {
   /// **'Без визитов {months} мес'**
   String settingsBurnValueFormat(Object months);
 
+  /// No description provided for @settingsBurnMonthsUnit.
+  ///
+  /// In ru, this message translates to:
+  /// **'мес'**
+  String get settingsBurnMonthsUnit;
+
   /// No description provided for @langNameHy.
   ///
   /// In ru, this message translates to:

@@ -696,6 +696,7 @@
   "settingsBurnLabel": "Сгорание",
   "settingsBurnValueFormat": "Без визитов {months} мес",
   "@settingsBurnValueFormat": { "placeholders": { "months": {} } },
+  "settingsBurnMonthsUnit": "мес",
 
   "langNameHy": "Հայerեн",
   "langNameEn": "English",

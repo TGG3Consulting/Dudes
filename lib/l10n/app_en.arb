@@ -696,6 +696,7 @@
   "settingsBurnLabel": "Expiry",
   "settingsBurnValueFormat": "No visits for {months} mo",
   "@settingsBurnValueFormat": { "placeholders": { "months": {} } },
+  "settingsBurnMonthsUnit": "mo",
 
   "langNameHy": "Armenian",
   "langNameEn": "English",
