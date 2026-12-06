@@ -1,0 +1,53 @@
+definitions:
+  environment:
+    ios_toolchain: &ios_toolchain
+      flutter: 3.47.0
+      xcode: "26.0"
+      cocoapods: default
+  scripts:
+    - &get_flutter_packages
+      name: Get Flutter packages
+      script: flutter pub get
+
+workflows:
+  ios-unsigned:
+    name: Dudes iOS - unsigned build check
+    instance_type: mac_mini_m2
+    max_build_duration: 45
+    environment:
+      <<: *ios_toolchain
+    scripts:
+      - *get_flutter_packages
+      - name: Compile iOS release without signing
+        script: flutter build ios --release --no-codesign
+    artifacts:
+      - /tmp/xcodebuild_logs/*.log
+
+  ios-testflight:
+    name: Dudes iOS - TestFlight
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    integrations:
+      app_store_connect: Dudes App Store Connect
+    environment:
+      <<: *ios_toolchain
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.dudesbarber.dudesBarber
+    scripts:
+      - *get_flutter_packages
+      - name: Apply Apple signing profiles
+        script: xcode-project use-profiles
+      - name: Build signed IPA
+        script: |
+          set -eu
+          flutter build ipa --release \
+            --build-number="$PROJECT_BUILD_NUMBER" \
+            --export-options-plist="$HOME/export_options.plist"
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_app_store: false
