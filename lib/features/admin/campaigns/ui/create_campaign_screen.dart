@@ -613,7 +613,11 @@ class _CreateCampaignScreenState extends ConsumerState<CreateCampaignScreen> {
                   SizedBox(
                     width: double.infinity,
                     child: ElevatedButton(
-                      onPressed: (_sending || _saving) ? null : _confirmAndSend,
+                      onPressed: _sending ||
+                              _saving ||
+                              (_audience?.pushRecipients ?? 0) == 0
+                          ? null
+                          : _confirmAndSend,
                       child: _sending
                           ? SizedBox(
                               height: 18,

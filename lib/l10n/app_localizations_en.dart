@@ -816,10 +816,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notifBookingSubtitle => 'Reminders before visits';
 
   @override
-  String get notifPromoTitle => 'Promotions';
+  String get notifPromoTitle => 'Promotional notifications';
 
   @override
-  String get notifPromoSubtitle => 'No more than twice a month';
+  String get notifPromoSubtitle => 'Offers and promotions from Dude’s Barber';
 
   @override
   String get notifOrdersTitle => 'Orders';
@@ -2365,7 +2365,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get campaignPromoOptInHint =>
-      'No matching clients have enabled promotional notifications in their profile.';
+      'Customers can turn on Promotional notifications in Profile → Settings → Notifications.';
 
   @override
   String get campaignAudienceUnavailable =>

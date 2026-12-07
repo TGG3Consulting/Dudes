@@ -291,8 +291,8 @@
   "notificationsSectionHeader": "УВЕДОМЛЕНИЯ",
   "notifBookingTitle": "О записи",
   "notifBookingSubtitle": "Напоминания до визита",
-  "notifPromoTitle": "Акции",
-  "notifPromoSubtitle": "Не чаще двух раз в месяц",
+  "notifPromoTitle": "Рекламные уведомления",
+  "notifPromoSubtitle": "Акции и предложения от Dude’s Barber",
   "notifOrdersTitle": "Заказы",
   "notifOrdersSubtitle": "Смена статуса",
   "notifBonusTitle": "Бонусы",
@@ -850,7 +850,7 @@
   "campaignPushAcceptedBatches": "Пакетов уведомлений принято OneSignal",
   "campaignMatchingClients": "Клиентов по фильтрам: {count}",
   "campaignPushAudience": "Получателей рассылки: {count}",
-  "campaignPromoOptInHint": "Среди этих клиентов пока никто не включил рекламные уведомления в профиле.",
+  "campaignPromoOptInHint": "Клиенты могут включить «Рекламные уведомления» в разделе «Профиль» → «Настройки» → «Уведомления».",
   "campaignAudienceUnavailable": "Не удалось загрузить аудиторию рассылки.",
   "@campaignMatchingClients": {
     "placeholders": {

@@ -93,6 +93,62 @@ class SettingsScreen extends ConsumerWidget {
           vertical: AppSpace.space4,
         ),
         children: [
+          // Notifications section
+          Text(
+            context.l10n.notificationsSectionHeader,
+            style: AppText.caption.copyWith(color: context.c.inkMuted),
+          ),
+          const SizedBox(height: AppSpace.space3),
+          Container(
+            decoration: BoxDecoration(
+              color: context.c.bgRaised,
+              borderRadius: BorderRadius.circular(AppRadius.radiusMd),
+              border: Border.all(color: context.c.line),
+            ),
+            child: Column(
+              children: [
+                _ToggleRow(
+                  title: context.l10n.notifBookingTitle,
+                  subtitle: context.l10n.notifBookingSubtitle,
+                  value: notifBooking,
+                  onChanged: (v) => _saveProfilePreferences(context, ref, {
+                    'notif_booking': v,
+                    'preferred_language': lang,
+                  }),
+                  isLast: false,
+                ),
+                _ToggleRow(
+                  title: context.l10n.notifPromoTitle,
+                  subtitle: context.l10n.notifPromoSubtitle,
+                  value: notifPromo,
+                  onChanged: (v) => _saveProfilePreferences(context, ref, {
+                    'notif_promo': v,
+                    'preferred_language': lang,
+                  }),
+                  isLast: false,
+                ),
+                _ToggleRow(
+                  title: context.l10n.notifOrdersTitle,
+                  subtitle: context.l10n.notifOrdersSubtitle,
+                  value: notifOrders,
+                  onChanged: (v) =>
+                      ref.read(_notifOrdersProvider.notifier).set(v),
+                  isLast: false,
+                ),
+                _ToggleRow(
+                  title: context.l10n.notifBonusTitle,
+                  subtitle: context.l10n.notifBonusSubtitle,
+                  value: notifBonus,
+                  onChanged: (v) =>
+                      ref.read(_notifBonusProvider.notifier).set(v),
+                  isLast: true,
+                ),
+              ],
+            ),
+          ),
+
+          const SizedBox(height: AppSpace.space4),
+
           // Language section
           Text(
             context.l10n.languageSectionHeader,
@@ -177,62 +233,6 @@ class SettingsScreen extends ConsumerWidget {
           ),
 
           const SizedBox(height: AppSpace.space5),
-
-          // Notifications section
-          Text(
-            context.l10n.notificationsSectionHeader,
-            style: AppText.caption.copyWith(color: context.c.inkMuted),
-          ),
-          const SizedBox(height: AppSpace.space3),
-          Container(
-            decoration: BoxDecoration(
-              color: context.c.bgRaised,
-              borderRadius: BorderRadius.circular(AppRadius.radiusMd),
-              border: Border.all(color: context.c.line),
-            ),
-            child: Column(
-              children: [
-                _ToggleRow(
-                  title: context.l10n.notifBookingTitle,
-                  subtitle: context.l10n.notifBookingSubtitle,
-                  value: notifBooking,
-                  onChanged: (v) => _saveProfilePreferences(context, ref, {
-                    'notif_booking': v,
-                    'preferred_language': lang,
-                  }),
-                  isLast: false,
-                ),
-                _ToggleRow(
-                  title: context.l10n.notifPromoTitle,
-                  subtitle: context.l10n.notifPromoSubtitle,
-                  value: notifPromo,
-                  onChanged: (v) => _saveProfilePreferences(context, ref, {
-                    'notif_promo': v,
-                    'preferred_language': lang,
-                  }),
-                  isLast: false,
-                ),
-                _ToggleRow(
-                  title: context.l10n.notifOrdersTitle,
-                  subtitle: context.l10n.notifOrdersSubtitle,
-                  value: notifOrders,
-                  onChanged: (v) =>
-                      ref.read(_notifOrdersProvider.notifier).set(v),
-                  isLast: false,
-                ),
-                _ToggleRow(
-                  title: context.l10n.notifBonusTitle,
-                  subtitle: context.l10n.notifBonusSubtitle,
-                  value: notifBonus,
-                  onChanged: (v) =>
-                      ref.read(_notifBonusProvider.notifier).set(v),
-                  isLast: true,
-                ),
-              ],
-            ),
-          ),
-
-          const SizedBox(height: AppSpace.space4),
 
           // Legal links
           Container(

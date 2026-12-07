@@ -1633,13 +1633,13 @@ abstract class AppLocalizations {
   /// No description provided for @notifPromoTitle.
   ///
   /// In ru, this message translates to:
-  /// **'Акции'**
+  /// **'Рекламные уведомления'**
   String get notifPromoTitle;
 
   /// No description provided for @notifPromoSubtitle.
   ///
   /// In ru, this message translates to:
-  /// **'Не чаще двух раз в месяц'**
+  /// **'Акции и предложения от Dude’s Barber'**
   String get notifPromoSubtitle;
 
   /// No description provided for @notifOrdersTitle.
@@ -4471,7 +4471,7 @@ abstract class AppLocalizations {
   /// No description provided for @campaignPromoOptInHint.
   ///
   /// In ru, this message translates to:
-  /// **'Среди этих клиентов пока никто не включил рекламные уведомления в профиле.'**
+  /// **'Клиенты могут включить «Рекламные уведомления» в разделе «Профиль» → «Настройки» → «Уведомления».'**
   String get campaignPromoOptInHint;
 
   /// No description provided for @campaignAudienceUnavailable.

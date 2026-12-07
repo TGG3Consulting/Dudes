@@ -812,10 +812,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get notifBookingSubtitle => 'Напоминания до визита';
 
   @override
-  String get notifPromoTitle => 'Акции';
+  String get notifPromoTitle => 'Рекламные уведомления';
 
   @override
-  String get notifPromoSubtitle => 'Не чаще двух раз в месяц';
+  String get notifPromoSubtitle => 'Акции и предложения от Dude’s Barber';
 
   @override
   String get notifOrdersTitle => 'Заказы';
@@ -2361,7 +2361,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get campaignPromoOptInHint =>
-      'Среди этих клиентов пока никто не включил рекламные уведомления в профиле.';
+      'Клиенты могут включить «Рекламные уведомления» в разделе «Профиль» → «Настройки» → «Уведомления».';
 
   @override
   String get campaignAudienceUnavailable =>

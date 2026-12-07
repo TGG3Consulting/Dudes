@@ -291,8 +291,8 @@
   "notificationsSectionHeader": "NOTIFICATIONS",
   "notifBookingTitle": "Bookings",
   "notifBookingSubtitle": "Reminders before visits",
-  "notifPromoTitle": "Promotions",
-  "notifPromoSubtitle": "No more than twice a month",
+  "notifPromoTitle": "Promotional notifications",
+  "notifPromoSubtitle": "Offers and promotions from Dude’s Barber",
   "notifOrdersTitle": "Orders",
   "notifOrdersSubtitle": "Status updates",
   "notifBonusTitle": "Bonuses",
@@ -864,6 +864,6 @@
       }
     }
   },
-  "campaignPromoOptInHint": "No matching clients have enabled promotional notifications in their profile.",
+  "campaignPromoOptInHint": "Customers can turn on Promotional notifications in Profile → Settings → Notifications.",
   "campaignAudienceUnavailable": "Could not load the campaign audience."
 }

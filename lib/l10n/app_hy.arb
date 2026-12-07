@@ -291,8 +291,8 @@
   "notificationsSectionHeader": "ԾԱՆՈՒՑՈՒՄՆԵՐ",
   "notifBookingTitle": "Ամրագրման մասին",
   "notifBookingSubtitle": "Հիշեցումներ այցից առաջ",
-  "notifPromoTitle": "Ակցիաներ",
-  "notifPromoSubtitle": "Ամիսը երկու անգամից ոչ հաճախ",
+  "notifPromoTitle": "Գովազդային ծանուցումներ",
+  "notifPromoSubtitle": "Dude’s Barber-ի ակցիաներն ու առաջարկները",
   "notifOrdersTitle": "Պատվերներ",
   "notifOrdersSubtitle": "Կարգավիճակի փոփոխություն",
   "notifBonusTitle": "Բոնուսներ",
@@ -850,7 +850,7 @@
   "campaignPushAcceptedBatches": "OneSignal-ի ընդունած խմբաքանակներ",
   "campaignMatchingClients": "Զտիչներին համապատասխանող հաճախորդներ՝ {count}",
   "campaignPushAudience": "Արշավի ստացողներ՝ {count}",
-  "campaignPromoOptInHint": "Այս հաճախորդներից ոչ ոք դեռ չի միացրել գովազդային ծանուցումները իր պրոֆիլում։",
+  "campaignPromoOptInHint": "Հաճախորդները կարող են միացնել «Գովազդային ծանուցումները» «Պրոֆիլ» → «Կարգավորումներ» → «Ծանուցումներ» բաժնում։",
   "campaignAudienceUnavailable": "Չհաջողվեց բեռնել արշավի լսարանը։",
   "@campaignMatchingClients": {
     "placeholders": {

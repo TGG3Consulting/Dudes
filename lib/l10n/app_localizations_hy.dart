@@ -812,10 +812,10 @@ class AppLocalizationsHy extends AppLocalizations {
   String get notifBookingSubtitle => 'Հիշեցումներ այցից առաջ';
 
   @override
-  String get notifPromoTitle => 'Ակցիաներ';
+  String get notifPromoTitle => 'Գովազդային ծանուցումներ';
 
   @override
-  String get notifPromoSubtitle => 'Ամիսը երկու անգամից ոչ հաճախ';
+  String get notifPromoSubtitle => 'Dude’s Barber-ի ակցիաներն ու առաջարկները';
 
   @override
   String get notifOrdersTitle => 'Պատվերներ';
@@ -2363,7 +2363,7 @@ class AppLocalizationsHy extends AppLocalizations {
 
   @override
   String get campaignPromoOptInHint =>
-      'Այս հաճախորդներից ոչ ոք դեռ չի միացրել գովազդային ծանուցումները իր պրոֆիլում։';
+      'Հաճախորդները կարող են միացնել «Գովազդային ծանուցումները» «Պրոֆիլ» → «Կարգավորումներ» → «Ծանուցումներ» բաժնում։';
 
   @override
   String get campaignAudienceUnavailable => 'Չհաջողվեց բեռնել արշավի լսարանը։';
