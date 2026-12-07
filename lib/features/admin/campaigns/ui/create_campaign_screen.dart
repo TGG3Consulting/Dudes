@@ -42,8 +42,8 @@ class _CreateCampaignScreenState extends ConsumerState<CreateCampaignScreen> {
   bool _sending = false;
 
   // ── Recipients preview (debounced) ──────────────────────────────────────────
-  int? _recipientCount;
-  bool _countLoading = false;
+  CampaignAudience? _audience;
+  bool _countLoading = true;
   Timer? _debounce;
   int _countRequest = 0;
 
@@ -69,7 +69,7 @@ class _CreateCampaignScreenState extends ConsumerState<CreateCampaignScreen> {
   void _scheduleCountRefresh() {
     _debounce?.cancel();
     _countRequest++;
-    _recipientCount = null;
+    _audience = null;
     _debounce = Timer(const Duration(milliseconds: 600), _refreshCount);
   }
 
@@ -78,7 +78,7 @@ class _CreateCampaignScreenState extends ConsumerState<CreateCampaignScreen> {
     final request = ++_countRequest;
     setState(() => _countLoading = true);
     try {
-      final count = await getRecipientCount(
+      final audience = await getCampaignAudience(
         filterLanguage: _filterLanguage,
         filterMinVisits: int.tryParse(_minVisitsCtrl.text) ?? 0,
         filterMaxVisits: int.tryParse(_maxVisitsCtrl.text),
@@ -87,18 +87,54 @@ class _CreateCampaignScreenState extends ConsumerState<CreateCampaignScreen> {
       );
       if (mounted && request == _countRequest) {
         setState(() {
-          _recipientCount = count;
+          _audience = audience;
           _countLoading = false;
         });
       }
     } catch (_) {
       if (mounted && request == _countRequest) {
         setState(() {
-          _recipientCount = null;
+          _audience = null;
           _countLoading = false;
         });
       }
     }
+  }
+
+  Widget _buildAudiencePreview(BuildContext context) {
+    final l10n = context.l10n;
+    final audience = _audience;
+    return Container(
+      padding: const EdgeInsets.all(AppSpace.space4),
+      decoration: BoxDecoration(
+        color: context.c.accentWash,
+        borderRadius: BorderRadius.circular(AppRadius.radiusMd),
+        border: Border.all(color: context.c.accent),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (_countLoading)
+            const LinearProgressIndicator()
+          else if (audience == null) ...[
+            Text(l10n.campaignAudienceUnavailable),
+            TextButton(onPressed: _refreshCount, child: Text(l10n.retry)),
+          ] else ...[
+            Text(l10n.campaignMatchingClients(audience.matchingClients)),
+            const SizedBox(height: AppSpace.space2),
+            Text(
+              l10n.campaignPushAudience(audience.pushRecipients),
+              style: AppText.bodySm.copyWith(color: context.c.accent),
+            ),
+            if (audience.matchingClients > 0 &&
+                audience.pushRecipients == 0) ...[
+              const SizedBox(height: AppSpace.space2),
+              Text(l10n.campaignPromoOptInHint),
+            ],
+          ],
+        ],
+      ),
+    );
   }
 
   void _setLanguage(String lang) {
@@ -176,7 +212,7 @@ class _CreateCampaignScreenState extends ConsumerState<CreateCampaignScreen> {
 
     await _refreshCount();
     if (!mounted) return;
-    final count = _recipientCount;
+    final count = _audience?.pushRecipients;
     if (count == null) {
       ScaffoldMessenger.of(
         context,
@@ -535,52 +571,7 @@ class _CreateCampaignScreenState extends ConsumerState<CreateCampaignScreen> {
                 _numberField(controller: _minBonusCtrl, readOnly: _isReadOnly),
                 const SizedBox(height: AppSpace.space4),
 
-                // Recipients preview
-                Container(
-                  padding: const EdgeInsets.all(AppSpace.space4),
-                  decoration: BoxDecoration(
-                    color: context.c.accentWash,
-                    borderRadius: BorderRadius.circular(AppRadius.radiusMd),
-                    border: Border.all(color: context.c.accent),
-                  ),
-                  child: Row(
-                    children: [
-                      Icon(
-                        Icons.people_outline,
-                        size: 20,
-                        color: context.c.accent,
-                      ),
-                      const SizedBox(width: AppSpace.space3),
-                      Expanded(
-                        child: Text(
-                          context.l10n.campaignAudienceLabel,
-                          style: AppText.bodySm.copyWith(
-                            color: context.c.accent,
-                          ),
-                        ),
-                      ),
-                      if (_countLoading)
-                        SizedBox(
-                          width: 16,
-                          height: 16,
-                          child: CircularProgressIndicator(
-                            color: context.c.accent,
-                          ),
-                        )
-                      else
-                        Text(
-                          _recipientCount != null
-                              ? context.l10n.campaignRecipientsPreview(
-                                  _recipientCount!,
-                                )
-                              : '—',
-                          style: AppText.amountMd.copyWith(
-                            color: context.c.accent,
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
+                if (_loaded?.isSent != true) _buildAudiencePreview(context),
 
                 // Delete button for draft/failed
                 if (!_isNew && !_isReadOnly && _loaded != null) ...[

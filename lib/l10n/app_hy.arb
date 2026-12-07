@@ -847,5 +847,23 @@
   "campaignNoRecipients": "Այս զտիչներին համապատասխանող ստացողներ չկան։",
   "campaignStatsHeading": "Արշավի արդյունքներ",
   "campaignStatsUnavailable": "Առաքման տվյալները հասանելի չեն",
-  "campaignPushAcceptedBatches": "OneSignal-ի ընդունած խմբաքանակներ"
+  "campaignPushAcceptedBatches": "OneSignal-ի ընդունած խմբաքանակներ",
+  "campaignMatchingClients": "Զտիչներին համապատասխանող հաճախորդներ՝ {count}",
+  "campaignPushAudience": "Արշավի ստացողներ՝ {count}",
+  "campaignPromoOptInHint": "Այս հաճախորդներից ոչ ոք դեռ չի միացրել գովազդային ծանուցումները իր պրոֆիլում։",
+  "campaignAudienceUnavailable": "Չհաջողվեց բեռնել արշավի լսարանը։",
+  "@campaignMatchingClients": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@campaignPushAudience": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

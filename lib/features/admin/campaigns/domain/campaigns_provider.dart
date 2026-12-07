@@ -83,17 +83,17 @@ Future<void> deleteCampaign(String campaignId) async {
       .single();
 }
 
-/// Count profiles that match the given audience filters.
-/// Used for live "recipient preview" in the form.
-Future<int> getRecipientCount({
+typedef CampaignAudience = ({int matchingClients, int pushRecipients});
+
+Future<CampaignAudience> getCampaignAudience({
   required String filterLanguage,
   required int filterMinVisits,
   int? filterMaxVisits,
   required int filterMinBonus,
   List<String>? filterUserIds,
 }) async {
-  return await Supabase.instance.client.rpc(
-    'count_dudes_campaign_recipients',
+  final data = await Supabase.instance.client.rpc(
+    'get_dudes_campaign_audience',
     params: {
       'p_language': filterLanguage,
       'p_min_visits': filterMinVisits,
@@ -101,5 +101,9 @@ Future<int> getRecipientCount({
       'p_min_bonus': filterMinBonus,
       'p_user_ids': filterUserIds,
     },
-  ) as int;
+  ) as Map<String, dynamic>;
+  return (
+    matchingClients: data['matching_clients'] as int,
+    pushRecipients: data['push_recipients'] as int,
+  );
 }

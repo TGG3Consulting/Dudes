@@ -14,8 +14,7 @@ class ReminderFormScreen extends ConsumerStatefulWidget {
   const ReminderFormScreen({super.key, this.reminderId});
 
   @override
-  ConsumerState<ReminderFormScreen> createState() =>
-      _ReminderFormScreenState();
+  ConsumerState<ReminderFormScreen> createState() => _ReminderFormScreenState();
 }
 
 class _ReminderFormScreenState extends ConsumerState<ReminderFormScreen> {
@@ -33,7 +32,13 @@ class _ReminderFormScreenState extends ConsumerState<ReminderFormScreen> {
   bool _isDeleting = false;
 
   static const _masterToken = '{мастер}';
-  static const _tokens = ['{имя}', '{мастер}', '{время}', '{услуга}', '{салон}'];
+  static const _tokens = [
+    '{имя}',
+    '{мастер}',
+    '{время}',
+    '{услуга}',
+    '{салон}'
+  ];
 
   static const _langCodes = ['hy', 'ru', 'en'];
 
@@ -75,8 +80,7 @@ class _ReminderFormScreenState extends ConsumerState<ReminderFormScreen> {
 
   // ── Offset helpers ────────────────────────────────────────────────────────
 
-  int get _totalOffsetMinutes =>
-      _days * 24 * 60 + _hours * 60 + _minutes;
+  int get _totalOffsetMinutes => _days * 24 * 60 + _hours * 60 + _minutes;
 
   String _buildOffsetLabel(BuildContext context) {
     final parts = <String>[];
@@ -112,11 +116,11 @@ class _ReminderFormScreenState extends ConsumerState<ReminderFormScreen> {
         );
         context.popOrGo('/admin/reminders');
       }
-    } catch (e) {
+    } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('${context.l10n.errorGeneric}: $e'),
+            content: Text(context.l10n.requestFailed),
             behavior: SnackBarBehavior.floating,
             backgroundColor: context.c.error,
           ),
@@ -166,11 +170,11 @@ class _ReminderFormScreenState extends ConsumerState<ReminderFormScreen> {
         );
         context.popOrGo('/admin/reminders');
       }
-    } catch (e) {
+    } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('${context.l10n.errorGeneric}: $e'),
+            content: Text(context.l10n.requestFailed),
             behavior: SnackBarBehavior.floating,
             backgroundColor: context.c.error,
           ),
@@ -198,11 +202,15 @@ class _ReminderFormScreenState extends ConsumerState<ReminderFormScreen> {
       });
     }
 
-    final langs = [context.l10n.langTabHay, context.l10n.langTabRus, context.l10n.langTabEng];
+    final langs = [
+      context.l10n.langTabHay,
+      context.l10n.langTabRus,
+      context.l10n.langTabEng
+    ];
 
     final adminBadge = Container(
-      padding: const EdgeInsets.symmetric(
-          horizontal: AppSpace.space2, vertical: 2),
+      padding:
+          const EdgeInsets.symmetric(horizontal: AppSpace.space2, vertical: 2),
       decoration: BoxDecoration(
         color: context.c.accentWash,
         borderRadius: BorderRadius.circular(AppRadius.radiusPill),
@@ -233,8 +241,7 @@ class _ReminderFormScreenState extends ConsumerState<ReminderFormScreen> {
                   horizontal: AppSpace.space5, vertical: AppSpace.space4),
               children: [
                 Text(context.l10n.offsetBeforeBookingLabel,
-                    style: AppText.caption
-                        .copyWith(color: context.c.inkMuted)),
+                    style: AppText.caption.copyWith(color: context.c.inkMuted)),
                 const SizedBox(height: AppSpace.space3),
 
                 // Offset row
@@ -309,9 +316,8 @@ class _ReminderFormScreenState extends ConsumerState<ReminderFormScreen> {
                             padding: const EdgeInsets.symmetric(
                                 vertical: AppSpace.space2),
                             decoration: BoxDecoration(
-                              color: isOn
-                                  ? context.c.bgBase
-                                  : context.c.bgRaised,
+                              color:
+                                  isOn ? context.c.bgBase : context.c.bgRaised,
                               borderRadius:
                                   BorderRadius.circular(AppRadius.radiusSm),
                               border: isOn
@@ -412,42 +418,41 @@ class _ReminderFormScreenState extends ConsumerState<ReminderFormScreen> {
                 Wrap(
                   spacing: AppSpace.space2,
                   runSpacing: AppSpace.space2,
-                  children: _tokens.map((t) => GestureDetector(
-                        onTap: () {
-                          final sel = _bodyCtrl.selection;
-                          final text = _bodyCtrl.text;
-                          final safeStart =
-                              sel.start.clamp(0, text.length);
-                          final safeEnd =
-                              sel.end.clamp(0, text.length);
-                          final newText =
-                              text.replaceRange(safeStart, safeEnd, t);
-                          _bodyCtrl.text = newText;
-                          _bodyCtrl.selection = TextSelection.collapsed(
-                              offset: safeStart + t.length);
-                          setState(() {});
-                        },
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: AppSpace.space2, vertical: 1),
-                          decoration: BoxDecoration(
-                            color: context.c.bgRaised,
-                            borderRadius:
-                                BorderRadius.circular(AppRadius.radiusPill),
-                            border: Border.all(color: context.c.line),
-                          ),
-                          child: Text(t,
-                              style: AppText.caption
-                                  .copyWith(color: context.c.inkMuted)),
-                        ),
-                      )).toList(),
+                  children: _tokens
+                      .map((t) => GestureDetector(
+                            onTap: () {
+                              final sel = _bodyCtrl.selection;
+                              final text = _bodyCtrl.text;
+                              final safeStart = sel.start.clamp(0, text.length);
+                              final safeEnd = sel.end.clamp(0, text.length);
+                              final newText =
+                                  text.replaceRange(safeStart, safeEnd, t);
+                              _bodyCtrl.text = newText;
+                              _bodyCtrl.selection = TextSelection.collapsed(
+                                  offset: safeStart + t.length);
+                              setState(() {});
+                            },
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: AppSpace.space2, vertical: 1),
+                              decoration: BoxDecoration(
+                                color: context.c.bgRaised,
+                                borderRadius:
+                                    BorderRadius.circular(AppRadius.radiusPill),
+                                border: Border.all(color: context.c.line),
+                              ),
+                              child: Text(t,
+                                  style: AppText.caption
+                                      .copyWith(color: context.c.inkMuted)),
+                            ),
+                          ))
+                      .toList(),
                 ),
                 const SizedBox(height: AppSpace.space4),
 
                 // Preview card
                 Text(context.l10n.reminderPreviewLabel,
-                    style: AppText.caption
-                        .copyWith(color: context.c.inkMuted)),
+                    style: AppText.caption.copyWith(color: context.c.inkMuted)),
                 const SizedBox(height: AppSpace.space2),
                 Container(
                   padding: const EdgeInsets.all(AppSpace.space4),
@@ -464,11 +469,9 @@ class _ReminderFormScreenState extends ConsumerState<ReminderFormScreen> {
                               .copyWith(color: context.c.inkMuted)),
                       const SizedBox(height: AppSpace.space1),
                       Text(_titleCtrl.text,
-                          style: AppText.bodySm
-                              .copyWith(color: context.c.ink)),
+                          style: AppText.bodySm.copyWith(color: context.c.ink)),
                       Text(
-                          _bodyCtrl.text.replaceAll(
-                              _masterToken,
+                          _bodyCtrl.text.replaceAll(_masterToken,
                               context.l10n.reminderPreviewBarberSample),
                           style: AppText.caption
                               .copyWith(color: context.c.inkMuted)),
@@ -494,8 +497,7 @@ class _ReminderFormScreenState extends ConsumerState<ReminderFormScreen> {
                             Text(context.l10n.reminderActiveLabel,
                                 style: AppText.bodySm
                                     .copyWith(color: context.c.ink)),
-                            Text(
-                                context.l10n.reminderActiveSubLabel,
+                            Text(context.l10n.reminderActiveSubLabel,
                                 style: AppText.caption
                                     .copyWith(color: context.c.inkMuted)),
                           ],
@@ -559,8 +561,8 @@ class _ReminderFormScreenState extends ConsumerState<ReminderFormScreen> {
                           : Icon(Icons.delete_outline,
                               size: 16, color: context.c.error),
                       label: Text(context.l10n.deleteReminderButton,
-                          style: AppText.bodySm
-                              .copyWith(color: context.c.error)),
+                          style:
+                              AppText.bodySm.copyWith(color: context.c.error)),
                     ),
                   ),
                 ],

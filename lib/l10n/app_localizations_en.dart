@@ -2352,4 +2352,22 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get campaignPushAcceptedBatches =>
       'Push batches accepted by OneSignal';
+
+  @override
+  String campaignMatchingClients(int count) {
+    return 'Clients matching the filters: $count';
+  }
+
+  @override
+  String campaignPushAudience(int count) {
+    return 'Eligible for the campaign: $count';
+  }
+
+  @override
+  String get campaignPromoOptInHint =>
+      'No matching clients have enabled promotional notifications in their profile.';
+
+  @override
+  String get campaignAudienceUnavailable =>
+      'Could not load the campaign audience.';
 }

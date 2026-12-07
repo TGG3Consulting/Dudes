@@ -26,8 +26,8 @@ class ReminderSettingsScreen extends ConsumerWidget {
     final reminderAsync = ref.watch(reminderConfigsProvider);
 
     final adminBadge = Container(
-      padding: const EdgeInsets.symmetric(
-          horizontal: AppSpace.space2, vertical: 2),
+      padding:
+          const EdgeInsets.symmetric(horizontal: AppSpace.space2, vertical: 2),
       decoration: BoxDecoration(
         color: context.c.accentWash,
         borderRadius: BorderRadius.circular(AppRadius.radiusPill),
@@ -55,17 +55,18 @@ class ReminderSettingsScreen extends ConsumerWidget {
           Expanded(
             child: reminderAsync.when(
               loading: () => const Center(child: CircularProgressIndicator()),
-              error: (e, _) => Center(
+              error: (_, __) => Center(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text('${context.l10n.errorGeneric}: $e',
+                    Text(context.l10n.requestFailed,
+                        textAlign: TextAlign.center,
                         style: AppText.caption
                             .copyWith(color: context.c.inkMuted)),
                     const SizedBox(height: AppSpace.space3),
                     TextButton(
                       onPressed: () => ref.invalidate(reminderConfigsProvider),
-                      child: const Text('Retry'),
+                      child: Text(context.l10n.retry),
                     ),
                   ],
                 ),
@@ -76,36 +77,30 @@ class ReminderSettingsScreen extends ConsumerWidget {
                 children: [
                   Text(
                     context.l10n.remindersDescriptionNote,
-                    style:
-                        AppText.caption.copyWith(color: context.c.inkMuted),
+                    style: AppText.caption.copyWith(color: context.c.inkMuted),
                   ),
                   const SizedBox(height: AppSpace.space3),
-
                   if (reminders.isEmpty) ...[
                     const SizedBox(height: AppSpace.space4),
                     Center(
                       child: Text(
                         context.l10n.addReminderButton,
-                        style: AppText.caption
-                            .copyWith(color: context.c.inkFaint),
+                        style:
+                            AppText.caption.copyWith(color: context.c.inkFaint),
                       ),
                     ),
                     const SizedBox(height: AppSpace.space4),
                   ],
-
                   ...reminders.map((r) => Padding(
-                        padding:
-                            const EdgeInsets.only(bottom: AppSpace.space3),
+                        padding: const EdgeInsets.only(bottom: AppSpace.space3),
                         child: GestureDetector(
-                          onTap: () => context
-                              .push('/admin/reminders/${r.id}'),
+                          onTap: () => context.push('/admin/reminders/${r.id}'),
                           child: Container(
-                            padding:
-                                const EdgeInsets.all(AppSpace.space4),
+                            padding: const EdgeInsets.all(AppSpace.space4),
                             decoration: BoxDecoration(
                               color: context.c.bgRaised,
-                              borderRadius: BorderRadius.circular(
-                                  AppRadius.radiusMd),
+                              borderRadius:
+                                  BorderRadius.circular(AppRadius.radiusMd),
                               border: Border.all(color: context.c.line),
                             ),
                             child: Row(
@@ -119,18 +114,18 @@ class ReminderSettingsScreen extends ConsumerWidget {
                                         children: [
                                           Text(
                                             _offsetLabel(context, r),
-                                            style: AppText.bodySm.copyWith(
-                                                color: context.c.ink),
+                                            style: AppText.bodySm
+                                                .copyWith(color: context.c.ink),
                                           ),
                                           if (!r.isActive) ...[
                                             const SizedBox(
                                                 width: AppSpace.space2),
                                             Container(
-                                              padding: const EdgeInsets
-                                                  .symmetric(
-                                                  horizontal:
-                                                      AppSpace.space2,
-                                                  vertical: 1),
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                      horizontal:
+                                                          AppSpace.space2,
+                                                      vertical: 1),
                                               decoration: BoxDecoration(
                                                 color: context.c.bgBase,
                                                 borderRadius:
@@ -140,12 +135,10 @@ class ReminderSettingsScreen extends ConsumerWidget {
                                                     color: context.c.line),
                                               ),
                                               child: Text(
-                                                context.l10n
-                                                    .reminderDisabledBadge,
-                                                style: AppText.caption
-                                                    .copyWith(
-                                                        color: context
-                                                            .c.inkMuted),
+                                                context
+                                                    .l10n.reminderDisabledBadge,
+                                                style: AppText.caption.copyWith(
+                                                    color: context.c.inkMuted),
                                               ),
                                             ),
                                           ],
@@ -159,8 +152,8 @@ class ReminderSettingsScreen extends ConsumerWidget {
                                       Text(
                                         r.isActive
                                             ? context.l10n.reminderActiveLabel
-                                            : context.l10n
-                                                .reminderDisabledBadge,
+                                            : context
+                                                .l10n.reminderDisabledBadge,
                                         style: AppText.caption.copyWith(
                                           color: r.isActive
                                               ? context.c.accent
@@ -177,13 +170,11 @@ class ReminderSettingsScreen extends ConsumerWidget {
                           ),
                         ),
                       )),
-
                   Container(
                     padding: const EdgeInsets.all(AppSpace.space4),
                     decoration: BoxDecoration(
                       color: context.c.bgRaised,
-                      borderRadius:
-                          BorderRadius.circular(AppRadius.radiusMd),
+                      borderRadius: BorderRadius.circular(AppRadius.radiusMd),
                       border: Border.all(color: context.c.line),
                     ),
                     child: Row(
@@ -220,7 +211,9 @@ class ReminderSettingsScreen extends ConsumerWidget {
             child: SizedBox(
               width: double.infinity,
               child: ElevatedButton.icon(
-                onPressed: () => context.push('/admin/reminders/new'),
+                onPressed: reminderAsync.hasValue && !reminderAsync.hasError
+                    ? () => context.push('/admin/reminders/new')
+                    : null,
                 icon: const Icon(Icons.add),
                 label: Text(context.l10n.addReminderButton),
               ),

@@ -2350,4 +2350,21 @@ class AppLocalizationsHy extends AppLocalizations {
 
   @override
   String get campaignPushAcceptedBatches => 'OneSignal-ի ընդունած խմբաքանակներ';
+
+  @override
+  String campaignMatchingClients(int count) {
+    return 'Զտիչներին համապատասխանող հաճախորդներ՝ $count';
+  }
+
+  @override
+  String campaignPushAudience(int count) {
+    return 'Արշավի ստացողներ՝ $count';
+  }
+
+  @override
+  String get campaignPromoOptInHint =>
+      'Այս հաճախորդներից ոչ ոք դեռ չի միացրել գովազդային ծանուցումները իր պրոֆիլում։';
+
+  @override
+  String get campaignAudienceUnavailable => 'Չհաջողվեց բեռնել արշավի լսարանը։';
 }

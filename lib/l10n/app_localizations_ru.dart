@@ -2348,4 +2348,22 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get campaignPushAcceptedBatches =>
       'Пакетов уведомлений принято OneSignal';
+
+  @override
+  String campaignMatchingClients(int count) {
+    return 'Клиентов по фильтрам: $count';
+  }
+
+  @override
+  String campaignPushAudience(int count) {
+    return 'Получателей рассылки: $count';
+  }
+
+  @override
+  String get campaignPromoOptInHint =>
+      'Среди этих клиентов пока никто не включил рекламные уведомления в профиле.';
+
+  @override
+  String get campaignAudienceUnavailable =>
+      'Не удалось загрузить аудиторию рассылки.';
 }

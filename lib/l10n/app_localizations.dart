@@ -4455,6 +4455,30 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Пакетов уведомлений принято OneSignal'**
   String get campaignPushAcceptedBatches;
+
+  /// No description provided for @campaignMatchingClients.
+  ///
+  /// In ru, this message translates to:
+  /// **'Клиентов по фильтрам: {count}'**
+  String campaignMatchingClients(int count);
+
+  /// No description provided for @campaignPushAudience.
+  ///
+  /// In ru, this message translates to:
+  /// **'Получателей рассылки: {count}'**
+  String campaignPushAudience(int count);
+
+  /// No description provided for @campaignPromoOptInHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Среди этих клиентов пока никто не включил рекламные уведомления в профиле.'**
+  String get campaignPromoOptInHint;
+
+  /// No description provided for @campaignAudienceUnavailable.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не удалось загрузить аудиторию рассылки.'**
+  String get campaignAudienceUnavailable;
 }
 
 class _AppLocalizationsDelegate

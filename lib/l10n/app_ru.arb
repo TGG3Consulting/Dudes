@@ -847,5 +847,23 @@
   "campaignNoRecipients": "Нет получателей, подходящих под эти фильтры.",
   "campaignStatsHeading": "Результаты рассылки",
   "campaignStatsUnavailable": "Нет данных об отправке",
-  "campaignPushAcceptedBatches": "Пакетов уведомлений принято OneSignal"
+  "campaignPushAcceptedBatches": "Пакетов уведомлений принято OneSignal",
+  "campaignMatchingClients": "Клиентов по фильтрам: {count}",
+  "campaignPushAudience": "Получателей рассылки: {count}",
+  "campaignPromoOptInHint": "Среди этих клиентов пока никто не включил рекламные уведомления в профиле.",
+  "campaignAudienceUnavailable": "Не удалось загрузить аудиторию рассылки.",
+  "@campaignMatchingClients": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@campaignPushAudience": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

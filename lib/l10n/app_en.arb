@@ -847,5 +847,23 @@
   "campaignNoRecipients": "There are no recipients who match these filters.",
   "campaignStatsHeading": "Campaign results",
   "campaignStatsUnavailable": "Delivery figures unavailable",
-  "campaignPushAcceptedBatches": "Push batches accepted by OneSignal"
+  "campaignPushAcceptedBatches": "Push batches accepted by OneSignal",
+  "campaignMatchingClients": "Clients matching the filters: {count}",
+  "@campaignMatchingClients": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "campaignPushAudience": "Eligible for the campaign: {count}",
+  "@campaignPushAudience": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "campaignPromoOptInHint": "No matching clients have enabled promotional notifications in their profile.",
+  "campaignAudienceUnavailable": "Could not load the campaign audience."
 }
