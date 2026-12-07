@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../../core/providers/theme_provider.dart';
+import '../../../core/services/legal_documents.dart';
 import '../../auth/domain/auth_provider.dart';
 import '../../../core/locale/locale_provider.dart';
 import '../../../theme/app_colors.dart';
@@ -28,8 +29,6 @@ class _NotifNotifier extends StateNotifier<bool> {
   }
 }
 
-final _notifBookingProvider = StateNotifierProvider<_NotifNotifier, bool>(
-    (ref) => _NotifNotifier('notif_booking', true));
 final _notifOrdersProvider = StateNotifierProvider<_NotifNotifier, bool>(
     (ref) => _NotifNotifier('notif_orders', true));
 final _notifBonusProvider = StateNotifierProvider<_NotifNotifier, bool>(
@@ -38,7 +37,7 @@ final _notifBonusProvider = StateNotifierProvider<_NotifNotifier, bool>(
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
 
-  Future<void> _saveCampaignPreference(
+  Future<void> _saveProfilePreferences(
     BuildContext context,
     WidgetRef ref,
     Map<String, Object> data,
@@ -67,7 +66,7 @@ class SettingsScreen extends ConsumerWidget {
       BuildContext context, WidgetRef ref, String code) async {
     await ref.read(localeProvider.notifier).setLocale(code);
     if (context.mounted) {
-      await _saveCampaignPreference(context, ref, {'preferred_language': code});
+      await _saveProfilePreferences(context, ref, {'preferred_language': code});
     }
   }
 
@@ -76,8 +75,8 @@ class SettingsScreen extends ConsumerWidget {
     final lang = ref.watch(localeProvider).languageCode;
     final version = ref.watch(packageInfoProvider).valueOrNull;
     final themeMode = ref.watch(themeModeProvider);
-    final notifBooking = ref.watch(_notifBookingProvider);
     final profile = ref.watch(profileProvider).valueOrNull;
+    final notifBooking = profile?['notif_booking'] == true;
     final notifPromo = profile?['notif_promo'] == true;
     final notifOrders = ref.watch(_notifOrdersProvider);
     final notifBonus = ref.watch(_notifBonusProvider);
@@ -197,15 +196,17 @@ class SettingsScreen extends ConsumerWidget {
                   title: context.l10n.notifBookingTitle,
                   subtitle: context.l10n.notifBookingSubtitle,
                   value: notifBooking,
-                  onChanged: (v) =>
-                      ref.read(_notifBookingProvider.notifier).set(v),
+                  onChanged: (v) => _saveProfilePreferences(context, ref, {
+                    'notif_booking': v,
+                    'preferred_language': lang,
+                  }),
                   isLast: false,
                 ),
                 _ToggleRow(
                   title: context.l10n.notifPromoTitle,
                   subtitle: context.l10n.notifPromoSubtitle,
                   value: notifPromo,
-                  onChanged: (v) => _saveCampaignPreference(context, ref, {
+                  onChanged: (v) => _saveProfilePreferences(context, ref, {
                     'notif_promo': v,
                     'preferred_language': lang,
                   }),
@@ -245,12 +246,13 @@ class SettingsScreen extends ConsumerWidget {
                 _LinkRow(
                   label: context.l10n.privacyPolicyLink,
                   isLast: false,
-                  onTap: () {},
+                  onTap: () =>
+                      openLegalDocument(context, LegalDocument.privacy),
                 ),
                 _LinkRow(
                   label: context.l10n.termsOfUseLink,
                   isLast: true,
-                  onTap: () {},
+                  onTap: () => openLegalDocument(context, LegalDocument.terms),
                 ),
               ],
             ),

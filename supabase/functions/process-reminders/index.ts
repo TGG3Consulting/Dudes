@@ -1,177 +1,140 @@
-import { serve } from 'https://deno.land/std@0.177.0/http/server.ts'
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+import { canSendPush, saveNotifications, sendPush } from '../_shared/notifications.ts';
+import { json, RequestError, serve } from '../_shared/request.ts';
 
-const SUPABASE_URL = Deno.env.get('SUPABASE_URL') ?? ''
-const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? ''
+const salonZone = 'Asia/Yerevan';
+const localClock = new Intl.DateTimeFormat('en-GB', {
+  timeZone: salonZone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+});
 
-// ── Token substitution ────────────────────────────────────────────────────────
-function applyTokens(
-  template: string,
-  ctx: {
-    clientName: string
-    staffName: string
-    datetime: string
-    serviceName: string
-    salon: string
-  },
-): string {
-  return template
-    .replaceAll('{имя}', ctx.clientName)
-    .replaceAll('{мастер}', ctx.staffName)
-    .replaceAll('{время}', ctx.datetime)
-    .replaceAll('{услуга}', ctx.serviceName)
-    .replaceAll('{салон}', ctx.salon)
+function quietAt(now: Date, start: string, end: string) {
+  const time = localClock.format(now);
+  const from = start.slice(0, 5), to = end.slice(0, 5);
+  return from < to ? time >= from && time < to : from > to && (time >= from || time < to);
 }
 
-function formatDatetime(iso: string): string {
-  try {
-    const d = new Date(iso)
-    const pad = (n: number) => String(n).padStart(2, '0')
-    return `${pad(d.getDate())}.${pad(d.getMonth() + 1)} ${pad(d.getHours())}:${pad(d.getMinutes())}`
-  } catch {
-    return iso
-  }
+function fill(template: string, tokens: Record<string, string>) {
+  return template.replace(/\{([^}]+)\}/g, (original, name) => tokens[name] ?? original);
 }
 
-// ── Main handler ──────────────────────────────────────────────────────────────
-serve(async (_req: Request) => {
-  const corsHeaders = {
-    'Access-Control-Allow-Origin': '*',
-    'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+serve(async (request) => {
+  if (request.method !== 'POST') throw new RequestError(405, { error: 'method_not_allowed' });
+  const token = request.headers.get('x-dudes-reminder-worker');
+  if (!token || !/^[0-9a-f]{64}$/.test(token)) {
+    throw new RequestError(403, { error: 'reminder_worker_required' });
   }
+  const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+  const { data: allowed, error: authError } = await db.rpc('verify_dudes_reminder_worker', { p_token: token });
+  if (authError) throw authError;
+  if (allowed !== true) throw new RequestError(403, { error: 'reminder_worker_required' });
+  const { data: settings, error: settingsError } = await db.from('app_settings')
+    .select('quiet_start, quiet_end').eq('is_current', true).single();
+  if (settingsError) throw settingsError;
+  const now = new Date();
+  if (quietAt(now, settings.quiet_start, settings.quiet_end)) return json({ sent: 0, quiet: true });
 
-  try {
-    const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY)
+  const { data: configs, error: configError } = await db.from('reminder_configs')
+    .select('*').eq('is_active', true);
+  if (configError) throw configError;
 
-    // 1. Load all active reminder configs
-    const { data: configs, error: cfgErr } = await supabase
-      .from('reminder_configs')
-      .select('*')
-      .eq('is_active', true)
-
-    if (cfgErr) throw cfgErr
-    if (!configs || configs.length === 0) {
-      return new Response(JSON.stringify({ processed: 0, reason: 'no active configs' }), {
-        status: 200,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      })
+  let sent = 0, failed = 0, inboxOnly = 0;
+  for (const config of configs) {
+    if (!config.title.trim() || !config.body.trim()) {
+      failed++;
+      continue;
     }
-
-    const now = new Date()
-    let totalSent = 0
-
-    for (const cfg of configs) {
-      const offsetMs = cfg.offset_minutes * 60 * 1000
-
-      // Window: [now + offset - 1min, now + offset + 1min)
-      const windowStart = new Date(now.getTime() + offsetMs - 60_000).toISOString()
-      const windowEnd = new Date(now.getTime() + offsetMs + 60_000).toISOString()
-
-      // 2. Find bookings in this window, not cancelled, not yet reminded by this config
-      const { data: bookings, error: bkErr } = await supabase
-        .from('bookings')
-        .select(`
-          id,
-          user_id,
-          service_name,
-          staff_name,
-          datetime,
-          status,
-          profiles!user_id (
-            full_name,
-            phone
-          )
-        `)
-        .gte('datetime', windowStart)
-        .lt('datetime', windowEnd)
-        .neq('status', 'cancelled')
-
-      if (bkErr) {
-        console.error('bookings query error:', bkErr)
-        continue
-      }
-      if (!bookings || bookings.length === 0) continue
-
-      // 3. Find already-sent logs for this config
-      const bookingIds = bookings.map((b: { id: string }) => b.id)
-      const { data: logs } = await supabase
-        .from('reminder_logs')
-        .select('booking_id')
-        .eq('reminder_config_id', cfg.id)
-        .in('booking_id', bookingIds)
-
-      const sentBookingIds = new Set((logs ?? []).map((l: { booking_id: string }) => l.booking_id))
-
-      // 4. Send notifications for un-notified bookings
+    const due = now.getTime() + config.offset_minutes * 60_000;
+    const oldest = new Date(config.offset_minutes === 0
+      ? now.getTime() - 2 * 60_000
+      : Math.max(now.getTime(), due - 30 * 60_000)).toISOString();
+    const latest = new Date(due).toISOString();
+    for (let offset = 0; ; offset += 100) {
+      const { data: bookings, error: bookingError } = await db.from('bookings')
+        .select('id, user_id, altegio_record_id, datetime, service_name, staff_name, locations(name)')
+        .eq('status', 'confirmed').eq('visit_status', 'pending')
+        .not('altegio_record_id', 'is', null)
+        .gt('datetime', oldest).lte('datetime', latest)
+        .order('datetime').order('id').range(offset, offset + 99);
+      if (bookingError) throw bookingError;
+      if (!bookings.length) break;
+      const { data: profiles, error: profileError } = await db.from('profiles')
+        .select('id, full_name, notif_booking, preferred_language')
+        .in('id', [...new Set(bookings.map((booking) => booking.user_id))]);
+      if (profileError) throw profileError;
+      const people = new Map(profiles.map((profile) => [profile.id, profile]));
       for (const booking of bookings) {
-        if (sentBookingIds.has(booking.id)) continue
-
-        const profile = Array.isArray(booking.profiles) ? booking.profiles[0] : booking.profiles
-        const clientName: string = (profile as { full_name?: string; phone?: string } | null)?.full_name
-          || (profile as { full_name?: string; phone?: string } | null)?.phone
-          || 'Клиент'
-
-        const ctx = {
-          clientName,
-          staffName: booking.staff_name ?? '',
-          datetime: formatDatetime(booking.datetime),
-          serviceName: booking.service_name ?? '',
-          salon: "Dude's Barber Shop",
+        const person = people.get(booking.user_id);
+        if (!person?.notif_booking || (config.language !== 'all' && config.language !== person.preferred_language)) continue;
+        const stamp = new Date().toISOString();
+        const lock = {
+          booking_id: booking.id,
+          reminder_config_id: config.id,
+          scheduled_for: booking.datetime,
+          state: 'sending',
+          updated_at: stamp,
+        };
+        const { data: inserted, error: insertError } = await db.from('reminder_logs')
+          .upsert(lock, { onConflict: 'booking_id,reminder_config_id,scheduled_for', ignoreDuplicates: true })
+          .select('id').maybeSingle();
+        if (insertError) throw insertError;
+        let log = inserted;
+        if (!log) {
+          const expired = new Date(now.getTime() - 120000).toISOString();
+          const { data: restarted, error: restartError } = await db.from('reminder_logs')
+            .update({ state: 'sending', updated_at: stamp })
+            .eq('booking_id', booking.id).eq('reminder_config_id', config.id)
+            .eq('scheduled_for', booking.datetime)
+            .or(`state.eq.failed,and(state.eq.sending,updated_at.lt.${expired})`).select('id').maybeSingle();
+          if (restartError) throw restartError;
+          log = restarted;
         }
-
-        const title = applyTokens(cfg.title, ctx)
-        const body = applyTokens(cfg.body, ctx)
-
-        // 5. Call send-notification Edge Function
-        try {
-          await fetch(`${SUPABASE_URL}/functions/v1/send-notification`, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              Authorization: `Bearer ${SUPABASE_SERVICE_ROLE_KEY}`,
-            },
-            body: JSON.stringify({
-              user_id: booking.user_id,
-              title,
-              body,
-              type: 'booking_reminder',
-              data: {
-                booking_id: booking.id,
-                reminder_config_id: cfg.id,
-              },
-            }),
-          })
-        } catch (sendErr) {
-          console.error('send-notification error for booking', booking.id, sendErr)
-          continue
-        }
-
-        // 6. Insert reminder log (UNIQUE prevents duplicates)
-        const { error: logErr } = await supabase
-          .from('reminder_logs')
-          .insert({
+        if (!log) continue;
+        const location = Array.isArray(booking.locations) ? booking.locations[0] : booking.locations;
+        const language = person.preferred_language === 'hy' ? 'hy-AM'
+          : person.preferred_language === 'en' ? 'en-GB' : 'ru-RU';
+        const tokens = {
+          'имя': person.full_name ?? '',
+          'мастер': booking.staff_name ?? '',
+          'время': new Intl.DateTimeFormat(language, {
+            timeZone: salonZone, day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit',
+          }).format(new Date(booking.datetime)),
+          'услуга': booking.service_name ?? '',
+          'салон': location?.name ?? '',
+        };
+        const input = {
+          recipients: [person.id],
+          title: fill(config.title, tokens),
+          text: fill(config.body, tokens),
+          key: log.id,
+          data: {
+            route: `/my-bookings/${booking.altegio_record_id}`,
             booking_id: booking.id,
-            reminder_config_id: cfg.id,
-          })
+          },
+        };
 
-        if (logErr && logErr.code !== '23505') {
-          // 23505 = unique_violation — already sent, ignore
-          console.error('reminder_logs insert error:', logErr)
-        } else {
-          totalSent++
+        let savedInApp = false;
+        try {
+          await saveNotifications(db, { ...input, type: 'booking_reminder' });
+          savedInApp = true;
+          const pushId = canSendPush && Deno.env.get('DUDES_BOOKING_REMINDER_INBOX_ONLY') !== 'true'
+            ? await sendPush(input) : null;
+          const { error } = await db.from('reminder_logs')
+            .update({ state: pushId ? 'sent' : 'inbox_only', sent_at: new Date().toISOString() })
+            .eq('id', log.id).eq('updated_at', stamp);
+          if (error) throw error;
+          if (pushId) sent++;
+          else inboxOnly++;
+        } catch {
+          failed++;
+          if (savedInApp) inboxOnly++;
+          const { error } = await db.from('reminder_logs').update({ state: 'failed' }).eq('id', log.id).eq('updated_at', stamp);
+          if (error) throw error;
         }
       }
+      if (bookings.length < 100) break;
     }
-
-    return new Response(JSON.stringify({ processed: totalSent }), {
-      status: 200,
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-    })
-  } catch (err) {
-    console.error('process-reminders fatal error:', err)
-    return new Response(JSON.stringify({ error: String(err) }), {
-      status: 500,
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-    })
   }
-})
+  return json({ sent, failed, inbox_only: inboxOnly, active_rules: configs.length });
+});

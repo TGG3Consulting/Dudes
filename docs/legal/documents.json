@@ -1,0 +1,158 @@
+{
+  "hy": {
+    "privacy": {
+      "title": "Գաղտնիության քաղաքականություն",
+      "sections": [
+        [
+          "Ով ենք մենք",
+          "Dude’s Barber հավելվածը հրատարակում և սպասարկում է G3CONSULTING, LLC ընկերությունը, Աբովյան, Հայաստանի Հանրապետություն։ Գաղտնիության հարցերով գրեք tgevorgyan@g3.am հասցեին։ Բարբերշոփի ծառայությունը մատուցում է ընտրված սրահը։"
+        ],
+        [
+          "Ինչ տվյալներ ենք մշակում",
+          "Հաշիվ ստեղծելու և սպասարկելու համար մշակում ենք անունը, էլեկտրոնային հասցեն, հեռախոսահամարը, հաշվի նույնացուցիչը և հավելվածի կարգավորումները։ Ամրագրումները, պատվերները և բոնուսները սպասարկելու համար մշակում ենք դրանց մանրամասները և պատմությունը։ Push ծանուցումների համար օգտագործում ենք բաժանորդագրության և սարքի նույնացուցիչներ։ Մուտքի, սխալների հայտնաբերման և անվտանգության համար կարող են մշակվել տեխնիկական գրանցումներ, ներառյալ IP հասցեն։"
+        ],
+        [
+          "Ինչի համար ենք օգտագործում տվյալները",
+          "Տվյալներն օգտագործում ենք մուտք գործելու, հաշիվը վերականգնելու, ամրագրումներ և պատվերներ սպասարկելու, բոնուսները հաշվառելու, աջակցության և անվտանգության համար։ Գովազդային push ծանուցումները նախատեսված են այն հաճախորդների համար, որոնք միացրել են դրանք հավելվածում։ Սարքի push թույլտվությունը կարող եք կառավարել iOS-ի կարգավորումներում։"
+        ],
+        [
+          "Ում կարող են փոխանցվել տվյալները",
+          "Supabase-ն ապահովում է հաշիվների և տվյալների պահպանումը։ Altegio-ն ու ընտրված սրահը ստանում են ձեր այցելությունը կազմակերպելու համար անհրաժեշտ տվյալները։ OneSignal-ը և Apple-ի push ծառայությունը մասնակցում են ծանուցումների առաքմանը։ Տվյալների մի մասը կարող է մշակվել Հայաստանից դուրս՝ կիրառելի իրավական պահանջներին համապատասխան։ Տվյալները կարող են տրամադրվել նաև օրենքով պահանջվող դեպքերում։"
+        ],
+        [
+          "Պահպանում և ձեր իրավունքները",
+          "Տվյալները պահպանում ենք այնքան, որքան անհրաժեշտ է վերը նշված նպատակների և կիրառելի պարտավորությունների համար։ Կարող եք խնդրել տրամադրել, ուղղել, արգելափակել կամ ջնջել ձեր տվյալները և հետ կանչել համաձայնությունը, երբ մշակումն իրականացվում է դրա հիման վրա։ Հաշիվը ջնջելու կամ տվյալների վերաբերյալ հարցում ուղարկելու համար գրեք tgevorgyan@g3.am՝ հաշվի էլեկտրոնային հասցեից։ Բողոք կարող եք ներկայացնել ՀՀ անձնական տվյալների պաշտպանության լիազոր մարմնին կամ դատարան։"
+        ]
+      ]
+    },
+    "terms": {
+      "title": "Օգտագործման պայմաններ",
+      "sections": [
+        [
+          "Հավելվածը և սպասարկումը",
+          "Dude’s Barber հավելվածը տրամադրում է G3CONSULTING, LLC ընկերությունը։ Հավելվածով կարող եք ընտրել սրահ, ամրագրել այց, իսկ հասանելիության դեպքում՝ կատարել պատվեր և օգտվել բոնուսներից։ Բարբերշոփի ծառայությունը մատուցում է ընտրված սրահը։"
+        ],
+        [
+          "Հաշիվ",
+          "Տրամադրեք ճիշտ կոնտակտային տվյալներ և պահպանեք ձեր մուտքի գաղտնաբառը։ Հաշվի կամ պատվերի վերաբերյալ հարցերով կապվեք մեզ հետ tgevorgyan@g3.am հասցեով։"
+        ],
+        [
+          "Ամրագրում, տեղափոխում և չեղարկում",
+          "Ամրագրելիս ստուգեք սրահը, ծառայությունը, վարպետին, ամսաթիվը և ժամը։ Ամրագրումը հաստատված է, երբ հավելվածը հայտնում է հաջող հաստատման մասին։ Այցը փոխելու կամ չեղարկելու համար հետևեք հավելվածում ցուցադրված պայմաններին։ Եթե գործողությունն անհասանելի է, կապվեք ընտրված սրահի հետ։"
+        ],
+        [
+          "Գներ, պատվերներ և բոնուսներ",
+          "Հաստատումից առաջ ստուգեք ցուցադրված գինը, ապրանքները և պայմանները։ Պատվերի ստացման, վճարման կամ վերադարձի պայմանները հստակեցրեք ընտրված սրահի հետ։ Բոնուսները կիրառվում են ծրագրի պայմաններով և կանխիկ գումար չեն։ Օրենքով նախատեսված սպառողական իրավունքները պահպանվում են։"
+        ],
+        [
+          "Օգտագործման կանոններ և կապ",
+          "Օգտագործեք հավելվածը օրինական նպատակներով։ Մի կատարեք կեղծ ամրագրումներ և մի օգտագործեք ուրիշի հաշիվը առանց թույլտվության։ Պայմանների փոփոխությունները կհրապարակվեն այս փաստաթղթում։ Հարցերի համար գրեք tgevorgyan@g3.am։ Կիրառվում է Հայաստանի Հանրապետության օրենսդրությունը՝ պարտադիր սպառողական իրավունքների պահպանմամբ։"
+        ]
+      ]
+    }
+  },
+  "ru": {
+    "privacy": {
+      "title": "Политика конфиденциальности",
+      "sections": [
+        [
+          "Кто мы",
+          "Приложение Dude’s Barber выпускает и обслуживает G3CONSULTING, LLC, г. Абовян, Республика Армения. По вопросам конфиденциальности пишите на tgevorgyan@g3.am. Услуги барбершопа оказывает выбранный салон."
+        ],
+        [
+          "Какие данные мы обрабатываем",
+          "Для учётной записи и её обслуживания мы обрабатываем имя, электронную почту, номер телефона, идентификатор профиля и настройки приложения. Для записи, заказов и бонусной программы обрабатываем их сведения и историю. Для push-уведомлений используются идентификаторы подписки и устройства. Для входа, устранения ошибок и безопасности могут обрабатываться технические журналы, включая IP-адрес."
+        ],
+        [
+          "Для чего нужны данные",
+          "Данные нужны для входа и восстановления доступа, записи на услуги, обработки заказов, учёта бонусов, поддержки и безопасности. Рекламные push-уведомления предназначены для клиентов, которые включили их в приложении. Системное разрешение на push можно изменить в настройках iOS."
+        ],
+        [
+          "Кому передаём данные",
+          "Supabase обеспечивает работу учётных записей и хранение данных. Altegio и выбранный салон получают сведения, необходимые для организации визита. OneSignal и служба push-уведомлений Apple участвуют в доставке уведомлений. Часть данных может обрабатываться за пределами Армении при соблюдении применимых требований. Данные также могут предоставляться в случаях, предусмотренных законом."
+        ],
+        [
+          "Хранение и ваши права",
+          "Мы храним данные столько, сколько это необходимо для указанных целей и исполнения применимых обязанностей. Вы можете запросить доступ, исправление, блокирование или удаление данных и отозвать согласие, если обработка основана на нём. Для удаления учётной записи или других запросов напишите на tgevorgyan@g3.am с адреса вашей учётной записи. Вы можете обратиться в уполномоченный орган Армении по защите персональных данных или в суд."
+        ]
+      ]
+    },
+    "terms": {
+      "title": "Условия использования",
+      "sections": [
+        [
+          "Приложение и услуги",
+          "Приложение Dude’s Barber предоставляет G3CONSULTING, LLC. Через приложение можно выбрать салон, записаться на визит, а при наличии такой возможности оформить заказ и воспользоваться бонусами. Услуги барбершопа оказывает выбранный салон."
+        ],
+        [
+          "Учётная запись",
+          "Указывайте корректные контактные данные и храните пароль в тайне. По вопросам доступа и заказов напишите на tgevorgyan@g3.am."
+        ],
+        [
+          "Запись, перенос и отмена",
+          "При записи проверьте салон, услугу, мастера, дату и время. Запись подтверждена, когда приложение сообщает об успешном бронировании. Для переноса и отмены руководствуйтесь условиями, указанными в приложении. Если операция недоступна, свяжитесь с выбранным салоном."
+        ],
+        [
+          "Цены, заказы и бонусы",
+          "Перед подтверждением проверьте указанную цену, состав заказа и условия. Получение, оплату и возврат заказа уточняйте у выбранного салона. Бонусы применяются по правилам программы и не являются денежными средствами. Предусмотренные законом права потребителей сохраняются."
+        ],
+        [
+          "Правила использования и связь",
+          "Используйте приложение законно. Воздержитесь от фиктивных записей и использования чужого аккаунта без разрешения. Обновления условий будут публиковаться в этом документе. Вопросы можно направить на tgevorgyan@g3.am. Применяется законодательство Республики Армения с соблюдением обязательных прав потребителей."
+        ]
+      ]
+    }
+  },
+  "en": {
+    "privacy": {
+      "title": "Privacy Policy",
+      "sections": [
+        [
+          "Who we are",
+          "The Dude’s Barber app is published and operated by G3CONSULTING, LLC, Abovyan, Republic of Armenia. For privacy enquiries, email tgevorgyan@g3.am. The selected salon provides the barbershop services."
+        ],
+        [
+          "Information we process",
+          "We process your name, email address, phone number, account identifier and app settings to operate your account. We process appointment, order and loyalty details and history to provide those features. Push notifications use subscription and device identifiers. Technical logs, including IP addresses, may be processed for sign-in, troubleshooting and security."
+        ],
+        [
+          "Why we use the information",
+          "We use information to sign users in, recover accounts, manage appointments and orders, track loyalty benefits, provide support and keep the service secure. Promotional push notifications are intended for customers who enable them in the app. You can manage system push permissions in iOS Settings."
+        ],
+        [
+          "Who receives information",
+          "Supabase provides account and data hosting. Altegio and the selected salon receive the information needed to arrange your visit. OneSignal and Apple’s push service help deliver notifications. Some processing may take place outside Armenia subject to applicable requirements. We may also disclose information where required by law."
+        ],
+        [
+          "Retention and your rights",
+          "We keep information for as long as reasonably needed for the purposes described here and to meet applicable obligations. You can request access, correction, blocking or deletion, and withdraw consent where we rely on it. To request account deletion or exercise your rights, email tgevorgyan@g3.am from the address associated with your account. You may also complain to Armenia’s competent personal data protection authority or a court."
+        ]
+      ]
+    },
+    "terms": {
+      "title": "Terms of Use",
+      "sections": [
+        [
+          "The app and services",
+          "The Dude’s Barber app is provided by G3CONSULTING, LLC. You can select a salon, book a visit and, where available, place an order and use loyalty benefits. Your selected salon provides the barbershop services."
+        ],
+        [
+          "Your account",
+          "Provide accurate contact information and keep your password confidential. For account or order support, contact tgevorgyan@g3.am."
+        ],
+        [
+          "Booking, rescheduling and cancellation",
+          "Review the salon, service, barber, date and time before booking. Your appointment is confirmed when the app displays a successful booking confirmation. Follow the terms displayed in the app when rescheduling or cancelling. If the action is unavailable, contact the selected salon."
+        ],
+        [
+          "Prices, orders and loyalty benefits",
+          "Check the displayed price, items and terms before confirming. Ask the selected salon about collection, payment or returns for its orders. Loyalty points are subject to programme rules and have no cash value. Your statutory consumer rights apply."
+        ],
+        [
+          "Acceptable use and contact",
+          "Use the app lawfully. Avoid fictitious bookings and use another person’s account only with permission. Updates will be published in this document. Send questions to tgevorgyan@g3.am. The laws of the Republic of Armenia apply subject to mandatory consumer protections."
+        ]
+      ]
+    }
+  }
+}

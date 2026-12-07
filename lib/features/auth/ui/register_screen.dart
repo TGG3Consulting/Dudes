@@ -1,8 +1,10 @@
-﻿import 'package:flutter/material.dart';
+import '../../../core/services/legal_documents.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/locale/l10n_extension.dart';
+import '../../../core/services/legal_documents.dart';
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_metrics.dart';
 import '../../../theme/app_text.dart';
@@ -274,6 +276,19 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                               context.l10n.registerTermsConsent,
                               style: AppText.bodySm.copyWith(color: inkMuted),
                             ),
+                          ),
+                        ],
+                      ),
+                      Wrap(
+                        spacing: AppSpace.space2,
+                        children: [
+                          TextButton(
+                            onPressed: () => openLegalDocument(context, LegalDocument.terms),
+                            child: Text(context.l10n.termsOfUseLink),
+                          ),
+                          TextButton(
+                            onPressed: () => openLegalDocument(context, LegalDocument.privacy),
+                            child: Text(context.l10n.privacyPolicyLink),
                           ),
                         ],
                       ),
