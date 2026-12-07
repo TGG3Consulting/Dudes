@@ -102,6 +102,7 @@ workflows:
       app_store_connect: Dudes App Store Connect
     environment:
       <<: *ios_toolchain
+      xcode: "26.0"
       groups:
         - dudes-qa
       vars:
