@@ -2,12 +2,17 @@ definitions:
   environment:
     ios_toolchain: &ios_toolchain
       flutter: 3.47.0
-      xcode: "27.2"
+      xcode: "27.1"
       cocoapods: default
+      vars: &ios_sdk_vars
+        ONESIGNAL_DISABLE_LOCATION: "true"
   scripts:
     - &get_flutter_packages
       name: Get Flutter packages
       script: flutter pub get
+    - &check_ios_release
+      name: Check iOS SDK and unused location APIs
+      script: python3 tool/check_ios_release.py build/ios/ipa/*.ipa
 
 workflows:
   ios-unsigned:
@@ -20,6 +25,8 @@ workflows:
       - *get_flutter_packages
       - name: Compile iOS release without signing
         script: flutter build ios --release --no-codesign
+      - name: Check iOS SDK and unused location APIs
+        script: python3 tool/check_ios_release.py build/ios/iphoneos/Runner.app
     artifacts:
       - /tmp/xcodebuild_logs/*.log
 
@@ -34,6 +41,7 @@ workflows:
       groups:
         - dudes-production
       vars:
+        <<: *ios_sdk_vars
         APP_STORE_APPLE_ID: "6843947718"
         DUDES_CONFIG_SCOPE: production
       ios_signing: &dudes_ios_signing
@@ -86,6 +94,7 @@ workflows:
             --build-number="$((latest_build + 1))" \
             --dart-define-from-file="$dudes_config_file" \
             --export-options-plist="$HOME/export_options.plist"
+      - *check_ios_release
     artifacts:
       - build/ios/ipa/*.ipa
       - /tmp/xcodebuild_logs/*.log
@@ -102,10 +111,10 @@ workflows:
       app_store_connect: Dudes App Store Connect
     environment:
       <<: *ios_toolchain
-      xcode: "26.0"
       groups:
         - dudes-qa
       vars:
+        <<: *ios_sdk_vars
         APP_STORE_APPLE_ID: "6843947718"
         DUDES_CONFIG_SCOPE: qa
         DUDES_QA_SUPABASE_URL: "https://xfvsasdxntpkdrglxjmz.supabase.co"
@@ -117,6 +126,7 @@ workflows:
         script: |
           xcode-project use-profiles --custom-export-options='{"testFlightInternalTestingOnly": true}'
       - *build_signed_ipa
+      - *check_ios_release
       - name: Verify the signed app has production APNs
         script: |
           set -eu
