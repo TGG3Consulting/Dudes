@@ -1626,7 +1626,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get selectServiceFirst => 'Select a service first';
 
   @override
-  String get step1Subtitle => 'Step 1 of 3 · Dude\'s at Pushkina';
+  String step1Subtitle(String branchName) {
+    return 'Step 1 of 3 · $branchName';
+  }
 
   @override
   String step2SubtitleTemplate(Object service, Object duration) {
@@ -2045,6 +2047,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get failedToLoadServices => 'Failed to load services';
+
+  @override
+  String get bookingBranchUnavailable =>
+      'Online booking is currently unavailable at this branch';
+
+  @override
+  String get chooseBookingBranch => 'Choose a branch to book';
 
   @override
   String get orderStatusShipped => 'Shipped';

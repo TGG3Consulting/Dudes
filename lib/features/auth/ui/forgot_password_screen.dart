@@ -38,7 +38,10 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return _sent ? _SuccessView(email: _emailController.text.trim()) : _FormView(
+    return _sent ? _SuccessView(
+            email: _emailController.text.trim(),
+            onSendAgain: () => setState(() => _sent = false),
+          ) : _FormView(
       formKey: _formKey,
       emailController: _emailController,
       onSend: _send,
@@ -70,7 +73,7 @@ class _FormView extends StatelessWidget {
     return Scaffold(
       resizeToAvoidBottomInset: true,
       appBar: DudesAppBar(
-        leading: const DudesBackButton(),
+        leading: const DudesBackButton(fallbackLocation: '/login'),
         titleText: context.l10n.forgotPasswordTitle,
       ),
       body: SafeArea(
@@ -157,7 +160,9 @@ class _FormView extends StatelessWidget {
 
 class _SuccessView extends StatelessWidget {
   final String email;
-  const _SuccessView({required this.email});
+  final VoidCallback onSendAgain;
+
+  const _SuccessView({required this.email, required this.onSendAgain});
 
   @override
   Widget build(BuildContext context) {
@@ -258,7 +263,7 @@ class _SuccessView extends StatelessWidget {
                   SizedBox(
                     width: double.infinity,
                     child: TextButton(
-                      onPressed: () => context.go('/forgot-password'),
+                      onPressed: onSendAgain,
                       child: Text(
                         context.l10n.forgotPasswordSendAgain,
                         style: AppText.bodySm.copyWith(color: inkMuted),

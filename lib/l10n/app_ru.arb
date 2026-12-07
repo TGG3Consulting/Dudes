@@ -585,7 +585,8 @@
   "salonAddressShort": "Пушкина 21",
 
   "selectServiceFirst": "Сначала выберите услугу",
-  "step1Subtitle": "Шаг 1 из 3 · Dude's на Пушкина",
+  "step1Subtitle": "Шаг 1 из 3 · {branchName}",
+  "@step1Subtitle": { "placeholders": { "branchName": { "type": "String" } } },
   "step2SubtitleTemplate": "Шаг 2 из 3 · {service}, {duration} мин",
   "@step2SubtitleTemplate": { "placeholders": { "service": {}, "duration": {} } },
   "step3SubtitleTemplate": "Шаг 3 из 3 · {staffName}",
@@ -742,6 +743,8 @@
   "@campaignSentAt": { "placeholders": { "dateTime": {} } },
 
   "failedToLoadServices": "Не удалось загрузить услуги",
+  "bookingBranchUnavailable": "Онлайн-запись в этот филиал пока недоступна",
+  "chooseBookingBranch": "Выберите филиал для записи",
   "orderStatusShipped": "В пути",
   "orderStatusDelivered": "Доставлен",
   "filterLabelNotVisited": "Не приходил",

@@ -1,14 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
+import '../../../core/router/back_navigation.dart';
 import 'package:intl/intl.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_metrics.dart';
 import '../../../theme/app_text.dart';
 import '../../../widgets/dudes_app_bar.dart';
 import '../../../widgets/theme_toggle_button.dart' show ThemeToggleButton;
-import '../../locations/domain/location_provider.dart';
 import 'my_bookings_screen.dart';
 import '../../../core/locale/l10n_extension.dart';
 import '../../../core/locale/locale_provider.dart';
@@ -26,24 +24,16 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
   bool _showCancelDialog = false;
   bool _cancelling = false;
 
-  Future<void> _cancelRecord(String companyId) async {
-    final recordId = int.tryParse(widget.id);
-    if (recordId == null) return;
-    setState(() { _showCancelDialog = false; _cancelling = true; });
+  Future<void> _cancelRecord(AltegioRecord record) async {
+    setState(() {
+      _showCancelDialog = false;
+      _cancelling = true;
+    });
     try {
-      final result = await Supabase.instance.client.functions.invoke(
-        'altegio-cancel',
-        body: {'company_id': companyId, 'record_id': recordId},
-      );
+      await cancelOwnBooking(record);
       if (!mounted) return;
-      if (result.status == 200) {
-        ref.invalidate(myBookingsProvider);
-        context.pop();
-      } else {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(context.l10n.snackbarCancelFailed)),
-        );
-      }
+      ref.invalidate(myBookingsProvider);
+      context.popOrGo('/my-bookings');
     } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -70,12 +60,10 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
     final inkMuted = context.c.inkMuted;
     final bgBase = context.c.bgBase;
     final line = context.c.line;
-    final selectedLocation = ref.watch(selectedLocationProvider);
-    final companyId = selectedLocation?.altegioBranchId?.toString() ?? '40432';
 
     return Scaffold(
       appBar: DudesAppBar(
-        leading: const DudesBackButton(),
+        leading: const DudesBackButton(fallbackLocation: '/my-bookings'),
         titleText: context.l10n.bookingDetailTitle,
       ),
       body: bookingsAsync.when(
@@ -94,8 +82,7 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
         data: (bookings) {
           AltegioRecord? record;
           try {
-            record = bookings.firstWhere(
-                (b) => b.id.toString() == widget.id);
+            record = bookings.firstWhere((b) => b.id.toString() == widget.id);
           } catch (_) {}
 
           if (record == null) {
@@ -138,10 +125,12 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
                               children: [
                                 Expanded(
                                   child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        context.l10n.detailHeaderTomorrow(dateStr),
+                                        context.l10n
+                                            .detailHeaderTomorrow(dateStr),
                                         style: AppText.caption.copyWith(
                                           color: context.c.accent,
                                           fontWeight: FontWeight.w700,
@@ -150,7 +139,8 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
                                       const SizedBox(height: AppSpace.space1),
                                       Text(
                                         timeStr,
-                                        style: AppText.headingXl.copyWith(color: ink),
+                                        style: AppText.headingXl
+                                            .copyWith(color: ink),
                                       ),
                                     ],
                                   ),
@@ -223,7 +213,8 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
                                 const SizedBox(width: AppSpace.space3),
                                 Expanded(
                                   child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       Text(
                                         context.l10n.locationAddress,
@@ -265,20 +256,11 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
                         children: [
                           SizedBox(
                             width: double.infinity,
-                            child: OutlinedButton(
-                              onPressed: _cancelling ? null : () => context.push(
-                                '/booking',
-                                extra: {'rescheduleRecordId': int.tryParse(widget.id)},
-                              ),
-                              child: Text(context.l10n.buttonRescheduleDetail),
-                            ),
-                          ),
-                          const SizedBox(height: AppSpace.space2),
-                          SizedBox(
-                            width: double.infinity,
                             child: TextButton(
-                              onPressed: _cancelling ? null : () =>
-                                  setState(() => _showCancelDialog = true),
+                              onPressed: _cancelling || !r.canCancel
+                                  ? null
+                                  : () =>
+                                      setState(() => _showCancelDialog = true),
                               child: Text(
                                 context.l10n.buttonCancelBookingDetail,
                                 style: AppText.bodySm.copyWith(color: inkMuted),
@@ -306,8 +288,7 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
                       padding: const EdgeInsets.all(AppSpace.space5),
                       decoration: BoxDecoration(
                         color: bgBase,
-                        borderRadius:
-                            BorderRadius.circular(AppRadius.radiusLg),
+                        borderRadius: BorderRadius.circular(AppRadius.radiusLg),
                         border: Border.all(color: line),
                       ),
                       child: Column(
@@ -320,7 +301,8 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
                           ),
                           const SizedBox(height: AppSpace.space2),
                           Text(
-                            context.l10n.bookingCancelDialogBody(dateStr, timeStr),
+                            context.l10n
+                                .bookingCancelDialogBody(dateStr, timeStr),
                             style: AppText.bodyMd.copyWith(color: inkMuted),
                           ),
                           const SizedBox(height: AppSpace.space4),
@@ -330,8 +312,9 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
                             padding: const EdgeInsets.all(AppSpace.space3),
                             decoration: BoxDecoration(
                               color: context.c.error.withValues(alpha: 0.1),
-                              border:
-                                  Border.all(color: context.c.error.withValues(alpha: 0.3)),
+                              border: Border.all(
+                                  color:
+                                      context.c.error.withValues(alpha: 0.3)),
                               borderRadius:
                                   BorderRadius.circular(AppRadius.radiusMd),
                             ),
@@ -356,12 +339,14 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
                           SizedBox(
                             width: double.infinity,
                             child: ElevatedButton(
-                              onPressed: _cancelling ? null : () => _cancelRecord(companyId),
+                              onPressed:
+                                  _cancelling ? null : () => _cancelRecord(r),
                               child: _cancelling
                                   ? const SizedBox(
                                       height: 18,
                                       width: 18,
-                                      child: CircularProgressIndicator(strokeWidth: 2),
+                                      child: CircularProgressIndicator(
+                                          strokeWidth: 2),
                                     )
                                   : Text(context.l10n.buttonConfirmCancel),
                             ),
@@ -425,8 +410,7 @@ class _KvRow extends StatelessWidget {
         children: [
           SizedBox(
             width: 110,
-            child: Text(label,
-                style: AppText.bodySm.copyWith(color: inkMuted)),
+            child: Text(label, style: AppText.bodySm.copyWith(color: inkMuted)),
           ),
           Expanded(
             child: Text(
@@ -434,10 +418,10 @@ class _KvRow extends StatelessWidget {
               style: isAmount
                   ? AppText.amountMd.copyWith(color: ink)
                   : isTabular
-                      ? AppText.tabular.copyWith(
-                          color: ink, fontWeight: FontWeight.w600)
-                      : AppText.bodyMd.copyWith(
-                          color: ink, fontWeight: FontWeight.w600),
+                      ? AppText.tabular
+                          .copyWith(color: ink, fontWeight: FontWeight.w600)
+                      : AppText.bodyMd
+                          .copyWith(color: ink, fontWeight: FontWeight.w600),
             ),
           ),
         ],
@@ -487,8 +471,7 @@ class _StatusBadge extends StatelessWidget {
       ),
       child: Text(
         label,
-        style: AppText.caption.copyWith(
-            color: fg, fontWeight: FontWeight.w700),
+        style: AppText.caption.copyWith(color: fg, fontWeight: FontWeight.w700),
       ),
     );
   }

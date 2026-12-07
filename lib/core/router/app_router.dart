@@ -60,6 +60,7 @@ import '../../features/admin/settings/ui/app_settings_screen.dart';
 import '../../features/auth/domain/auth_provider.dart';
 
 final appRouterProvider = Provider<GoRouter>((ref) {
+  final shellNavigatorKey = GlobalKey<NavigatorState>();
   final isAuthenticated = ref.watch(isAuthenticatedProvider);
   final isAdmin = ref.watch(isAdminProvider);
 
@@ -87,7 +88,12 @@ final appRouterProvider = Provider<GoRouter>((ref) {
 
       // Все остальные экраны — внутри ShellRoute (tab bar виден всегда)
       ShellRoute(
-        builder: (context, state, child) => MainShell(child: child),
+        navigatorKey: shellNavigatorKey,
+        builder: (context, state, child) => NavigatorPopHandler<Object?>(
+          onPopWithResult: (result) =>
+              shellNavigatorKey.currentState?.maybePop(result),
+          child: MainShell(child: child),
+        ),
         routes: [
           // Основные вкладки
           GoRoute(path: '/home',    builder: (_, __) => const HomeScreen()),
@@ -97,6 +103,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               final extra = state.extra as Map<String, dynamic>?;
               return BookingFlowScreen(
                 rescheduleRecordId: extra?['rescheduleRecordId'] as int?,
+                rescheduleLocationId: extra?['rescheduleLocationId'] as String?,
               );
             },
           ),

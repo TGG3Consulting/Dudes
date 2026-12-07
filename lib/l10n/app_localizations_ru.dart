@@ -1622,7 +1622,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get selectServiceFirst => 'Сначала выберите услугу';
 
   @override
-  String get step1Subtitle => 'Шаг 1 из 3 · Dude\'s на Пушкина';
+  String step1Subtitle(String branchName) {
+    return 'Шаг 1 из 3 · $branchName';
+  }
 
   @override
   String step2SubtitleTemplate(Object service, Object duration) {
@@ -2040,6 +2042,13 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get failedToLoadServices => 'Не удалось загрузить услуги';
+
+  @override
+  String get bookingBranchUnavailable =>
+      'Онлайн-запись в этот филиал пока недоступна';
+
+  @override
+  String get chooseBookingBranch => 'Выберите филиал для записи';
 
   @override
   String get orderStatusShipped => 'В пути';

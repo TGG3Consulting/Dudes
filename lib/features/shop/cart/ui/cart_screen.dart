@@ -19,33 +19,32 @@ class CartScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: DudesAppBar(
-        leading: IconButton(
-          padding: EdgeInsets.zero,
-          icon: Icon(Icons.arrow_back_ios_new, size: 20, color: context.c.ink),
-          onPressed: () => context.canPop() ? context.pop() : context.go('/home'),
-        ),
+        leading: const DudesBackButton(fallbackLocation: '/shop'),
         titleText: context.l10n.cartTitle,
         actions: [
           if (items.isNotEmpty)
             TextButton(
-              onPressed: () => showDialog(
-                context: context,
-                builder: (_) => AlertDialog(
-                  title: Text(context.l10n.clearCartDialogTitle),
-                  actions: [
-                    TextButton(
-                        onPressed: () => Navigator.pop(context),
-                        child: Text(context.l10n.cancel)),
-                    TextButton(
-                      onPressed: () {
-                        ref.read(cartProvider.notifier).clear();
-                        Navigator.pop(context);
-                      },
-                      child: Text(context.l10n.clearCart),
-                    ),
-                  ],
-                ),
-              ),
+              onPressed: () async {
+                final confirmed = await showDialog<bool>(
+                  context: context,
+                  builder: (dialogContext) => AlertDialog(
+                    title: Text(dialogContext.l10n.clearCartDialogTitle),
+                    actions: [
+                      TextButton(
+                        onPressed: () => Navigator.pop(dialogContext, false),
+                        child: Text(dialogContext.l10n.cancel),
+                      ),
+                      TextButton(
+                        onPressed: () => Navigator.pop(dialogContext, true),
+                        child: Text(dialogContext.l10n.clearCart),
+                      ),
+                    ],
+                  ),
+                );
+                if (confirmed == true && context.mounted) {
+                  ref.read(cartProvider.notifier).clear();
+                }
+              },
               child: Text(context.l10n.clearCart),
             ),
         ],

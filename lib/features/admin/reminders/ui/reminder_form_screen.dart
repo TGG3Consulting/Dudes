@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
+import '../../../../core/router/back_navigation.dart';
 import '../../../../core/locale/l10n_extension.dart';
 import '../../../../theme/app_colors.dart';
 import '../../../../theme/app_metrics.dart';
@@ -110,7 +110,7 @@ class _ReminderFormScreenState extends ConsumerState<ReminderFormScreen> {
             behavior: SnackBarBehavior.floating,
           ),
         );
-        context.pop();
+        context.popOrGo('/admin/reminders');
       }
     } catch (e) {
       if (mounted) {
@@ -164,7 +164,7 @@ class _ReminderFormScreenState extends ConsumerState<ReminderFormScreen> {
             behavior: SnackBarBehavior.floating,
           ),
         );
-        context.pop();
+        context.popOrGo('/admin/reminders');
       }
     } catch (e) {
       if (mounted) {
@@ -214,7 +214,7 @@ class _ReminderFormScreenState extends ConsumerState<ReminderFormScreen> {
 
     return Scaffold(
       appBar: DudesAppBar(
-        leading: const DudesBackButton(),
+        leading: const DudesBackButton(fallbackLocation: '/admin/reminders'),
         title: Row(
           mainAxisSize: MainAxisSize.min,
           children: [

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
+import '../../../../core/router/back_navigation.dart';
 import '../../../../core/locale/l10n_extension.dart';
 import '../../../../theme/app_colors.dart';
 import '../../../../theme/app_metrics.dart';
@@ -56,7 +56,7 @@ class _ProductFormScreenState extends ConsumerState<ProductFormScreen> {
       appBar: DudesAppBar(
         leading: IconButton(
           icon: Icon(Icons.close, size: 20, color: context.c.ink),
-          onPressed: () => context.pop(),
+          onPressed: () => context.popOrGo('/admin/products'),
         ),
         title: Row(
           mainAxisSize: MainAxisSize.min,
@@ -309,7 +309,7 @@ class _ProductFormScreenState extends ConsumerState<ProductFormScreen> {
                 SizedBox(
                   width: double.infinity,
                   child: ElevatedButton(
-                    onPressed: _saving ? null : () => context.pop(),
+                    onPressed: _saving ? null : () => context.popOrGo('/admin/products'),
                     child: Text(context.l10n.save),
                   ),
                 ),

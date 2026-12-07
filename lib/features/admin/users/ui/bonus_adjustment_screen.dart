@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
+import '../../../../core/router/back_navigation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../../theme/app_colors.dart';
 import '../../../../theme/app_metrics.dart';
@@ -92,7 +92,7 @@ class _BonusAdjustmentScreenState
       if (mounted) {
         ref.invalidate(adminClientProvider(widget.clientId));
         ref.invalidate(adminClientTransactionsProvider(widget.clientId));
-        context.pop();
+        context.popOrGo('/admin/clients/${widget.clientId}');
       }
     } catch (e) {
       if (mounted) setState(() => _error = context.l10n.errorWithDetails('$e'));
@@ -116,7 +116,7 @@ class _BonusAdjustmentScreenState
       appBar: DudesAppBar(
         leading: IconButton(
           icon: Icon(Icons.close, size: 20, color: context.c.ink),
-          onPressed: () => context.pop(),
+          onPressed: () => context.popOrGo('/admin/clients/${widget.clientId}'),
         ),
         title: Row(
           mainAxisSize: MainAxisSize.min,

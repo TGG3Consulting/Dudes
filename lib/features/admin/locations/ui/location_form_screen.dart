@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
+import '../../../../core/router/back_navigation.dart';
 import '../../../../core/locale/l10n_extension.dart';
 import '../../../../theme/app_colors.dart';
 import '../../../../theme/app_metrics.dart';
@@ -127,7 +127,7 @@ class _LocationFormScreenState extends ConsumerState<LocationFormScreen> {
 
     return Scaffold(
       appBar: DudesAppBar(
-        leading: const DudesBackButton(),
+        leading: const DudesBackButton(fallbackLocation: '/admin/locations'),
         title: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -348,7 +348,7 @@ class _LocationFormScreenState extends ConsumerState<LocationFormScreen> {
                 SizedBox(
                   width: double.infinity,
                   child: ElevatedButton(
-                    onPressed: () => context.pop(),
+                    onPressed: () => context.popOrGo('/admin/locations'),
                     child: Text(context.l10n.saveLocationButton),
                   ),
                 ),

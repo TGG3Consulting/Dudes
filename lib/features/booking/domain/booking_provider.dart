@@ -34,7 +34,10 @@ final altegioServicesProvider =
     throw Exception('Failed to load services: ${response.status}');
   }
 
-  final json = response.data as Map<String, dynamic>;
+  final payload = response.data as Map<String, dynamic>;
+  final json = payload['data'] is Map<String, dynamic>
+      ? payload['data'] as Map<String, dynamic>
+      : payload;
 
   final rawCategories = json['category'] as List<dynamic>?
       ?? json['categories'] as List<dynamic>?

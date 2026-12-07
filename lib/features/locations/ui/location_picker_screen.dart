@@ -82,7 +82,11 @@ class LocationPickerScreen extends ConsumerWidget {
                   borderRadius: BorderRadius.circular(AppRadius.radiusLg),
                   onTap: () {
                     ref.read(selectedLocationProvider.notifier).state = location;
-                    context.go('/home');
+                    if (context.canPop()) {
+                      context.pop();
+                    } else {
+                      context.go('/home');
+                    }
                   },
                   child: Container(
                     decoration: BoxDecoration(

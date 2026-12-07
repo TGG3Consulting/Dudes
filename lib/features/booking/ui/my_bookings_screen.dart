@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -10,12 +10,15 @@ import '../../../widgets/dudes_app_bar.dart';
 import '../../../widgets/theme_toggle_button.dart' show ThemeToggleButton;
 import '../domain/booking_provider.dart' show cancelBeforeMinutesProvider;
 import '../../bonuses/domain/bonus_provider.dart' show bonusPercentProvider;
-import '../../locations/domain/location_provider.dart';
 import '../../../core/locale/l10n_extension.dart';
 
 // Model for Altegio booking record
 class AltegioRecord {
   final int id;
+  final String? locationId;
+  final String? companyId;
+  final String? localId;
+  final bool cancelled;
   final String? serviceName;
   final double? servicePrice;
   final String? staffName;
@@ -24,6 +27,10 @@ class AltegioRecord {
 
   const AltegioRecord({
     required this.id,
+    this.locationId,
+    this.companyId,
+    this.localId,
+    this.cancelled = false,
     this.serviceName,
     this.servicePrice,
     this.staffName,
@@ -40,6 +47,10 @@ class AltegioRecord {
     }
     return AltegioRecord(
       id: (b['altegio_record_id'] as int?) ?? 0,
+      locationId: b['location_id'] as String?,
+      companyId: (b['locations'] as Map?)?['altegio_branch_id']?.toString(),
+      localId: b['id'] as String?,
+      cancelled: b['status'] == 'cancelled' || b['visit_status'] == 'cancelled',
       serviceName: b['service_name'] as String?,
       servicePrice: (b['price'] as num?)?.toDouble(),
       staffName: b['staff_name'] as String?,
@@ -48,7 +59,10 @@ class AltegioRecord {
     );
   }
 
-  factory AltegioRecord.fromJson(Map<String, dynamic> json) {
+  factory AltegioRecord.fromJson(
+    Map<String, dynamic> json, {
+    AltegioRecord? local,
+  }) {
     DateTime dt;
     final dateField =
         json['date'] as String? ?? json['datetime'] as String? ?? '';
@@ -73,11 +87,14 @@ class AltegioRecord {
       staff = staffMap['name'] as String?;
     }
 
-    final att =
-        (json['visit_attendance'] ?? json['attendance']) as int? ?? 0;
+    final att = (json['visit_attendance'] ?? json['attendance']) as int? ?? 0;
 
     return AltegioRecord(
       id: json['id'] as int? ?? 0,
+      locationId: local?.locationId,
+      companyId: local?.companyId ?? json['company_id']?.toString(),
+      localId: local?.localId,
+      cancelled: local?.cancelled == true || json['deleted'] == true,
       serviceName: svcName,
       servicePrice: svcPrice,
       staffName: staff,
@@ -93,31 +110,68 @@ class AltegioRecord {
     if (parts.length == 1) return parts[0].substring(0, 1).toUpperCase();
     return '${parts[0][0]}${parts[1][0]}'.toUpperCase();
   }
+
+  bool get canCancel => localId != null && companyId != null && !cancelled;
 }
 
-final myBookingsProvider = FutureProvider.autoDispose<List<AltegioRecord>>((ref) async {
-  FunctionResponse result;
+Future<void> cancelOwnBooking(AltegioRecord record) async {
+  final client = Supabase.instance.client;
+  final userId = client.auth.currentUser?.id;
+  final companyId = record.companyId;
+  if (userId == null ||
+      companyId == null ||
+      !record.canCancel ||
+      record.id <= 0) {
+    throw StateError('Missing booking ownership or branch');
+  }
+  final response = await client.functions.invoke(
+    'altegio-cancel',
+    body: {'company_id': companyId, 'record_id': record.id},
+  );
+  if (response.status != 200 || (response.data as Map?)?['success'] != true) {
+    throw StateError('Altegio did not confirm cancellation');
+  }
+  await client
+      .from('bookings')
+      .update({'status': 'cancelled', 'visit_status': 'cancelled'})
+      .eq('id', record.localId!)
+      .eq('user_id', userId)
+      .eq('altegio_record_id', record.id);
+}
+
+final myBookingsProvider =
+    FutureProvider.autoDispose<List<AltegioRecord>>((ref) async {
+  final client = Supabase.instance.client;
+  final userId = client.auth.currentUser?.id;
+  if (userId == null) return [];
+  final rows = await client
+      .from('bookings')
+      .select(
+          'id,location_id,altegio_record_id,service_name,staff_name,price,datetime,status,visit_status,locations(altegio_branch_id)')
+      .eq('user_id', userId)
+      .not('altegio_record_id', 'is', null);
+  final localRecords = {
+    for (final record in rows.map(AltegioRecord.fromLocalDb))
+      if (record.id > 0) record.id: record,
+  };
+  List<dynamic> remoteRecords = [];
   try {
-    result =
-        await Supabase.instance.client.functions.invoke('altegio-records');
-  } on FunctionException catch (e) {
-    throw Exception('Error (${e.status}): ${e.details}');
+    final result = await client.functions.invoke('altegio-records');
+    final body = result.data as Map<String, dynamic>?;
+    remoteRecords = body?['data'] as List? ?? [];
+    if (body == null || (body['error'] != null && remoteRecords.isEmpty)) {
+      throw const FormatException('Booking history unavailable');
+    }
+  } on Exception {
+    if (localRecords.isEmpty) rethrow;
   }
-
-  final body = result.data as Map<String, dynamic>?;
-  if (body == null) throw Exception('Empty response');
-
-  if (body['error'] != null) {
-    final rawList = body['data'] as List? ?? [];
-    if (rawList.isEmpty) throw Exception(body['error']);
+  final records = Map<int, AltegioRecord>.of(localRecords);
+  for (final entry in remoteRecords.whereType<Map<String, dynamic>>()) {
+    final id = entry['id'];
+    if (id is! int || id <= 0) continue;
+    records[id] = AltegioRecord.fromJson(entry, local: localRecords[id]);
   }
-
-  final rawList = body['data'] as List? ?? [];
-  return rawList
-      .cast<Map<String, dynamic>>()
-      .where((r) => r['deleted'] != true)
-      .map((r) => AltegioRecord.fromJson(r))
-      .toList()
+  return records.values.where((record) => !record.cancelled).toList()
     ..sort((a, b) => b.datetime.compareTo(a.datetime));
 });
 
@@ -134,8 +188,6 @@ class _MyBookingsScreenState extends ConsumerState<MyBookingsScreen> {
   @override
   Widget build(BuildContext context) {
     final bookingsAsync = ref.watch(myBookingsProvider);
-    final selectedLocation = ref.watch(selectedLocationProvider);
-    final companyId = selectedLocation?.altegioBranchId?.toString() ?? '40432';
     final cancelBeforeMinutes = ref.watch(cancelBeforeMinutesProvider);
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final ink = context.c.ink;
@@ -219,7 +271,6 @@ class _MyBookingsScreenState extends ConsumerState<MyBookingsScreen> {
                     ),
                   ),
                 ),
-
                 if (_tab == 0) ...[
                   if (upcoming.isEmpty)
                     SliverFillRemaining(
@@ -235,14 +286,17 @@ class _MyBookingsScreenState extends ConsumerState<MyBookingsScreen> {
                   else ...[
                     // Group by date
                     ..._buildUpcomingSliver(upcoming, isDark, ink, inkMuted,
-                        bgRaised, line, lineStrong, now, companyId, cancelBeforeMinutes),
+                        bgRaised, line, lineStrong, now, cancelBeforeMinutes),
                     // New booking CTA
                     SliverPadding(
                       padding: const EdgeInsets.fromLTRB(
                           AppSpace.space5, AppSpace.space4, AppSpace.space5, 0),
                       sliver: SliverToBoxAdapter(
                         child: _NewBookingCard(
-                            isDark: isDark, ink: ink, inkMuted: inkMuted, line: line),
+                            isDark: isDark,
+                            ink: ink,
+                            inkMuted: inkMuted,
+                            line: line),
                       ),
                     ),
                   ],
@@ -267,7 +321,6 @@ class _MyBookingsScreenState extends ConsumerState<MyBookingsScreen> {
                       ),
                     ),
                 ],
-
                 const SliverPadding(
                     padding: EdgeInsets.only(bottom: AppSpace.space8)),
               ],
@@ -287,13 +340,11 @@ class _MyBookingsScreenState extends ConsumerState<MyBookingsScreen> {
     Color line,
     Color lineStrong,
     DateTime now,
-    String companyId,
     int cancelBeforeMinutes,
   ) {
     // Group by "tomorrow" / date string
     final Map<String, List<AltegioRecord>> grouped = {};
-    final tomorrow =
-        DateTime(now.year, now.month, now.day + 1);
+    final tomorrow = DateTime(now.year, now.month, now.day + 1);
 
     for (final b in upcoming) {
       final d = b.datetime;
@@ -331,7 +382,6 @@ class _MyBookingsScreenState extends ConsumerState<MyBookingsScreen> {
                     padding: const EdgeInsets.only(bottom: AppSpace.space3),
                     child: _UpcomingCard(
                         record: entry.value[i],
-                        companyId: companyId,
                         cancelBeforeMinutes: cancelBeforeMinutes),
                   );
                 },
@@ -389,12 +439,10 @@ class _SegItem extends StatelessWidget {
 
 class _UpcomingCard extends ConsumerStatefulWidget {
   final AltegioRecord record;
-  final String companyId;
   final int cancelBeforeMinutes;
 
   const _UpcomingCard({
     required this.record,
-    required this.companyId,
     required this.cancelBeforeMinutes,
   });
 
@@ -437,18 +485,9 @@ class _UpcomingCardState extends ConsumerState<_UpcomingCard> {
 
     setState(() => _cancelling = true);
     try {
-      final result = await Supabase.instance.client.functions.invoke(
-        'altegio-cancel',
-        body: {'company_id': widget.companyId, 'record_id': widget.record.id},
-      );
+      await cancelOwnBooking(widget.record);
       if (!mounted) return;
-      if (result.status == 200) {
-        ref.invalidate(myBookingsProvider);
-      } else {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(context.l10n.snackbarCancelFailed)),
-        );
-      }
+      ref.invalidate(myBookingsProvider);
     } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -458,10 +497,6 @@ class _UpcomingCardState extends ConsumerState<_UpcomingCard> {
     } finally {
       if (mounted) setState(() => _cancelling = false);
     }
-  }
-
-  void _reschedule() {
-    context.push('/booking', extra: {'rescheduleRecordId': widget.record.id});
   }
 
   @override
@@ -490,7 +525,8 @@ class _UpcomingCardState extends ConsumerState<_UpcomingCard> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(_timeStr, style: AppText.amountMd.copyWith(color: ink)),
+                    Text(_timeStr,
+                        style: AppText.amountMd.copyWith(color: ink)),
                     const SizedBox(height: 4),
                     Text(widget.record.serviceName ?? '—',
                         style: AppText.bodyMd
@@ -512,7 +548,8 @@ class _UpcomingCardState extends ConsumerState<_UpcomingCard> {
                 children: [
                   _StatusBadge(record: widget.record, isDark: isDark),
                   const SizedBox(height: AppSpace.space2),
-                  _AvatarBadge(initials: widget.record.initials, isDark: isDark),
+                  _AvatarBadge(
+                      initials: widget.record.initials, isDark: isDark),
                 ],
               ),
             ],
@@ -522,25 +559,20 @@ class _UpcomingCardState extends ConsumerState<_UpcomingCard> {
             Row(
               children: [
                 Expanded(
-                  child: OutlinedButton(
-                    onPressed: _reschedule,
-                    child: Text(context.l10n.buttonReschedule),
-                  ),
-                ),
-                const SizedBox(width: AppSpace.space2),
-                Expanded(
                   child: _cancelling
                       ? const Center(
                           child: SizedBox(
-                            width: 20, height: 20,
+                            width: 20,
+                            height: 20,
                             child: CircularProgressIndicator(strokeWidth: 2),
                           ),
                         )
                       : TextButton(
-                          onPressed: _cancel,
+                          onPressed: widget.record.canCancel ? _cancel : null,
                           child: Text(
                             context.l10n.buttonCancel,
-                            style: AppText.bodySm.copyWith(color: context.c.error),
+                            style:
+                                AppText.bodySm.copyWith(color: context.c.error),
                           ),
                         ),
                 ),
@@ -548,7 +580,8 @@ class _UpcomingCardState extends ConsumerState<_UpcomingCard> {
             )
           else
             Text(
-              context.l10n.modifyUnavailableHint(widget.cancelBeforeMinutes ~/ 60),
+              context.l10n
+                  .modifyUnavailableHint(widget.cancelBeforeMinutes ~/ 60),
               style: AppText.caption.copyWith(color: inkMuted),
             ),
         ],
@@ -617,9 +650,7 @@ class _HistoryItem extends ConsumerWidget {
                 Text(
                   record.serviceName ?? '—',
                   style: AppText.bodyMd.copyWith(
-                    color: isNoShow
-                        ? inkMuted.withValues(alpha: 0.55)
-                        : ink,
+                    color: isNoShow ? inkMuted.withValues(alpha: 0.55) : ink,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -627,20 +658,16 @@ class _HistoryItem extends ConsumerWidget {
                 Text(
                   dateStr,
                   style: AppText.tabular.copyWith(
-                    color: isNoShow
-                        ? inkMuted.withValues(alpha: 0.45)
-                        : inkMuted,
-                    decoration: isNoShow
-                        ? TextDecoration.lineThrough
-                        : null,
+                    color:
+                        isNoShow ? inkMuted.withValues(alpha: 0.45) : inkMuted,
+                    decoration: isNoShow ? TextDecoration.lineThrough : null,
                   ),
                 ),
                 SizedBox(height: 4),
                 if (isCame)
                   Row(
                     children: [
-                      Icon(Icons.check, size: 14,
-                          color: context.c.success),
+                      Icon(Icons.check, size: 14, color: context.c.success),
                       SizedBox(width: 4),
                       Text(
                         context.l10n.visitConfirmedWithBonus(bonus),
@@ -653,13 +680,11 @@ class _HistoryItem extends ConsumerWidget {
                 else if (isNoShow)
                   Row(
                     children: [
-                      Icon(Icons.close, size: 14,
-                          color: context.c.error),
+                      Icon(Icons.close, size: 14, color: context.c.error),
                       SizedBox(width: 4),
                       Text(
                         context.l10n.noShowNoBonuses,
-                        style: AppText.bodySm
-                            .copyWith(color: context.c.error),
+                        style: AppText.bodySm.copyWith(color: context.c.error),
                       ),
                     ],
                   ),
@@ -726,7 +751,7 @@ class _NewBookingCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: () => context.go('/booking'),
+      onTap: () => context.push('/booking'),
       child: Container(
         padding: const EdgeInsets.all(AppSpace.space4),
         decoration: BoxDecoration(
@@ -748,8 +773,8 @@ class _NewBookingCard extends StatelessWidget {
             Expanded(
               child: Text(
                 context.l10n.newBookingCard,
-                style: AppText.bodyMd.copyWith(
-                    color: ink, fontWeight: FontWeight.w600),
+                style: AppText.bodyMd
+                    .copyWith(color: ink, fontWeight: FontWeight.w600),
               ),
             ),
             Icon(Icons.chevron_right, color: inkMuted),
@@ -803,8 +828,7 @@ class _StatusBadge extends StatelessWidget {
       ),
       child: Text(
         label,
-        style: AppText.caption.copyWith(
-            color: fg, fontWeight: FontWeight.w700),
+        style: AppText.caption.copyWith(color: fg, fontWeight: FontWeight.w700),
       ),
     );
   }
@@ -828,8 +852,8 @@ class _AvatarBadge extends StatelessWidget {
       alignment: Alignment.center,
       child: Text(
         initials,
-        style: AppText.caption.copyWith(
-            color: context.c.onAccent, fontWeight: FontWeight.w700),
+        style: AppText.caption
+            .copyWith(color: context.c.onAccent, fontWeight: FontWeight.w700),
       ),
     );
   }

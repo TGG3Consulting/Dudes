@@ -20,11 +20,7 @@ class OrderHistoryScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: DudesAppBar(
-        leading: IconButton(
-          padding: EdgeInsets.zero,
-          icon: Icon(Icons.arrow_back_ios_new, size: 20, color: context.c.ink),
-          onPressed: () => context.canPop() ? context.pop() : context.go('/home'),
-        ),
+        leading: const DudesBackButton(fallbackLocation: '/shop'),
         titleText: context.l10n.myOrdersTitle,
       ),
       body: ordersAsync.when(

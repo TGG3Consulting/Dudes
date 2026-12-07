@@ -234,7 +234,7 @@ class _ConfirmStepState extends ConsumerState<ConfirmStep> {
       try {
         final bookData = bookResult.data as Map<String, dynamic>? ?? {};
         final firstRecord = (bookData['data'] as List?)?.firstOrNull as Map<String, dynamic>?;
-        final recordId = firstRecord?['record_id'] as int?;
+        final recordId = (firstRecord?['record_id'] ?? firstRecord?['id']) as int?;
         final recordHash = firstRecord?['record_hash'] as String?;
         await Supabase.instance.client.from('bookings').insert({
           'user_id': user?.id,

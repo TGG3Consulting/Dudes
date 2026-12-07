@@ -1,6 +1,5 @@
 ﻿import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import '../../../../theme/app_colors.dart';
 import '../../../../theme/app_text.dart';
@@ -21,11 +20,7 @@ class OrderDetailScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: DudesAppBar(
-        leading: IconButton(
-          padding: EdgeInsets.zero,
-          icon: Icon(Icons.arrow_back_ios_new, size: 20, color: context.c.ink),
-          onPressed: () => context.canPop() ? context.pop() : context.go('/home'),
-        ),
+        leading: const DudesBackButton(fallbackLocation: '/orders'),
         titleText: context.l10n.orderDetailTitle,
       ),
       body: orderAsync.when(

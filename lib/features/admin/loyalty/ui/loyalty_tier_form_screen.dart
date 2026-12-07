@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
+import '../../../../core/router/back_navigation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../../core/locale/l10n_extension.dart';
 import '../../../../theme/app_colors.dart';
@@ -75,7 +75,7 @@ class _LoyaltyTierFormScreenState
 
     return Scaffold(
       appBar: DudesAppBar(
-        leading: const DudesBackButton(),
+        leading: const DudesBackButton(fallbackLocation: '/admin/loyalty'),
         title: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -337,7 +337,7 @@ class _LoyaltyTierFormScreenState
                               .eq('id', widget.tierId!);
                         }
                         ref.invalidate(loyaltyTiersProvider);
-                        if (mounted) context.pop();
+                        if (context.mounted) context.popOrGo('/admin/loyalty');
                       } catch (e) {
                         if (mounted) {
                           ScaffoldMessenger.of(context).showSnackBar(

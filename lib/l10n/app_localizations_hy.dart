@@ -1623,7 +1623,9 @@ class AppLocalizationsHy extends AppLocalizations {
   String get selectServiceFirst => 'Նախ ընտրեք ծառայությունը';
 
   @override
-  String get step1Subtitle => 'Քայլ 1/3 · Dude\'s Պուշկինի';
+  String step1Subtitle(String branchName) {
+    return 'Քայլ 1/3 · $branchName';
+  }
 
   @override
   String step2SubtitleTemplate(Object service, Object duration) {
@@ -2044,6 +2046,13 @@ class AppLocalizationsHy extends AppLocalizations {
 
   @override
   String get failedToLoadServices => 'Չհաջողվեց բեռնել ծառայությունները';
+
+  @override
+  String get bookingBranchUnavailable =>
+      'Այս մասնաճյուղում առցանց ամրագրումը դեռ հասանելի չէ';
+
+  @override
+  String get chooseBookingBranch => 'Ընտրեք ամրագրման մասնաճյուղը';
 
   @override
   String get orderStatusShipped => 'Ճանապարհին է';

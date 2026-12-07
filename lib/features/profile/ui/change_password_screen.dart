@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
+import '../../../core/router/back_navigation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_metrics.dart';
@@ -39,7 +39,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
       await Supabase.instance.client.auth.updateUser(
         UserAttributes(password: _newCtrl.text.trim()),
       );
-      if (mounted) context.pop();
+      if (mounted) context.popOrGo('/profile');
     } catch (_) {
     } finally {
       if (mounted) setState(() => _saving = false);
@@ -50,7 +50,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: DudesAppBar(
-        leading: const DudesBackButton(),
+        leading: const DudesBackButton(fallbackLocation: '/profile'),
         titleText: context.l10n.changePasswordTitle,
       ),
       body: Column(

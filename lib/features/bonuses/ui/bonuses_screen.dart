@@ -321,7 +321,7 @@ class _EmptyTransactions extends StatelessWidget {
         ),
         const SizedBox(height: AppSpace.space5),
         ElevatedButton(
-          onPressed: () => context.go('/booking'),
+          onPressed: () => context.push('/booking'),
           child: Text(context.l10n.bookAppointment),
         ),
         const SizedBox(height: AppSpace.space6),

@@ -3193,8 +3193,8 @@ abstract class AppLocalizations {
   /// No description provided for @step1Subtitle.
   ///
   /// In ru, this message translates to:
-  /// **'Шаг 1 из 3 · Dude\'s на Пушкина'**
-  String get step1Subtitle;
+  /// **'Шаг 1 из 3 · {branchName}'**
+  String step1Subtitle(String branchName);
 
   /// No description provided for @step2SubtitleTemplate.
   ///
@@ -3885,6 +3885,18 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Не удалось загрузить услуги'**
   String get failedToLoadServices;
+
+  /// No description provided for @bookingBranchUnavailable.
+  ///
+  /// In ru, this message translates to:
+  /// **'Онлайн-запись в этот филиал пока недоступна'**
+  String get bookingBranchUnavailable;
+
+  /// No description provided for @chooseBookingBranch.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выберите филиал для записи'**
+  String get chooseBookingBranch;
 
   /// No description provided for @orderStatusShipped.
   ///

@@ -106,15 +106,16 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
   }
 
   void _showError(String message) {
+    if (ModalRoute.of(context)?.isCurrent != true) return;
     showDialog(
       context: context,
-      builder: (_) => AlertDialog(
-        title: Text(context.l10n.orderErrorTitle),
+      builder: (dialogContext) => AlertDialog(
+        title: Text(dialogContext.l10n.orderErrorTitle),
         content: Text(message),
         actions: [
           TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: Text(context.l10n.okButton),
+            onPressed: () => Navigator.pop(dialogContext),
+            child: Text(dialogContext.l10n.okButton),
           ),
         ],
       ),
@@ -129,11 +130,7 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
     if (items.isEmpty) {
       return Scaffold(
         appBar: DudesAppBar(
-          leading: IconButton(
-            padding: EdgeInsets.zero,
-            icon: Icon(Icons.arrow_back_ios_new, size: 20, color: context.c.ink),
-            onPressed: () => context.canPop() ? context.pop() : context.go('/home'),
-          ),
+          leading: const DudesBackButton(fallbackLocation: '/cart'),
           titleText: context.l10n.checkoutTitle,
         ),
         body: Center(
@@ -156,11 +153,7 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
 
     return Scaffold(
       appBar: DudesAppBar(
-        leading: IconButton(
-          padding: EdgeInsets.zero,
-          icon: Icon(Icons.arrow_back_ios_new, size: 20, color: context.c.ink),
-          onPressed: () => context.canPop() ? context.pop() : context.go('/home'),
-        ),
+        leading: const DudesBackButton(fallbackLocation: '/cart'),
         titleText: context.l10n.checkoutTitle,
       ),
       body: Column(

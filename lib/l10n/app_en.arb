@@ -585,7 +585,8 @@
   "salonAddressShort": "Pushkina 21",
 
   "selectServiceFirst": "Select a service first",
-  "step1Subtitle": "Step 1 of 3 · Dude's at Pushkina",
+  "step1Subtitle": "Step 1 of 3 · {branchName}",
+  "@step1Subtitle": { "placeholders": { "branchName": { "type": "String" } } },
   "step2SubtitleTemplate": "Step 2 of 3 · {service}, {duration} min",
   "@step2SubtitleTemplate": { "placeholders": { "service": {}, "duration": {} } },
   "step3SubtitleTemplate": "Step 3 of 3 · {staffName}",
@@ -742,6 +743,8 @@
   "@campaignSentAt": { "placeholders": { "dateTime": {} } },
 
   "failedToLoadServices": "Failed to load services",
+  "bookingBranchUnavailable": "Online booking is currently unavailable at this branch",
+  "chooseBookingBranch": "Choose a branch to book",
   "orderStatusShipped": "Shipped",
   "orderStatusDelivered": "Delivered",
   "filterLabelNotVisited": "Not visited",

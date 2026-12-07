@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
+import '../../../../core/router/back_navigation.dart';
 import '../../../../core/locale/l10n_extension.dart';
 import '../../../../theme/app_colors.dart';
 import '../../../../theme/app_metrics.dart';
@@ -114,7 +114,7 @@ class _CreateCampaignScreenState extends ConsumerState<CreateCampaignScreen> {
           SnackBar(content: Text(context.l10n.campaignDraftSavedSnack)),
         );
         if (_isNew) {
-          context.pop();
+          context.popOrGo('/admin/campaigns');
         } else {
           setState(() { _loaded = saved; });
         }
@@ -175,7 +175,7 @@ class _CreateCampaignScreenState extends ConsumerState<CreateCampaignScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text(context.l10n.campaignSentSnack)),
         );
-        context.pop();
+        context.popOrGo('/admin/campaigns');
       }
     } catch (e) {
       if (mounted) {
@@ -195,7 +195,7 @@ class _CreateCampaignScreenState extends ConsumerState<CreateCampaignScreen> {
     try {
       await deleteCampaign(_loaded!.id!);
       ref.invalidate(campaignsProvider);
-      if (mounted) context.pop();
+      if (mounted) context.popOrGo('/admin/campaigns');
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -247,7 +247,7 @@ class _CreateCampaignScreenState extends ConsumerState<CreateCampaignScreen> {
 
     return Scaffold(
       appBar: DudesAppBar(
-        leading: const DudesBackButton(),
+        leading: const DudesBackButton(fallbackLocation: '/admin/campaigns'),
         title: Row(
           mainAxisSize: MainAxisSize.min,
           children: [

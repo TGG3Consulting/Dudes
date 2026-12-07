@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:go_router/go_router.dart';
+import '../core/router/back_navigation.dart';
 
 import '../theme/app_colors.dart';
 import '../theme/app_metrics.dart';
@@ -91,7 +91,9 @@ class DudesAppBar extends StatelessWidget implements PreferredSizeWidget {
 
 /// Кнопка «назад» для шапки
 class DudesBackButton extends StatelessWidget {
-  const DudesBackButton({super.key});
+  const DudesBackButton({super.key, this.fallbackLocation = '/home'});
+
+  final String fallbackLocation;
 
   @override
   Widget build(BuildContext context) {
@@ -101,7 +103,8 @@ class DudesBackButton extends StatelessWidget {
       child: IconButton(
         padding: EdgeInsets.zero,
         icon: Icon(Icons.arrow_back_ios_new, size: 20, color: context.c.ink),
-        onPressed: () => context.canPop() ? context.pop() : context.go('/home'),
+        tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+        onPressed: () => context.popOrGo(fallbackLocation),
       ),
     );
   }

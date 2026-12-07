@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
+import '../../../core/router/back_navigation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_metrics.dart';
@@ -60,7 +60,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
         if (age != null) 'age': age,
       }).eq('id', user.id);
       ref.invalidate(profileProvider);
-      if (mounted) context.pop();
+      if (mounted) context.popOrGo('/profile');
     } catch (_) {
     } finally {
       if (mounted) setState(() => _saving = false);
@@ -83,7 +83,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
 
     return Scaffold(
       appBar: DudesAppBar(
-        leading: const DudesBackButton(),
+        leading: const DudesBackButton(fallbackLocation: '/profile'),
         titleText: context.l10n.editProfileTitle,
       ),
       body: Column(

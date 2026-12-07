@@ -585,7 +585,8 @@
   "salonAddressShort": "Պուշկինի 21",
 
   "selectServiceFirst": "Նախ ընտրեք ծառայությունը",
-  "step1Subtitle": "Քայլ 1/3 · Dude's Պուշկինի",
+  "step1Subtitle": "Քայլ 1/3 · {branchName}",
+  "@step1Subtitle": { "placeholders": { "branchName": { "type": "String" } } },
   "step2SubtitleTemplate": "Քայլ 2/3 · {service}, {duration} րոպե",
   "@step2SubtitleTemplate": { "placeholders": { "service": {}, "duration": {} } },
   "step3SubtitleTemplate": "Քայլ 3/3 · {staffName}",
@@ -742,6 +743,8 @@
   "@campaignSentAt": { "placeholders": { "dateTime": {} } },
 
   "failedToLoadServices": "Չհաջողվեց բեռնել ծառայությունները",
+  "bookingBranchUnavailable": "Այս մասնաճյուղում առցանց ամրագրումը դեռ հասանելի չէ",
+  "chooseBookingBranch": "Ընտրեք ամրագրման մասնաճյուղը",
   "orderStatusShipped": "Ճանապարհին է",
   "orderStatusDelivered": "Առաքված է",
   "filterLabelNotVisited": "Չի եկել",

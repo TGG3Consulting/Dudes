@@ -296,7 +296,7 @@ class HomeScreen extends ConsumerWidget {
                       const SizedBox(height: AppSpace.space4),
                       // btn--primary с иконкой записи (из дизайна B-01 данные)
                       ElevatedButton.icon(
-                        onPressed: () => context.go('/booking'),
+                        onPressed: () => context.push('/booking'),
                         icon: SvgPicture.string(
                           '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">'
                           '<circle cx="6" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/>'
@@ -311,7 +311,7 @@ class HomeScreen extends ConsumerWidget {
                       ),
                     ] else ...[
                       // Empty state
-                      _EmptyBookingBlock(onBook: () => context.go('/booking')),
+                      _EmptyBookingBlock(onBook: () => context.push('/booking')),
                       const SizedBox(height: AppSpace.space4),
                       _ShopQuickLink(onTap: () => context.go('/shop')),
                     ],

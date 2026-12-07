@@ -1,5 +1,6 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../../theme/app_colors.dart';
 import '../../../../theme/app_metrics.dart';
 import '../../../../theme/app_text.dart';
@@ -10,11 +11,13 @@ import '../../../../core/locale/l10n_extension.dart';
 
 class ServiceSelectionStep extends ConsumerStatefulWidget {
   final String companyId;
+  final String branchName;
   final VoidCallback onNext;
 
   const ServiceSelectionStep({
     super.key,
     required this.companyId,
+    required this.branchName,
     required this.onNext,
   });
 
@@ -35,24 +38,42 @@ class _ServiceSelectionStepState extends ConsumerState<ServiceSelectionStep> {
     final line = context.c.line;
 
     return servicesAsync.when(
+      skipLoadingOnRefresh: false,
       loading: () => const Center(child: CircularProgressIndicator()),
-      error: (err, _) => Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(Icons.wifi_off_rounded, size: 48, color: inkMuted),
-            const SizedBox(height: AppSpace.space3),
-            Text(context.l10n.failedToLoadServices,
-                style: AppText.bodyMd.copyWith(color: ink)),
-            const SizedBox(height: AppSpace.space2),
-            ElevatedButton(
-              onPressed: () =>
-                  ref.refresh(altegioServicesProvider(widget.companyId)),
-              child: Text(context.l10n.retry),
+      error: (err, _) {
+        if (err
+            case FunctionException(
+              details: {'error': 'location_not_found' || 'altegio_unavailable'},
+            )) {
+          return Center(
+            child: Padding(
+              padding: const EdgeInsets.all(AppSpace.space5),
+              child: Text(
+                context.l10n.bookingBranchUnavailable,
+                textAlign: TextAlign.center,
+                style: AppText.bodyMd.copyWith(color: ink),
+              ),
             ),
-          ],
-        ),
-      ),
+          );
+        }
+        return Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(Icons.wifi_off_rounded, size: 48, color: inkMuted),
+              const SizedBox(height: AppSpace.space3),
+              Text(context.l10n.failedToLoadServices,
+                  style: AppText.bodyMd.copyWith(color: ink)),
+              const SizedBox(height: AppSpace.space2),
+              ElevatedButton(
+                onPressed: () =>
+                    ref.invalidate(altegioServicesProvider(widget.companyId)),
+                child: Text(context.l10n.retry),
+              ),
+            ],
+          ),
+        );
+      },
       data: (categories) {
         // Flatten all services for filter
         final allServices = categories.expand((c) => c.services).toList();
@@ -80,7 +101,7 @@ class _ServiceSelectionStepState extends ConsumerState<ServiceSelectionStep> {
                   BookingStepDots(current: 0, total: 3),
                   const SizedBox(height: AppSpace.space2),
                   Text(
-                    context.l10n.step1Subtitle,
+                    context.l10n.step1Subtitle(widget.branchName),
                     style: AppText.bodySm.copyWith(color: inkMuted),
                   ),
                   const SizedBox(height: AppSpace.space4),
@@ -93,19 +114,20 @@ class _ServiceSelectionStepState extends ConsumerState<ServiceSelectionStep> {
               height: 36,
               child: ListView.separated(
                 scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.symmetric(horizontal: AppSpace.space5),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: AppSpace.space5),
                 itemCount: categoryNames.length,
-                separatorBuilder: (_, __) =>
-                    SizedBox(width: AppSpace.space2),
+                separatorBuilder: (_, __) => SizedBox(width: AppSpace.space2),
                 itemBuilder: (context, i) {
                   final name = categoryNames[i];
                   final isOn = _filter == name;
-                  final displayName = i == 0 ? context.l10n.filterChipAll : name;
+                  final displayName =
+                      i == 0 ? context.l10n.filterChipAll : name;
                   return GestureDetector(
                     onTap: () => setState(() => _filter = name),
                     child: Container(
-                      padding: EdgeInsets.symmetric(
-                          horizontal: 16, vertical: 8),
+                      padding:
+                          EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                       decoration: BoxDecoration(
                         color: isOn ? context.c.accent : Colors.transparent,
                         border: Border.all(
@@ -178,8 +200,7 @@ class _ServiceCard extends StatelessWidget {
     final ink = context.c.ink;
     final inkMuted = context.c.inkMuted;
     final bgRaised = context.c.bgRaised;
-    final accentWash =
-        context.c.accentWash;
+    final accentWash = context.c.accentWash;
     final line = context.c.line;
 
     final bgColor = isSelected ? accentWash : bgRaised;
@@ -202,9 +223,7 @@ class _ServiceCard extends StatelessWidget {
               width: 40,
               height: 40,
               decoration: BoxDecoration(
-                color: isSelected
-                    ? context.c.accent
-                    : (context.c.bgOverlay),
+                color: isSelected ? context.c.accent : (context.c.bgOverlay),
                 borderRadius: BorderRadius.circular(AppRadius.radiusSm),
               ),
               child: Icon(
@@ -249,8 +268,8 @@ class _ServiceCard extends StatelessWidget {
                       color: context.c.accent,
                       shape: BoxShape.circle,
                     ),
-                    child: Icon(Icons.check,
-                        size: 12, color: context.c.onAccent),
+                    child:
+                        Icon(Icons.check, size: 12, color: context.c.onAccent),
                   ),
                 ],
               ],
@@ -261,4 +280,3 @@ class _ServiceCard extends StatelessWidget {
     );
   }
 }
-
