@@ -15,6 +15,7 @@ import '../../bonuses/domain/bonus_provider.dart';
 import '../../bonuses/domain/bonus_models.dart';
 import '../../notifications/domain/notification_provider.dart';
 import '../../booking/ui/my_bookings_screen.dart';
+import '../../booking/domain/salon_time.dart';
 import '../../../core/locale/l10n_extension.dart';
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
@@ -550,7 +551,7 @@ class _BookingCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final dt = booking.datetime;
+    final dt = salonWallTime(booking.datetime);
     final timeStr = DateFormat('HH:mm').format(dt);
     final service = booking.serviceName ?? context.l10n.homeServiceFallback;
     final staff = booking.staffName;

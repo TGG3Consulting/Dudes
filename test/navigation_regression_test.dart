@@ -5,6 +5,7 @@ import 'package:dudes_barber/features/auth/ui/forgot_password_screen.dart';
 import 'package:dudes_barber/features/bonuses/domain/bonus_provider.dart';
 import 'package:dudes_barber/features/booking/domain/booking_models.dart';
 import 'package:dudes_barber/features/booking/domain/booking_provider.dart';
+import 'package:dudes_barber/features/booking/domain/salon_time.dart';
 import 'package:dudes_barber/features/booking/ui/booking_flow_screen.dart';
 import 'package:dudes_barber/features/booking/ui/my_bookings_screen.dart';
 import 'package:dudes_barber/features/locations/domain/location_provider.dart';
@@ -153,7 +154,7 @@ void main() {
       'location_id': 'komitas',
       'altegio_record_id': 7,
       'datetime': '2026-12-13T12:00:00+04:00',
-      'locations': {'altegio_branch_id': 1414852},
+      'locations': {'altegio_branch_id': 1414852, 'address': 'Komitas 2'},
     });
     final merged = AltegioRecord.fromJson({
       'id': 7,
@@ -162,9 +163,20 @@ void main() {
     }, local: local);
     expect(merged.canCancel, isTrue);
     expect(merged.companyId, '1414852');
+    expect(merged.address, 'Komitas 2');
     expect(merged.localId, 'owned-record');
     expect(AltegioRecord.fromJson({'id': 7, 'company_id': 40432}).canCancel,
         isFalse);
+  });
+
+  test('Booking timestamps without offsets use Yerevan time', () {
+    final vendorTime = parseSalonDateTime('2026-12-13T11:00:00');
+    expect(vendorTime, DateTime.utc(2026, 12, 13, 7));
+    expect(salonWallTime(vendorTime!).hour, 11);
+    expect(
+      salonWallTime(DateTime.utc(2026, 12, 12, 22)).day,
+      13,
+    );
   });
 
   setUp(() {

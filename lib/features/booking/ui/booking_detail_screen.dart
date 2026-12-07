@@ -8,6 +8,7 @@ import '../../../theme/app_text.dart';
 import '../../../widgets/dudes_app_bar.dart';
 import '../../../widgets/theme_toggle_button.dart' show ThemeToggleButton;
 import 'my_bookings_screen.dart';
+import '../domain/salon_time.dart';
 import '../../../core/locale/l10n_extension.dart';
 import '../../../core/locale/locale_provider.dart';
 
@@ -37,7 +38,7 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
     } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(context.l10n.snackbarConnectionError)),
+          SnackBar(content: Text(context.l10n.snackbarCancelFailed)),
         );
       }
     } finally {
@@ -93,8 +94,10 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
           }
 
           final r = record;
-          final dateStr = _formatDatetime(r.datetime.toLocal(), lang);
-          final timeStr = _formatTime(r.datetime.toLocal());
+          final salonTime = salonWallTime(r.datetime);
+          final dateStr = _formatDatetime(salonTime, lang);
+          final timeStr = _formatTime(salonTime);
+          final address = r.address;
 
           return Stack(
             children: [
@@ -129,8 +132,7 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
                                         CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        context.l10n
-                                            .detailHeaderTomorrow(dateStr),
+                                        dateStr,
                                         style: AppText.caption.copyWith(
                                           color: context.c.accent,
                                           fontWeight: FontWeight.w700,
@@ -197,44 +199,32 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
 
                           const SizedBox(height: AppSpace.space4),
 
-                          // Location card
-                          Container(
-                            padding: const EdgeInsets.all(AppSpace.space4),
-                            decoration: BoxDecoration(
-                              color: context.c.bgRaised,
-                              border: Border.all(color: line),
-                              borderRadius:
-                                  BorderRadius.circular(AppRadius.radiusMd),
-                            ),
-                            child: Row(
-                              children: [
-                                Icon(Icons.location_on_outlined,
-                                    size: 20, color: inkMuted),
-                                const SizedBox(width: AppSpace.space3),
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        context.l10n.locationAddress,
-                                        style: AppText.bodyMd.copyWith(
-                                            color: ink,
-                                            fontWeight: FontWeight.w600),
+                          if (address != null && address.isNotEmpty)
+                            Container(
+                              padding: const EdgeInsets.all(AppSpace.space4),
+                              decoration: BoxDecoration(
+                                color: context.c.bgRaised,
+                                border: Border.all(color: line),
+                                borderRadius:
+                                    BorderRadius.circular(AppRadius.radiusMd),
+                              ),
+                              child: Row(
+                                children: [
+                                  Icon(Icons.location_on_outlined,
+                                      size: 20, color: inkMuted),
+                                  const SizedBox(width: AppSpace.space3),
+                                  Expanded(
+                                    child: Text(
+                                      address,
+                                      style: AppText.bodyMd.copyWith(
+                                        color: ink,
+                                        fontWeight: FontWeight.w600,
                                       ),
-                                      const SizedBox(height: 2),
-                                      Text(
-                                        context.l10n.locationOpenInMaps,
-                                        style: AppText.bodySm
-                                            .copyWith(color: inkMuted),
-                                      ),
-                                    ],
+                                    ),
                                   ),
-                                ),
-                                Icon(Icons.chevron_right, color: inkMuted),
-                              ],
+                                ],
+                              ),
                             ),
-                          ),
                         ],
                       ),
                     ),

@@ -9,6 +9,7 @@ import '../../../theme/app_text.dart';
 import '../../../widgets/dudes_app_bar.dart';
 import '../../../widgets/theme_toggle_button.dart' show ThemeToggleButton;
 import '../domain/booking_provider.dart' show cancelBeforeMinutesProvider;
+import '../domain/salon_time.dart';
 import '../../bonuses/domain/bonus_provider.dart' show bonusPercentProvider;
 import '../../../core/locale/l10n_extension.dart';
 
@@ -18,6 +19,7 @@ class AltegioRecord {
   final String? locationId;
   final String? companyId;
   final String? localId;
+  final String? address;
   final bool cancelled;
   final String? serviceName;
   final double? servicePrice;
@@ -30,6 +32,7 @@ class AltegioRecord {
     this.locationId,
     this.companyId,
     this.localId,
+    this.address,
     this.cancelled = false,
     this.serviceName,
     this.servicePrice,
@@ -41,7 +44,7 @@ class AltegioRecord {
   factory AltegioRecord.fromLocalDb(Map<String, dynamic> b) {
     DateTime dt;
     try {
-      dt = DateTime.parse(b['datetime'] as String? ?? '');
+      dt = parseSalonDateTime(b['datetime'] as String?) ?? DateTime.now();
     } catch (_) {
       dt = DateTime.now();
     }
@@ -50,12 +53,17 @@ class AltegioRecord {
       locationId: b['location_id'] as String?,
       companyId: (b['locations'] as Map?)?['altegio_branch_id']?.toString(),
       localId: b['id'] as String?,
+      address: (b['locations'] as Map?)?['address'] as String?,
       cancelled: b['status'] == 'cancelled' || b['visit_status'] == 'cancelled',
       serviceName: b['service_name'] as String?,
       servicePrice: (b['price'] as num?)?.toDouble(),
       staffName: b['staff_name'] as String?,
       datetime: dt,
-      attendance: 1,
+      attendance: switch (b['visit_status']) {
+        'completed' => 1,
+        'no_show' => -1,
+        _ => 2,
+      },
     );
   }
 
@@ -67,7 +75,7 @@ class AltegioRecord {
     final dateField =
         json['date'] as String? ?? json['datetime'] as String? ?? '';
     try {
-      dt = DateTime.parse(dateField);
+      dt = parseSalonDateTime(dateField) ?? local?.datetime ?? DateTime.now();
     } catch (_) {
       dt = DateTime.now();
     }
@@ -94,6 +102,7 @@ class AltegioRecord {
       locationId: local?.locationId,
       companyId: local?.companyId ?? json['company_id']?.toString(),
       localId: local?.localId,
+      address: local?.address,
       cancelled: local?.cancelled == true || json['deleted'] == true,
       serviceName: svcName,
       servicePrice: svcPrice,
@@ -147,7 +156,7 @@ final myBookingsProvider =
   final rows = await client
       .from('bookings')
       .select(
-          'id,location_id,altegio_record_id,service_name,staff_name,price,datetime,status,visit_status,locations(altegio_branch_id)')
+          'id,location_id,altegio_record_id,service_name,staff_name,price,datetime,status,visit_status,locations(altegio_branch_id,address)')
       .eq('user_id', userId)
       .not('altegio_record_id', 'is', null);
   final localRecords = {
@@ -344,10 +353,12 @@ class _MyBookingsScreenState extends ConsumerState<MyBookingsScreen> {
   ) {
     // Group by "tomorrow" / date string
     final Map<String, List<AltegioRecord>> grouped = {};
-    final tomorrow = DateTime(now.year, now.month, now.day + 1);
+    final salonNow = salonWallTime(now);
+    final tomorrow =
+        DateTime.utc(salonNow.year, salonNow.month, salonNow.day + 1);
 
     for (final b in upcoming) {
-      final d = b.datetime;
+      final d = salonWallTime(b.datetime);
       String key;
       if (d.year == tomorrow.year &&
           d.month == tomorrow.month &&
@@ -458,7 +469,7 @@ class _UpcomingCardState extends ConsumerState<_UpcomingCard> {
       );
 
   String get _timeStr {
-    final dt = widget.record.datetime.toLocal();
+    final dt = salonWallTime(widget.record.datetime);
     return '${dt.hour.toString().padLeft(2, '0')}:${dt.minute.toString().padLeft(2, '0')}';
   }
 
@@ -608,7 +619,7 @@ class _HistoryItem extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final bonusFraction = ref.watch(bonusPercentProvider);
-    final dt = record.datetime.toLocal();
+    final dt = salonWallTime(record.datetime);
     final dateStr =
         '${dt.day.toString().padLeft(2, '0')}.${dt.month.toString().padLeft(2, '0')} · '
         '${dt.hour.toString().padLeft(2, '0')}:${dt.minute.toString().padLeft(2, '0')} · '

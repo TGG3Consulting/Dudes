@@ -6,6 +6,7 @@ import '../../../../theme/app_metrics.dart';
 import '../../../../theme/app_text.dart';
 import '../../domain/booking_models.dart';
 import '../../domain/booking_provider.dart';
+import '../../domain/salon_time.dart';
 import 'booking_widgets.dart';
 import '../../../../core/locale/l10n_extension.dart';
 import '../../../../core/locale/locale_provider.dart';
@@ -23,7 +24,7 @@ class DateTimeStep extends ConsumerStatefulWidget {
 class _DateTimeStepState extends ConsumerState<DateTimeStep> {
   // Show 7 days from today
   late DateTime _selectedDate;
-  final DateTime _today = DateTime.now();
+  final DateTime _today = salonWallTime(DateTime.now());
 
   @override
   void initState() {

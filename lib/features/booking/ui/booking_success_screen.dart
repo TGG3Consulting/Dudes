@@ -9,6 +9,7 @@ import '../../../widgets/dudes_app_bar.dart';
 import '../../../widgets/theme_toggle_button.dart' show ThemeToggleButton;
 import '../../../core/locale/l10n_extension.dart';
 import '../../bonuses/domain/bonus_provider.dart' show bonusPercentProvider;
+import '../domain/salon_time.dart';
 
 class BookingSuccessScreen extends ConsumerWidget {
   final String serviceName;
@@ -26,7 +27,9 @@ class BookingSuccessScreen extends ConsumerWidget {
 
   String _formatDatetime(String dt, String lang) {
     try {
-      final d = DateTime.parse(dt).toLocal();
+      final instant = parseSalonDateTime(dt);
+      if (instant == null) return dt;
+      final d = salonWallTime(instant);
       final time =
           '${d.hour.toString().padLeft(2, '0')}:${d.minute.toString().padLeft(2, '0')}';
       return '${DateFormat('E, d MMMM', lang).format(d)} · $time';
