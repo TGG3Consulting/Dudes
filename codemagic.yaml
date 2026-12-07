@@ -123,10 +123,18 @@ workflows:
           ipa_check_dir="$(mktemp -d)"
           trap 'rm -rf "$ipa_check_dir"' EXIT
           set -- build/ios/ipa/*.ipa
-          test "$#" -eq 1
+          if [ "$#" -ne 1 ] || [ ! -f "$1" ]; then
+            echo "Expected a single signed IPA in build/ios/ipa" >&2
+            exit 1
+          fi
           unzip -q "$1" -d "$ipa_check_dir"
-          codesign -d --entitlements - "$ipa_check_dir/Payload/Runner.app" > "$ipa_check_dir/entitlements.plist"
-          test "$(/usr/libexec/PlistBuddy -c 'Print :aps-environment' "$ipa_check_dir/entitlements.plist")" = production
+          codesign --display --entitlements - --xml "$ipa_check_dir/Payload/Runner.app" > "$ipa_check_dir/entitlements.plist"
+          apns_environment="$(plutil -extract aps-environment raw -o - "$ipa_check_dir/entitlements.plist")"
+          if [ "$apns_environment" != production ]; then
+            echo "Signed IPA must use production APNs, found: $apns_environment" >&2
+            exit 1
+          fi
+          echo "Signed IPA has production APNs"
     artifacts:
       - build/ios/ipa/*.ipa
       - /tmp/xcodebuild_logs/*.log
