@@ -16,6 +16,7 @@ class BookingSuccessScreen extends ConsumerWidget {
   final String staffName;
   final String datetime;
   final double? price;
+  final String? address;
 
   const BookingSuccessScreen({
     super.key,
@@ -23,6 +24,7 @@ class BookingSuccessScreen extends ConsumerWidget {
     required this.staffName,
     required this.datetime,
     this.price,
+    this.address,
   });
 
   String _formatDatetime(String dt, String lang) {
@@ -126,9 +128,9 @@ class BookingSuccessScreen extends ConsumerWidget {
                               ink: ink,
                               inkMuted: inkMuted,
                               line: line),
-                          _KvRow(
+                          if (address?.isNotEmpty == true) _KvRow(
                               label: context.l10n.detailLabelSalon,
-                              value: context.l10n.salonAddressShort,
+                              value: address!,
                               ink: ink,
                               inkMuted: inkMuted,
                               line: line),

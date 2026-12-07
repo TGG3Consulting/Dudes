@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:dudes_barber/features/auth/domain/auth_provider.dart';
 import 'package:dudes_barber/features/auth/ui/forgot_password_screen.dart';
+import 'package:dudes_barber/features/bonuses/domain/bonus_models.dart';
 import 'package:dudes_barber/features/bonuses/domain/bonus_provider.dart';
 import 'package:dudes_barber/features/booking/domain/booking_models.dart';
 import 'package:dudes_barber/features/booking/domain/booking_provider.dart';
@@ -10,6 +11,7 @@ import 'package:dudes_barber/features/booking/ui/booking_flow_screen.dart';
 import 'package:dudes_barber/features/booking/ui/my_bookings_screen.dart';
 import 'package:dudes_barber/features/locations/domain/location_provider.dart';
 import 'package:dudes_barber/features/locations/ui/location_picker_screen.dart';
+import 'package:dudes_barber/features/profile/ui/profile_screen.dart';
 import 'package:dudes_barber/features/shop/cart/ui/cart_screen.dart';
 import 'package:dudes_barber/features/shop/domain/shop_models.dart';
 import 'package:dudes_barber/features/shop/domain/shop_provider.dart';
@@ -35,6 +37,13 @@ const _linkedBranch = LocationModel(
   address: 'Komitas 2',
   city: 'Yerevan',
   altegioBranchId: 101,
+);
+const _pushkinBranch = LocationModel(
+  id: 'pushkin',
+  name: 'Pushkin',
+  address: '31 Pushkin Street',
+  city: 'Yerevan',
+  altegioBranchId: 102,
 );
 const _services = [
   ServiceCategoryModel(
@@ -107,6 +116,7 @@ Future<GoRouter> _open(
           GoRoute(
               path: '/locations',
               builder: (_, __) => const LocationPickerScreen()),
+          GoRoute(path: '/account', builder: (_, __) => const ProfileScreen()),
           GoRoute(
               path: '/shop',
               builder: (context, _) => Scaffold(
@@ -293,6 +303,55 @@ void main() {
   });
 
   testWidgets(
+      'Leaving booking preserves the exact step and a new booking clears it',
+      (tester) async {
+    final queriedCompanies = <String>[];
+    final router = await _open(tester, '/home', overrides: [
+      locationsProvider
+          .overrideWith((ref) async => [_linkedBranch, _pushkinBranch]),
+      altegioServicesProvider.overrideWith((ref, id) async {
+        queriedCompanies.add(id);
+        return _services;
+      }),
+      altegioStaffProvider.overrideWith((ref, params) async => []),
+      altegioSlotsProvider.overrideWith((ref, params) async => []),
+    ]);
+    final homeBooking = find.text('Open booking tab');
+    final scope = ProviderScope.containerOf(tester.element(homeBooking));
+    scope.read(selectedLocationProvider.notifier).state = _pushkinBranch;
+    await tester.tap(homeBooking);
+    await tester.pumpAndSettle();
+    expect(queriedCompanies, isEmpty);
+    await tester.tap(find.text('Komitas'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('QA Haircut'));
+    await tester.pumpAndSettle();
+    expect(find.text('BARBER'), findsOneWidget);
+    await tester.tap(find.byIcon(Icons.close));
+    await tester.pumpAndSettle();
+    await tester.tap(homeBooking);
+    await tester.pumpAndSettle();
+    expect(find.byType(AlertDialog), findsOneWidget);
+    await tester.tap(find.text('Continue booking'));
+    await tester.pumpAndSettle();
+    expect(find.text('BARBER'), findsOneWidget);
+    expect(scope.read(bookingDraftProvider).selectedService?.altegioId, 24);
+    router.go('/profile');
+    await tester.pumpAndSettle();
+    router.go('/booking');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Start a new booking'));
+    await tester.pumpAndSettle();
+    expect(find.text('Komitas'), findsOneWidget);
+    expect(find.text('Pushkin'), findsOneWidget);
+    expect(scope.read(bookingDraftProvider).selectedService, isNull);
+    await tester.tap(find.text('Pushkin'));
+    await tester.pumpAndSettle();
+    expect(find.text('Step 1 of 3 · Pushkin'), findsOneWidget);
+    expect(queriedCompanies, ['101', '102']);
+  });
+
+  testWidgets(
       'Cancel and confirm close only the cart dialog inside a ShellRoute',
       (tester) async {
     await _open(tester, '/shop');
@@ -343,6 +402,33 @@ void main() {
       expect(email, findsOneWidget);
     }
     expect(auth.sends, 2);
+  });
+
+  testWidgets(
+      'Profile displays the selected active salon from the current directory',
+      (tester) async {
+    tester.view.physicalSize = const Size(440, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final router = await _open(tester, '/account', overrides: [
+      profileProvider.overrideWith((ref) async => {'full_name': 'QA Client'}),
+      isAdminProvider.overrideWithValue(false),
+      userBonusProvider.overrideWith(
+          (ref) async => const UserBonus(balance: 0, visitCount: 0)),
+      currentTierProvider.overrideWith((ref) => const AsyncData(null)),
+      myOrdersProvider.overrideWith((ref) async => []),
+      locationsProvider
+          .overrideWith((ref) async => [_linkedBranch, _pushkinBranch]),
+    ]);
+    expect(find.text('Not selected'), findsOneWidget);
+    router.push('/locations');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Komitas'));
+    await tester.pumpAndSettle();
+    expect(find.byType(ProfileScreen), findsOneWidget);
+    expect(find.text('Komitas'), findsOneWidget);
+    expect(find.text('Pushkina'), findsNothing);
   });
 
   testWidgets(

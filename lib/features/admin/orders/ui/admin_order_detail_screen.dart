@@ -315,7 +315,7 @@ class _AdminOrderDetailScreenState
                   child: Column(
                     children: [
                       _KVRow(label: context.l10n.paymentLabel, value: context.l10n.paymentValue),
-                      _KVRow(label: context.l10n.pickupLabel, value: context.l10n.pickupAddress),
+                      _KVRow(label: context.l10n.pickupLabel, value: context.l10n.noSalonSelected),
                       if (order != null) ...[
                         _KVRow(
                             label: context.l10n.createdLabel,

@@ -98,7 +98,10 @@ class StaffSelectionStep extends ConsumerWidget {
                         isSelected: isSelected,
                         isDark: isDark,
                         onTap: () {
-                          ref.read(bookingDraftProvider).selectedStaff = staff;
+                          if (draft.selectedStaff?.altegioId != staff.altegioId) {
+                            draft.selectedStaff = staff;
+                            draft.clearSlot();
+                          }
                           onNext();
                         },
                       ),
@@ -108,7 +111,10 @@ class StaffSelectionStep extends ConsumerWidget {
                   _AnyBarberCard(
                     isDark: isDark,
                     onTap: () {
-                      ref.read(bookingDraftProvider).selectedStaff = null;
+                      if (draft.selectedStaff != null) {
+                        draft.selectedStaff = null;
+                        draft.clearSlot();
+                      }
                       onNext();
                     },
                   ),

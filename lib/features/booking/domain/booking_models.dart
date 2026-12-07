@@ -41,7 +41,8 @@ class ServiceModel {
       altegioId: json['id'] as int,
       name: json['title'] as String? ?? json['name'] as String? ?? '',
       durationMinutes: (json['seance_length'] as num?)?.toInt() ??
-          (json['duration'] as num?)?.toInt() ?? 30,
+          (json['duration'] as num?)?.toInt() ??
+          30,
       price: (json['price_min'] as num?)?.toDouble() ??
           (json['price'] as num?)?.toDouble() ??
           0.0,
@@ -66,7 +67,8 @@ class StaffModel {
   String get initials {
     final parts = name.trim().split(' ');
     if (parts.length >= 2) return '${parts[0][0]}${parts[1][0]}'.toUpperCase();
-    if (parts.isNotEmpty && parts[0].isNotEmpty) return parts[0][0].toUpperCase();
+    if (parts.isNotEmpty && parts[0].isNotEmpty)
+      return parts[0][0].toUpperCase();
     return '?';
   }
 
@@ -95,15 +97,17 @@ class TimeSlotModel {
 }
 
 class BookingDraft {
+  String serviceFilter = '';
+  DateTime? browsingDate;
+  String comment = '';
+  bool isSubmitting = false;
   ServiceModel? selectedService;
   StaffModel? selectedStaff;
   DateTime? selectedDate;
   String? selectedTime;
   String? selectedDatetime;
 
-  void clear() {
-    selectedService = null;
-    selectedStaff = null;
+  void clearSlot() {
     selectedDate = null;
     selectedTime = null;
     selectedDatetime = null;

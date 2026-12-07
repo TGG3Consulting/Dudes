@@ -934,12 +934,6 @@ abstract class AppLocalizations {
   /// **'Цена'**
   String get detailLabelPrice;
 
-  /// No description provided for @locationAddress.
-  ///
-  /// In ru, this message translates to:
-  /// **'Пушкина 21, Ереван'**
-  String get locationAddress;
-
   /// No description provided for @locationOpenInMaps.
   ///
   /// In ru, this message translates to:
@@ -1197,12 +1191,6 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Номер'**
   String get orderNumber;
-
-  /// No description provided for @pickupAddress.
-  ///
-  /// In ru, this message translates to:
-  /// **'Пушкина 21, Ереван'**
-  String get pickupAddress;
 
   /// No description provided for @orderCollectNotice.
   ///
@@ -3166,23 +3154,11 @@ abstract class AppLocalizations {
   /// **'От 15 000 ֏'**
   String get promoCard2Subtitle;
 
-  /// No description provided for @salonShortName.
+  /// No description provided for @noSalonSelected.
   ///
   /// In ru, this message translates to:
-  /// **'Пушкина'**
-  String get salonShortName;
-
-  /// No description provided for @salonFullName.
-  ///
-  /// In ru, this message translates to:
-  /// **'Dude\'s на Пушкина'**
-  String get salonFullName;
-
-  /// No description provided for @salonAddressShort.
-  ///
-  /// In ru, this message translates to:
-  /// **'Пушкина 21'**
-  String get salonAddressShort;
+  /// **'Не выбран'**
+  String get noSalonSelected;
 
   /// No description provided for @selectServiceFirst.
   ///
@@ -3898,6 +3874,24 @@ abstract class AppLocalizations {
   /// **'Выберите филиал для записи'**
   String get chooseBookingBranch;
 
+  /// No description provided for @resumeBookingPrompt.
+  ///
+  /// In ru, this message translates to:
+  /// **'Продолжить незавершённую запись?'**
+  String get resumeBookingPrompt;
+
+  /// No description provided for @resumeBooking.
+  ///
+  /// In ru, this message translates to:
+  /// **'Продолжить запись'**
+  String get resumeBooking;
+
+  /// No description provided for @startNewBooking.
+  ///
+  /// In ru, this message translates to:
+  /// **'Создать новую'**
+  String get startNewBooking;
+
   /// No description provided for @orderStatusShipped.
   ///
   /// In ru, this message translates to:
@@ -4042,12 +4036,6 @@ abstract class AppLocalizations {
   /// **'Ожидает'**
   String get bookingStatusPending;
 
-  /// No description provided for @pickupAddressFull.
-  ///
-  /// In ru, this message translates to:
-  /// **'Пушкина 21, Ереван'**
-  String get pickupAddressFull;
-
   /// No description provided for @productsFallbackTitle.
   ///
   /// In ru, this message translates to:
@@ -4083,12 +4071,6 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'За 3 часа'**
   String get reminderOffset2;
-
-  /// No description provided for @reminderPreview2.
-  ///
-  /// In ru, this message translates to:
-  /// **'Сегодня в 14:30, Пушкина 21'**
-  String get reminderPreview2;
 
   /// No description provided for @reminderSendsAt2.
   ///
@@ -4173,48 +4155,6 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'К'**
   String get thousandSuffix;
-
-  /// No description provided for @locationNamePushkin.
-  ///
-  /// In ru, this message translates to:
-  /// **'Dude\'s на Пушкина'**
-  String get locationNamePushkin;
-
-  /// No description provided for @locationAddressPushkin.
-  ///
-  /// In ru, this message translates to:
-  /// **'Пушкина 21, Ереван'**
-  String get locationAddressPushkin;
-
-  /// No description provided for @locationNameNorthern.
-  ///
-  /// In ru, this message translates to:
-  /// **'Dude\'s · Северный'**
-  String get locationNameNorthern;
-
-  /// No description provided for @locationAddressNorthern.
-  ///
-  /// In ru, this message translates to:
-  /// **'Северный проспект 8'**
-  String get locationAddressNorthern;
-
-  /// No description provided for @locationNameArabkir.
-  ///
-  /// In ru, this message translates to:
-  /// **'Dude\'s · Арабкир'**
-  String get locationNameArabkir;
-
-  /// No description provided for @locationAddressArabkir.
-  ///
-  /// In ru, this message translates to:
-  /// **'Комитаса 44/2'**
-  String get locationAddressArabkir;
-
-  /// No description provided for @locationNameArabkirGenitive.
-  ///
-  /// In ru, this message translates to:
-  /// **'Арабкира'**
-  String get locationNameArabkirGenitive;
 
   /// No description provided for @workdaysMondayFriday.
   ///
@@ -4413,6 +4353,66 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Отправлено {dateTime}'**
   String campaignSentAtInfo(Object dateTime);
+
+  /// No description provided for @requestFailed.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не удалось выполнить запрос. Попробуйте ещё раз.'**
+  String get requestFailed;
+
+  /// No description provided for @fieldRequired.
+  ///
+  /// In ru, this message translates to:
+  /// **'Обязательное поле'**
+  String get fieldRequired;
+
+  /// No description provided for @locationCityLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Город'**
+  String get locationCityLabel;
+
+  /// No description provided for @invalidHttpsUrl.
+  ///
+  /// In ru, this message translates to:
+  /// **'Введите адрес с https://'**
+  String get invalidHttpsUrl;
+
+  /// No description provided for @locationWeekdays.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пн–Пт'**
+  String get locationWeekdays;
+
+  /// No description provided for @locationSaturday.
+  ///
+  /// In ru, this message translates to:
+  /// **'Суббота'**
+  String get locationSaturday;
+
+  /// No description provided for @locationSunday.
+  ///
+  /// In ru, this message translates to:
+  /// **'Воскресенье'**
+  String get locationSunday;
+
+  /// No description provided for @invalidWorkingHours.
+  ///
+  /// In ru, this message translates to:
+  /// **'Укажите часы в формате 10:00–21:00'**
+  String get invalidWorkingHours;
+
+  /// No description provided for @locationHasBookings.
+  ///
+  /// In ru, this message translates to:
+  /// **'У филиала есть связанные записи. Его можно выключить.'**
+  String get locationHasBookings;
+
+  /// No description provided for @saleStorageLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'ID склада Altegio'**
+  String get saleStorageLabel;
 }
 
 class _AppLocalizationsDelegate

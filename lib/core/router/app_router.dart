@@ -127,6 +127,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                 serviceName: extra['service'] as String? ?? '',
                 staffName: extra['staff'] as String? ?? '',
                 datetime: extra['datetime'] as String? ?? '',
+                address: extra['address'] as String?,
+                price: (extra['price'] as num?)?.toDouble(),
               );
             },
           ),

@@ -27,10 +27,10 @@ class ServiceSelectionStep extends ConsumerStatefulWidget {
 }
 
 class _ServiceSelectionStepState extends ConsumerState<ServiceSelectionStep> {
-  String _filter = '';
-
   @override
   Widget build(BuildContext context) {
+    final draft = ref.watch(bookingDraftProvider);
+    final filter = draft.serviceFilter;
     final servicesAsync = ref.watch(altegioServicesProvider(widget.companyId));
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final ink = context.c.ink;
@@ -79,14 +79,14 @@ class _ServiceSelectionStepState extends ConsumerState<ServiceSelectionStep> {
         final allServices = categories.expand((c) => c.services).toList();
         final categoryNames = ['', ...categories.map((c) => c.name)];
 
-        final filteredServices = _filter == ''
+        final filteredServices = filter.isEmpty
             ? allServices
             : categories
-                .where((c) => c.name == _filter)
+                .where((c) => c.name == filter)
                 .expand((c) => c.services)
                 .toList();
 
-        final selectedService = ref.watch(bookingDraftProvider).selectedService;
+        final selectedService = draft.selectedService;
 
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -120,11 +120,11 @@ class _ServiceSelectionStepState extends ConsumerState<ServiceSelectionStep> {
                 separatorBuilder: (_, __) => SizedBox(width: AppSpace.space2),
                 itemBuilder: (context, i) {
                   final name = categoryNames[i];
-                  final isOn = _filter == name;
+                  final isOn = filter == name;
                   final displayName =
                       i == 0 ? context.l10n.filterChipAll : name;
                   return GestureDetector(
-                    onTap: () => setState(() => _filter = name),
+                    onTap: () => setState(() => draft.serviceFilter = name),
                     child: Container(
                       padding:
                           EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -168,7 +168,11 @@ class _ServiceSelectionStepState extends ConsumerState<ServiceSelectionStep> {
                     isSelected: isSelected,
                     isDark: isDark,
                     onTap: () {
-                      ref.read(bookingDraftProvider).selectedService = svc;
+                      if (draft.selectedService?.altegioId != svc.altegioId) {
+                        draft.selectedService = svc;
+                        draft.selectedStaff = null;
+                        draft.clearSlot();
+                      }
                       widget.onNext();
                     },
                   );

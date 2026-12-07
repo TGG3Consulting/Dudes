@@ -10,6 +10,7 @@ import '../../auth/domain/auth_provider.dart';
 import '../../bonuses/domain/bonus_provider.dart';
 import '../../bonuses/domain/bonus_models.dart';
 import '../../shop/domain/shop_provider.dart';
+import '../../locations/domain/location_provider.dart';
 import '../../../core/locale/l10n_extension.dart';
 import '../../../core/locale/locale_provider.dart';
 
@@ -34,6 +35,7 @@ class ProfileScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final user = ref.watch(currentUserProvider);
+    final selectedSalon = ref.watch(activeSelectedLocationProvider);
     final profileAsync = ref.watch(profileProvider);
     final isAdmin = ref.watch(isAdminProvider);
     final bonusAsync = ref.watch(userBonusProvider);
@@ -260,9 +262,13 @@ class ProfileScreen extends ConsumerWidget {
                   label: context.l10n.salonNavLabel,
                   onTap: () => context.push('/locations'),
                   line: context.c.line,
-                  trailing: Text(
-                    context.l10n.salonShortName,
-                    style: AppText.bodySm.copyWith(color: context.c.inkMuted),
+                  trailing: Flexible(
+                    child: Text(
+                      selectedSalon?.name ?? context.l10n.noSalonSelected,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppText.bodySm.copyWith(color: context.c.inkMuted),
+                    ),
                   ),
                 ),
                 _NavRow(

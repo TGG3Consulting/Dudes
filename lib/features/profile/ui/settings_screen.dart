@@ -8,6 +8,7 @@ import '../../../theme/app_metrics.dart';
 import '../../../theme/app_text.dart';
 import '../../../widgets/dudes_app_bar.dart';
 import '../../../core/locale/l10n_extension.dart';
+import '../../../core/providers/package_info_provider.dart';
 
 class _NotifNotifier extends StateNotifier<bool> {
   final String _key;
@@ -40,6 +41,7 @@ class SettingsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final lang = ref.watch(localeProvider).languageCode;
+    final version = ref.watch(packageInfoProvider).valueOrNull;
     final themeMode = ref.watch(themeModeProvider);
     final notifBooking = ref.watch(_notifBookingProvider);
     final notifPromo = ref.watch(_notifPromoProvider);
@@ -228,9 +230,9 @@ class SettingsScreen extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: AppSpace.space2),
-          Center(
+          if (version != null) Center(
             child: Text(
-              "Dude's 1.0.0 (24)",
+              "Dude's ${version.version} (${version.buildNumber})",
               style: AppText.caption.copyWith(color: context.c.inkFaint),
             ),
           ),

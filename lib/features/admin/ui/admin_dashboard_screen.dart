@@ -8,6 +8,7 @@ import '../../../theme/app_text.dart';
 import '../../../widgets/dudes_app_bar.dart';
 import '../../../widgets/theme_toggle_button.dart' show ThemeToggleButton;
 import '../domain/admin_provider.dart';
+import '../../booking/domain/salon_time.dart';
 import '../../../core/locale/l10n_extension.dart';
 
 class AdminDashboardScreen extends ConsumerStatefulWidget {
@@ -19,9 +20,9 @@ class AdminDashboardScreen extends ConsumerStatefulWidget {
 
 class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
   String _todayLabel(BuildContext context) {
-    final now = DateTime.now();
-    final fmt = DateFormat('d MMMM, EEEE', 'ru');
-    return "${context.l10n.salonFullName} · ${fmt.format(now)}";
+    final now = salonWallTime(DateTime.now());
+    return DateFormat('d MMMM, EEEE', Localizations.localeOf(context).languageCode)
+        .format(now);
   }
 
   String _fmtBonuses(BuildContext context, int n) {

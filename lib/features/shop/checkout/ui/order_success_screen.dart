@@ -97,7 +97,7 @@ class OrderSuccessScreen extends StatelessWidget {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  context.l10n.pickupAddressFull,
+                                  context.l10n.noSalonSelected,
                                   style: AppText.headingSm.copyWith(
                                       color: ink),
                                 ),

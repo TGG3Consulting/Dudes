@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../core/locale/l10n_extension.dart';
+import '../../../../core/providers/package_info_provider.dart';
 import '../../../../theme/app_colors.dart';
 import '../../../../theme/app_metrics.dart';
 import '../../../../theme/app_text.dart';
@@ -106,6 +107,7 @@ class _AppSettingsScreenState extends ConsumerState<AppSettingsScreen> {
   @override
   Widget build(BuildContext context) {
     final clientsAsync = ref.watch(adminClientsProvider);
+    final version = ref.watch(packageInfoProvider).valueOrNull;
     final totalClients = clientsAsync.valueOrNull?.length ?? 0;
 
     final adminBadge = Container(
@@ -348,7 +350,7 @@ class _AppSettingsScreenState extends ConsumerState<AppSettingsScreen> {
                               style: AppText.caption
                                   .copyWith(color: context.c.inkMuted)),
                           const Spacer(),
-                          Text('1.0.0 (24)',
+                          Text(version == null ? '—' : '${version.version} (${version.buildNumber})',
                               style: AppText.caption
                                   .copyWith(color: context.c.inkMuted)),
                         ],

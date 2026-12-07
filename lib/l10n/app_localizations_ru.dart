@@ -451,9 +451,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get detailLabelPrice => 'Цена';
 
   @override
-  String get locationAddress => 'Пушкина 21, Ереван';
-
-  @override
   String get locationOpenInMaps => 'Открыть в картах';
 
   @override
@@ -587,9 +584,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get orderNumber => 'Номер';
-
-  @override
-  String get pickupAddress => 'Пушкина 21, Ереван';
 
   @override
   String get orderCollectNotice => 'Напишем, когда заказ соберут';
@@ -1610,13 +1604,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get promoCard2Subtitle => 'От 15 000 ֏';
 
   @override
-  String get salonShortName => 'Пушкина';
-
-  @override
-  String get salonFullName => 'Dude\'s на Пушкина';
-
-  @override
-  String get salonAddressShort => 'Пушкина 21';
+  String get noSalonSelected => 'Не выбран';
 
   @override
   String get selectServiceFirst => 'Сначала выберите услугу';
@@ -2051,6 +2039,15 @@ class AppLocalizationsRu extends AppLocalizations {
   String get chooseBookingBranch => 'Выберите филиал для записи';
 
   @override
+  String get resumeBookingPrompt => 'Продолжить незавершённую запись?';
+
+  @override
+  String get resumeBooking => 'Продолжить запись';
+
+  @override
+  String get startNewBooking => 'Создать новую';
+
+  @override
   String get orderStatusShipped => 'В пути';
 
   @override
@@ -2124,9 +2121,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get bookingStatusPending => 'Ожидает';
 
   @override
-  String get pickupAddressFull => 'Пушкина 21, Ереван';
-
-  @override
   String get productsFallbackTitle => 'Товары';
 
   @override
@@ -2144,9 +2138,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get reminderOffset2 => 'За 3 часа';
-
-  @override
-  String get reminderPreview2 => 'Сегодня в 14:30, Пушкина 21';
 
   @override
   String get reminderSendsAt2 => 'уйдёт 5 июня в 11:30';
@@ -2193,27 +2184,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get thousandSuffix => 'К';
-
-  @override
-  String get locationNamePushkin => 'Dude\'s на Пушкина';
-
-  @override
-  String get locationAddressPushkin => 'Пушкина 21, Ереван';
-
-  @override
-  String get locationNameNorthern => 'Dude\'s · Северный';
-
-  @override
-  String get locationAddressNorthern => 'Северный проспект 8';
-
-  @override
-  String get locationNameArabkir => 'Dude\'s · Арабкир';
-
-  @override
-  String get locationAddressArabkir => 'Комитаса 44/2';
-
-  @override
-  String get locationNameArabkirGenitive => 'Арабкира';
 
   @override
   String get workdaysMondayFriday => 'Пн–Пт';
@@ -2321,4 +2291,36 @@ class AppLocalizationsRu extends AppLocalizations {
   String campaignSentAtInfo(Object dateTime) {
     return 'Отправлено $dateTime';
   }
+
+  @override
+  String get requestFailed =>
+      'Не удалось выполнить запрос. Попробуйте ещё раз.';
+
+  @override
+  String get fieldRequired => 'Обязательное поле';
+
+  @override
+  String get locationCityLabel => 'Город';
+
+  @override
+  String get invalidHttpsUrl => 'Введите адрес с https://';
+
+  @override
+  String get locationWeekdays => 'Пн–Пт';
+
+  @override
+  String get locationSaturday => 'Суббота';
+
+  @override
+  String get locationSunday => 'Воскресенье';
+
+  @override
+  String get invalidWorkingHours => 'Укажите часы в формате 10:00–21:00';
+
+  @override
+  String get locationHasBookings =>
+      'У филиала есть связанные записи. Его можно выключить.';
+
+  @override
+  String get saleStorageLabel => 'ID склада Altegio';
 }

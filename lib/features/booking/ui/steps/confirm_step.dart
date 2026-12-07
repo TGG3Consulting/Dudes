@@ -6,6 +6,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../../theme/app_colors.dart';
 import '../../../../theme/app_metrics.dart';
 import '../../../../theme/app_text.dart';
+import '../../domain/booking_models.dart';
 import '../../domain/booking_provider.dart';
 import '../my_bookings_screen.dart' show myBookingsProvider;
 import '../../../bonuses/domain/bonus_provider.dart' show bonusPercentProvider;
@@ -14,6 +15,8 @@ import '../../../../core/locale/l10n_extension.dart';
 class ConfirmStep extends ConsumerStatefulWidget {
   final String companyId;
   final String? locationId;
+  final String locationName;
+  final String locationAddress;
   final VoidCallback onGoToDateTimeStep;
   final int? rescheduleRecordId;
 
@@ -21,6 +24,8 @@ class ConfirmStep extends ConsumerStatefulWidget {
     super.key,
     required this.companyId,
     required this.onGoToDateTimeStep,
+    required this.locationName,
+    required this.locationAddress,
     this.locationId,
     this.rescheduleRecordId,
   });
@@ -30,8 +35,16 @@ class ConfirmStep extends ConsumerStatefulWidget {
 }
 
 class _ConfirmStepState extends ConsumerState<ConfirmStep> {
-  final _commentController = TextEditingController();
+  late final TextEditingController _commentController;
   bool _loading = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _commentController = TextEditingController(
+      text: ref.read(bookingDraftProvider).comment,
+    );
+  }
 
   @override
   void dispose() {
@@ -131,6 +144,10 @@ class _ConfirmStepState extends ConsumerState<ConfirmStep> {
 
   Future<void> _confirm() async {
     final draft = ref.read(bookingDraftProvider);
+    if (draft.isSubmitting) return;
+    final container = ProviderScope.containerOf(context, listen: false);
+    final l10n = context.l10n;
+    final comment = draft.comment.trim();
     final service = draft.selectedService;
     final staff = draft.selectedStaff;
     final date = draft.selectedDate;
@@ -138,11 +155,12 @@ class _ConfirmStepState extends ConsumerState<ConfirmStep> {
 
     if (service == null || date == null || time == null) return;
 
+    draft.isSubmitting = true;
     setState(() => _loading = true);
 
     try {
       final user = Supabase.instance.client.auth.currentUser;
-      final fullname = user?.userMetadata?['full_name'] as String? ?? context.l10n.defaultClientName;
+      final fullname = user?.userMetadata?['full_name'] as String? ?? l10n.defaultClientName;
       final email = user?.email ?? '';
 
       // Get phone from profile
@@ -156,11 +174,11 @@ class _ConfirmStepState extends ConsumerState<ConfirmStep> {
         phone = _normalizePhone(profile['phone'] as String? ?? '');
       } catch (_) {}
 
+      if (!mounted) return;
       if (phone.isEmpty) {
         await _showErrorDialog(
             context.l10n.phoneNotInProfile,
             goBack: false);
-        setState(() => _loading = false);
         return;
       }
 
@@ -181,14 +199,12 @@ class _ConfirmStepState extends ConsumerState<ConfirmStep> {
         } catch (_) {
           await _showErrorDialog(context.l10n.noConnectionError,
               goBack: false);
-          setState(() => _loading = false);
           return;
         }
         if (cancelResult.status != 200) {
           await _showErrorDialog(
               context.l10n.cancelOldBookingError,
               goBack: false);
-          setState(() => _loading = false);
           return;
         }
       }
@@ -205,19 +221,19 @@ class _ConfirmStepState extends ConsumerState<ConfirmStep> {
             'service_ids': [service.altegioId],
             'staff_id': staff?.altegioId ?? 0,
             'datetime': datetime,
-            if (_commentController.text.trim().isNotEmpty)
-              'comment': _commentController.text.trim(),
+            if (comment.isNotEmpty) 'comment': comment,
           },
         );
       } catch (_) {
         final msg = widget.rescheduleRecordId != null
-            ? context.l10n.oldCancelledNewFailed
-            : context.l10n.noConnectionError;
+            ? l10n.oldCancelledNewFailed
+            : l10n.noConnectionError;
         await _showErrorDialog(msg, goBack: false);
         return;
       }
 
       if (bookResult.status != 200) {
+        if (!mounted) return;
         final parsed = _parseAltegioError(bookResult.data, bookResult.status);
         await _showErrorDialog(parsed.message, goBack: parsed.goBack);
         return;
@@ -242,27 +258,34 @@ class _ConfirmStepState extends ConsumerState<ConfirmStep> {
           'altegio_record_id': recordId,
           'record_hash': recordHash,
           'service_name': service.name,
-          'staff_name': staff?.name ?? context.l10n.anyStaff,
+          'staff_name': staff?.name ?? l10n.anyStaff,
           'datetime': datetime,
           'duration_minutes': service.durationMinutes,
           'price': service.price,
         });
       } catch (_) {}
 
-      ref.invalidate(myBookingsProvider);
+      if (widget.rescheduleRecordId == null &&
+          identical(container.read(bookingDraftProvider), draft)) {
+        container.read(bookingProgressProvider.notifier).state = null;
+        container.read(bookingDraftProvider.notifier).state = BookingDraft();
+      }
+      if (mounted) ref.invalidate(myBookingsProvider);
       if (mounted) {
         context.go('/booking/success', extra: {
           'service': service.name,
-          'staff': staff?.name ?? context.l10n.anyStaff,
+          'staff': staff?.name ?? l10n.anyStaff,
           'datetime': datetime,
           'price': service.price,
+          'address': widget.locationAddress,
           'isReschedule': widget.rescheduleRecordId != null,
         });
       }
     } catch (e) {
-      await _showErrorDialog(context.l10n.noConnectionError,
+      await _showErrorDialog(l10n.noConnectionError,
           goBack: false);
     } finally {
+      draft.isSubmitting = false;
       if (mounted) setState(() => _loading = false);
     }
   }
@@ -312,7 +335,7 @@ class _ConfirmStepState extends ConsumerState<ConfirmStep> {
                   ),
                   child: Column(
                     children: [
-                      _KvRow(label: context.l10n.detailLabelSalon, value: context.l10n.salonFullName,
+                      _KvRow(label: context.l10n.detailLabelSalon, value: widget.locationName,
                           ink: ink, inkMuted: inkMuted, line: line),
                       _KvRow(label: context.l10n.detailLabelBarber, value: staff?.name ?? context.l10n.anyStaff,
                           ink: ink, inkMuted: inkMuted, line: line),
@@ -348,6 +371,7 @@ class _ConfirmStepState extends ConsumerState<ConfirmStep> {
                 const SizedBox(height: AppSpace.space2),
                 TextFormField(
                   controller: _commentController,
+                  onChanged: (value) => draft.comment = value,
                   minLines: 3,
                   maxLines: 5,
                   textInputAction: TextInputAction.newline,

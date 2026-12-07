@@ -1,431 +1,302 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/router/back_navigation.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
 import '../../../../core/locale/l10n_extension.dart';
-import '../../../../theme/app_colors.dart';
 import '../../../../theme/app_metrics.dart';
-import '../../../../theme/app_text.dart';
 import '../../../../widgets/dudes_app_bar.dart';
-import '../../../../widgets/theme_toggle_button.dart' show ThemeToggleButton;
-import '../../domain/admin_provider.dart';
+import '../../../locations/domain/location_provider.dart';
 
 class LocationFormScreen extends ConsumerStatefulWidget {
-  final String? locationId;
   const LocationFormScreen({super.key, this.locationId});
 
+  final String? locationId;
+
   @override
-  ConsumerState<LocationFormScreen> createState() =>
-      _LocationFormScreenState();
+  ConsumerState<LocationFormScreen> createState() => _LocationFormScreenState();
 }
 
 class _LocationFormScreenState extends ConsumerState<LocationFormScreen> {
-  final _nameCtrl = TextEditingController();
-  final _addressCtrl = TextEditingController();
-  final _phoneCtrl =
-      TextEditingController(text: '+374 10 54 21 90');
-  final _altegioCtrl = TextEditingController(text: '342118');
-  bool _isActive = true;
-  bool _initialized = false;
+  final _form = GlobalKey<FormState>();
+  final _name = TextEditingController();
+  final _address = TextEditingController();
+  final _city = TextEditingController();
+  final _phone = TextEditingController();
+  final _branch = TextEditingController();
+  final _storage = TextEditingController();
+  final _photo = TextEditingController();
+  final _hours = {
+    for (final key in ['mon_fri', 'sat', 'sun']) key: TextEditingController(),
+  };
+  bool _active = true;
+  bool _saving = false;
+  LocationModel? _original;
 
   @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (!_initialized) {
-      _initialized = true;
-      _nameCtrl.text = context.l10n.locationNamePushkin;
-      _addressCtrl.text = context.l10n.locationAddressPushkin;
-    }
+  void initState() {
+    super.initState();
+    final id = widget.locationId;
+    if (id == null) return;
+    ref.listenManual(adminLocationProvider(id), (_, next) {
+      final location = next.valueOrNull;
+      if (location == null || _original != null) return;
+      _original = location;
+      _name.text = location.name;
+      _address.text = location.address;
+      _city.text = location.city;
+      _phone.text = location.phone ?? '';
+      _branch.text = location.altegioBranchId?.toString() ?? '';
+      _storage.text = location.altegioStorageId?.toString() ?? '';
+      _photo.text = location.photoUrl ?? '';
+      _active = location.isActive;
+      for (final entry in _hours.entries) {
+        entry.value.text = location.workingHours?[entry.key]?.toString() ?? '';
+      }
+    }, fireImmediately: true);
   }
 
   @override
   void dispose() {
-    _nameCtrl.dispose();
-    _addressCtrl.dispose();
-    _phoneCtrl.dispose();
-    _altegioCtrl.dispose();
+    for (final controller in [
+      _name,
+      _address,
+      _city,
+      _phone,
+      _branch,
+      _storage,
+      _photo,
+      ..._hours.values,
+    ]) {
+      controller.dispose();
+    }
     super.dispose();
   }
 
-  void _showDeleteDialog() {
-    showDialog<void>(
+  void _finish() {
+    ref.invalidate(adminLocationsProvider);
+    ref.invalidate(locationsProvider);
+    final id = widget.locationId;
+    if (id != null) ref.invalidate(adminLocationProvider(id));
+    if (mounted) context.popOrGo('/admin/locations');
+  }
+
+  Future<void> _save() async {
+    if (_saving || _form.currentState?.validate() != true) return;
+    final hours = <String, dynamic>{...?_original?.workingHours};
+    for (final entry in _hours.entries) {
+      final value = entry.value.text.trim().replaceAll('–', '-');
+      if (value.isEmpty) {
+        hours.remove(entry.key);
+      } else {
+        hours[entry.key] = value;
+      }
+    }
+    final values = {
+      'name': _name.text.trim(),
+      'address': _address.text.trim(),
+      'city': _city.text.trim(),
+      'phone': _phone.text.trim().isEmpty ? null : _phone.text.trim(),
+      'altegio_branch_id': int.tryParse(_branch.text.trim()),
+      'altegio_storage_id': int.tryParse(_storage.text.trim()),
+      'photo_url': _photo.text.trim().isEmpty ? null : _photo.text.trim(),
+      'working_hours': hours,
+      'is_active': _active,
+    };
+    await _mutate(() async {
+      final locations = Supabase.instance.client.from('locations');
+      final id = widget.locationId;
+      if (id == null) {
+        await locations.insert(values).select('id').single();
+      } else {
+        await locations.update(values).eq('id', id).select('id').single();
+      }
+    });
+  }
+
+  Future<void> _delete() async {
+    final id = widget.locationId;
+    if (id == null || _saving) return;
+    final confirmed = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        backgroundColor: ctx.c.bgRaised,
-        shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppRadius.radiusLg)),
-        title: Text(ctx.l10n.deleteLocationDialogTitle,
-            style: AppText.headingSm.copyWith(color: ctx.c.ink)),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              ctx.l10n.locationDeleteConfirmContent(_nameCtrl.text),
-              style: AppText.bodySm.copyWith(color: ctx.c.inkMuted),
-            ),
-            const SizedBox(height: AppSpace.space3),
-            Container(
-              padding: const EdgeInsets.all(AppSpace.space3),
-              decoration: BoxDecoration(
-                color: ctx.c.errorWash,
-                borderRadius:
-                    BorderRadius.circular(AppRadius.radiusMd),
-                border: Border.all(color: ctx.c.error),
-              ),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Icon(Icons.warning_amber_outlined,
-                      size: 16, color: ctx.c.error),
-                  const SizedBox(width: AppSpace.space2),
-                  Expanded(
-                    child: Text(
-                      ctx.l10n.locationActiveOrdersWarning(3),
-                      style: AppText.caption
-                          .copyWith(color: ctx.c.error),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
+      builder: (dialog) => AlertDialog(
+        title: Text(context.l10n.deleteLocationDialogTitle),
+        content: Text(context.l10n.locationDeleteConfirmContent(_name.text)),
         actions: [
           TextButton(
-            onPressed: () => Navigator.of(ctx).pop(),
-            child: Text(ctx.l10n.cancelButton,
-                style: AppText.bodySm
-                    .copyWith(color: ctx.c.inkMuted)),
+            onPressed: () => Navigator.pop(dialog, false),
+            child: Text(context.l10n.cancelButton),
           ),
           TextButton(
-            onPressed: null,
-            child: Text(ctx.l10n.deleteButton,
-                style: AppText.bodySm
-                    .copyWith(color: ctx.c.error.withOpacity(0.4))),
+            onPressed: () => Navigator.pop(dialog, true),
+            child: Text(context.l10n.deleteButton),
           ),
         ],
       ),
     );
+    if (!mounted || confirmed != true) return;
+    await _mutate(() async {
+      await Supabase.instance.client
+          .from('locations')
+          .delete()
+          .eq('id', id)
+          .select('id')
+          .single();
+    });
+  }
+
+  Future<void> _mutate(Future<void> Function() action) async {
+    if (_saving) return;
+    setState(() => _saving = true);
+    try {
+      await action();
+      if (mounted) _finish();
+    } on PostgrestException catch (error) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              error.code == '23503'
+                  ? context.l10n.locationHasBookings
+                  : context.l10n.requestFailed,
+            ),
+          ),
+        );
+      }
+    } on Exception {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(context.l10n.requestFailed)),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
   }
 
   @override
   Widget build(BuildContext context) {
-    final clientsAsync = ref.watch(adminClientsProvider);
-    final totalClients = clientsAsync.valueOrNull?.length ?? 0;
-
-    final adminBadge = Container(
-      padding: const EdgeInsets.symmetric(
-          horizontal: AppSpace.space2, vertical: 2),
-      decoration: BoxDecoration(
-        color: context.c.accentWash,
-        borderRadius: BorderRadius.circular(AppRadius.radiusPill),
-        border: Border.all(color: context.c.accent),
-      ),
-      child: Text(context.l10n.adminBadgeLabel,
-          style: AppText.caption.copyWith(color: context.c.accent)),
-    );
-
+    final id = widget.locationId;
+    final location = id == null ? null : ref.watch(adminLocationProvider(id));
     return Scaffold(
       appBar: DudesAppBar(
         leading: const DudesBackButton(fallbackLocation: '/admin/locations'),
-        title: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(context.l10n.locationFormTitle,
-                style: AppText.headingSm.copyWith(color: context.c.ink)),
-            const SizedBox(width: AppSpace.space2),
-            adminBadge,
-          ],
-        ),
+        titleText: context.l10n.locationFormTitle,
       ),
-      body: Column(
+      body: location?.isLoading == true && _original == null
+          ? const Center(child: CircularProgressIndicator())
+          : id != null && _original == null
+              ? Center(
+                  child: TextButton(
+                    onPressed: () => ref.invalidate(adminLocationProvider(id)),
+                    child: Text(context.l10n.locationPickerRetryButton),
+                  ),
+                )
+              : _buildForm(context),
+    );
+  }
+
+  Widget _buildForm(BuildContext context) {
+    final l10n = context.l10n;
+    String? requiredField(String? value) =>
+        value == null || value.trim().isEmpty ? l10n.fieldRequired : null;
+    Widget field(
+      String label,
+      TextEditingController controller, {
+      String? Function(String?)? validate,
+      TextInputType? keyboard,
+    }) =>
+        Padding(
+          padding: const EdgeInsets.only(bottom: AppSpace.space3),
+          child: TextFormField(
+            controller: controller,
+            enabled: !_saving,
+            keyboardType: keyboard,
+            decoration: InputDecoration(labelText: label),
+            validator: validate,
+          ),
+        );
+
+    return Form(
+      key: _form,
+      child: ListView(
+        padding: const EdgeInsets.all(AppSpace.space5),
         children: [
-          Expanded(
-            child: ListView(
-              padding: const EdgeInsets.symmetric(
-                  horizontal: AppSpace.space5, vertical: AppSpace.space4),
-              children: [
-                // Main fields card
-                Container(
-                  decoration: BoxDecoration(
-                    color: context.c.bgRaised,
-                    borderRadius: BorderRadius.circular(AppRadius.radiusMd),
-                    border: Border.all(color: context.c.line),
-                  ),
-                  child: Column(
-                    children: [
-                      _FieldRow(
-                        label: context.l10n.locationFieldName,
-                        controller: _nameCtrl,
-                        hasFocus: true,
-                      ),
-                      Container(height: 1, color: context.c.line),
-                      _FieldRow(
-                        label: context.l10n.locationFieldAddress,
-                        controller: _addressCtrl,
-                      ),
-                      Container(height: 1, color: context.c.line),
-                      _FieldRow(
-                        label: context.l10n.locationFieldPhone,
-                        controller: _phoneCtrl,
-                        keyboardType: TextInputType.phone,
-                        isLast: true,
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: AppSpace.space4),
-
-                // Altegio ID card
-                Container(
-                  decoration: BoxDecoration(
-                    color: context.c.bgRaised,
-                    borderRadius: BorderRadius.circular(AppRadius.radiusMd),
-                    border: Border.all(color: context.c.line),
-                  ),
-                  child: Column(
-                    children: [
-                      _FieldRow(
-                        label: 'Altegio Company ID',
-                        controller: _altegioCtrl,
-                        keyboardType: TextInputType.number,
-                        isLast: true,
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: AppSpace.space2),
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                      horizontal: AppSpace.space2),
-                  child: Text(
-                    context.l10n.altegioIdFieldHint,
-                    style: AppText.caption
-                        .copyWith(color: context.c.inkMuted),
-                  ),
-                ),
-                const SizedBox(height: AppSpace.space4),
-
-                // Working hours
-                Text(context.l10n.workingHoursLabel,
-                    style: AppText.caption
-                        .copyWith(color: context.c.inkMuted)),
-                const SizedBox(height: AppSpace.space2),
-                Container(
-                  decoration: BoxDecoration(
-                    color: context.c.bgRaised,
-                    borderRadius: BorderRadius.circular(AppRadius.radiusMd),
-                    border: Border.all(color: context.c.line),
-                  ),
-                  child: Builder(builder: (context) {
-                    final workingHours = [
-                      _WorkDay(days: context.l10n.workdaysMondayFriday, hours: '10:00–21:00'),
-                      _WorkDay(days: context.l10n.workdaySaturday, hours: '10:00–20:00'),
-                      _WorkDay(days: context.l10n.workdaySunday, hours: '11:00–18:00'),
-                    ];
-                    return Column(
-                    children: workingHours
-                        .asMap()
-                        .entries
-                        .map((e) => Column(
-                              children: [
-                                if (e.key > 0)
-                                  Container(
-                                      height: 1,
-                                      color: context.c.line),
-                                Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: AppSpace.space4,
-                                      vertical: AppSpace.space3),
-                                  child: Row(
-                                    children: [
-                                      SizedBox(
-                                        width: 52,
-                                        child: Text(e.value.days,
-                                            style: AppText.caption.copyWith(
-                                                color:
-                                                    context.c.inkMuted)),
-                                      ),
-                                      Expanded(
-                                        child: Text(e.value.hours,
-                                            style: AppText.bodySm.copyWith(
-                                                color: context.c.ink)),
-                                      ),
-                                      Icon(Icons.edit_outlined,
-                                          size: 16,
-                                          color: context.c.inkFaint),
-                                    ],
-                                  ),
-                                ),
-                              ],
-                            ))
-                        .toList(),
-                  );
-                  }),
-                ),
-                const SizedBox(height: AppSpace.space4),
-
-                // Photo placeholder
-                Text(context.l10n.locationPhotoLabel,
-                    style: AppText.caption
-                        .copyWith(color: context.c.inkMuted)),
-                const SizedBox(height: AppSpace.space2),
-                Row(
-                  children: [
-                    Container(
-                      width: 88,
-                      height: 88,
-                      decoration: BoxDecoration(
-                        color: context.c.bgRaised,
-                        borderRadius:
-                            BorderRadius.circular(AppRadius.radiusMd),
-                        border: Border.all(color: context.c.line),
-                      ),
-                      child: Center(
-                        child: Icon(Icons.store_outlined,
-                            size: 24, color: context.c.inkMuted),
-                      ),
-                    ),
-                    const SizedBox(width: AppSpace.space2),
-                    Container(
-                      width: 88,
-                      height: 88,
-                      decoration: BoxDecoration(
-                        color: context.c.bgRaised,
-                        borderRadius:
-                            BorderRadius.circular(AppRadius.radiusMd),
-                        border: Border.all(color: context.c.line),
-                      ),
-                      child: Center(
-                        child: Icon(Icons.add,
-                            size: 24, color: context.c.inkMuted),
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: AppSpace.space4),
-
-                // Active toggle
-                Container(
-                  padding: const EdgeInsets.all(AppSpace.space4),
-                  decoration: BoxDecoration(
-                    color: context.c.bgRaised,
-                    borderRadius: BorderRadius.circular(AppRadius.radiusMd),
-                    border: Border.all(color: context.c.line),
-                  ),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: Text(context.l10n.locationActiveToggle,
-                            style: AppText.bodySm
-                                .copyWith(color: context.c.ink)),
-                      ),
-                      Switch(
-                        value: _isActive,
-                        onChanged: (v) => setState(() => _isActive = v),
-                        activeColor: context.c.accent,
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
+          field(l10n.locationFieldName, _name, validate: requiredField),
+          field(l10n.locationFieldAddress, _address, validate: requiredField),
+          field(l10n.locationCityLabel, _city, validate: requiredField),
+          field(l10n.locationFieldPhone, _phone, keyboard: TextInputType.phone),
+          field(
+            'Altegio ID',
+            _branch,
+            keyboard: TextInputType.number,
+            validate: (text) {
+              if (!_active && (text?.trim().isEmpty ?? true)) return null;
+              return (int.tryParse(text?.trim() ?? '') ?? 0) > 0
+                  ? null
+                  : l10n.altegioIdNotSet;
+            },
           ),
-          Container(
-            padding: EdgeInsets.fromLTRB(
-              AppSpace.space5,
-              AppSpace.space3,
-              AppSpace.space5,
-              AppSpace.space5 + MediaQuery.of(context).padding.bottom,
-            ),
-            decoration: BoxDecoration(
-              color: context.c.bgBase,
-              border: Border(top: BorderSide(color: context.c.line)),
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                SizedBox(
-                  width: double.infinity,
-                  child: ElevatedButton(
-                    onPressed: () => context.popOrGo('/admin/locations'),
-                    child: Text(context.l10n.saveLocationButton),
-                  ),
-                ),
-                if (widget.locationId != null) ...[
-                  const SizedBox(height: AppSpace.space2),
-                  SizedBox(
-                    width: double.infinity,
-                    child: TextButton.icon(
-                      onPressed: _showDeleteDialog,
-                      icon: Icon(Icons.delete_outline,
-                          size: 16, color: context.c.error),
-                      label: Text(context.l10n.deleteLocationButton,
-                          style: AppText.bodySm
-                              .copyWith(color: context.c.error)),
-                    ),
-                  ),
-                ],
-              ],
-            ),
+          field(
+            l10n.saleStorageLabel,
+            _storage,
+            keyboard: TextInputType.number,
+            validate: (text) {
+              if (text?.trim().isEmpty ?? true) return null;
+              return (int.tryParse(text!.trim()) ?? 0) > 0
+                  ? null
+                  : l10n.fieldRequired;
+            },
           ),
+          field(
+            l10n.locationPhotoLabel,
+            _photo,
+            keyboard: TextInputType.url,
+            validate: (text) {
+              if (text == null || text.trim().isEmpty) return null;
+              final url = Uri.tryParse(text.trim());
+              return url?.scheme == 'https' && url!.host.isNotEmpty
+                  ? null
+                  : l10n.invalidHttpsUrl;
+            },
+          ),
+          Text(l10n.workingHoursLabel),
+          const SizedBox(height: AppSpace.space2),
+          for (final (key, label) in [
+            ('mon_fri', l10n.locationWeekdays),
+            ('sat', l10n.locationSaturday),
+            ('sun', l10n.locationSunday),
+          ])
+            field(
+              label,
+              _hours[key]!,
+              validate: (text) {
+                if (text == null || text.trim().isEmpty) return null;
+                final valid = RegExp(
+                  r'^(?:[01]\d|2[0-3]):[0-5]\d\s*[-–]\s*(?:[01]\d|2[0-3]):[0-5]\d$',
+                );
+                return valid.hasMatch(text.trim())
+                    ? null
+                    : l10n.invalidWorkingHours;
+              },
+            ),
+          SwitchListTile(
+            title: Text(l10n.locationActiveToggle),
+            value: _active,
+            onChanged:
+                _saving ? null : (value) => setState(() => _active = value),
+          ),
+          ElevatedButton(
+            onPressed: _saving ? null : _save,
+            child: Text(l10n.saveLocationButton),
+          ),
+          if (widget.locationId != null)
+            TextButton(
+              onPressed: _saving ? null : _delete,
+              child: Text(l10n.deleteLocationButton),
+            ),
         ],
       ),
     );
   }
-}
-
-class _FieldRow extends StatelessWidget {
-  final String label;
-  final TextEditingController controller;
-  final TextInputType keyboardType;
-  final bool hasFocus;
-  final bool isLast;
-
-  const _FieldRow({
-    required this.label,
-    required this.controller,
-    this.keyboardType = TextInputType.text,
-    this.hasFocus = false,
-    this.isLast = false,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(
-          horizontal: AppSpace.space4, vertical: AppSpace.space2),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          SizedBox(
-            width: 100,
-            child: Text(label,
-                style:
-                    AppText.caption.copyWith(color: context.c.inkMuted)),
-          ),
-          Expanded(
-            child: TextField(
-              controller: controller,
-              keyboardType: keyboardType,
-              autofocus: hasFocus,
-              style: AppText.bodyMd.copyWith(color: context.c.ink),
-              decoration: InputDecoration(
-                border: InputBorder.none,
-                isDense: true,
-                contentPadding: const EdgeInsets.symmetric(
-                    vertical: AppSpace.space2),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _WorkDay {
-  final String days;
-  final String hours;
-  const _WorkDay({required this.days, required this.hours});
 }

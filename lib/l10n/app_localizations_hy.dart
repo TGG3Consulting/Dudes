@@ -451,9 +451,6 @@ class AppLocalizationsHy extends AppLocalizations {
   String get detailLabelPrice => 'Գին';
 
   @override
-  String get locationAddress => 'Պուշկինի 21, Երևան';
-
-  @override
   String get locationOpenInMaps => 'Բացել քարտեզում';
 
   @override
@@ -586,9 +583,6 @@ class AppLocalizationsHy extends AppLocalizations {
 
   @override
   String get orderNumber => 'Համար';
-
-  @override
-  String get pickupAddress => 'Պուշկինի 21, Երևան';
 
   @override
   String get orderCollectNotice => 'Կգրենք, երբ պատվերը հավաքեն';
@@ -1611,13 +1605,7 @@ class AppLocalizationsHy extends AppLocalizations {
   String get promoCard2Subtitle => '15 000 ֏-ից';
 
   @override
-  String get salonShortName => 'Պուշկինի';
-
-  @override
-  String get salonFullName => 'Dude\'s Պուշկինի';
-
-  @override
-  String get salonAddressShort => 'Պուշկինի 21';
+  String get noSalonSelected => 'Ընտրված չէ';
 
   @override
   String get selectServiceFirst => 'Նախ ընտրեք ծառայությունը';
@@ -2055,6 +2043,15 @@ class AppLocalizationsHy extends AppLocalizations {
   String get chooseBookingBranch => 'Ընտրեք ամրագրման մասնաճյուղը';
 
   @override
+  String get resumeBookingPrompt => 'Շարունակե՞լ անավարտ ամրագրումը։';
+
+  @override
+  String get resumeBooking => 'Շարունակել ամրագրումը';
+
+  @override
+  String get startNewBooking => 'Ստեղծել նոր ամրագրում';
+
+  @override
   String get orderStatusShipped => 'Ճանապարհին է';
 
   @override
@@ -2128,9 +2125,6 @@ class AppLocalizationsHy extends AppLocalizations {
   String get bookingStatusPending => 'Սպասում է';
 
   @override
-  String get pickupAddressFull => 'Պուշկինի 21, Երևան';
-
-  @override
   String get productsFallbackTitle => 'Ապրանքներ';
 
   @override
@@ -2148,9 +2142,6 @@ class AppLocalizationsHy extends AppLocalizations {
 
   @override
   String get reminderOffset2 => '3 ժամ առաջ';
-
-  @override
-  String get reminderPreview2 => 'Այսօր ժամը 14:30-ին, Պուշկինի 21';
 
   @override
   String get reminderSendsAt2 => 'կուղարկվի հունիսի 5-ին, ժամը 11:30-ին';
@@ -2197,27 +2188,6 @@ class AppLocalizationsHy extends AppLocalizations {
 
   @override
   String get thousandSuffix => 'Հ';
-
-  @override
-  String get locationNamePushkin => 'Dude\'s Պուշկինի';
-
-  @override
-  String get locationAddressPushkin => 'Պուշկինի 21, Երևան';
-
-  @override
-  String get locationNameNorthern => 'Dude\'s · Հյուսիսային';
-
-  @override
-  String get locationAddressNorthern => 'Հյուսիսային պողոտա 8';
-
-  @override
-  String get locationNameArabkir => 'Dude\'s · Արաբկիր';
-
-  @override
-  String get locationAddressArabkir => 'Կոմիտասի 44/2';
-
-  @override
-  String get locationNameArabkirGenitive => 'Արաբկիրի';
 
   @override
   String get workdaysMondayFriday => 'ԵՐԿ–ՈՒՐԲ';
@@ -2326,4 +2296,35 @@ class AppLocalizationsHy extends AppLocalizations {
   String campaignSentAtInfo(Object dateTime) {
     return 'Ուղարկվել է $dateTime';
   }
+
+  @override
+  String get requestFailed => 'Հարցումը չհաջողվեց։ Նորից փորձեք։';
+
+  @override
+  String get fieldRequired => 'Պարտադիր դաշտ';
+
+  @override
+  String get locationCityLabel => 'Քաղաք';
+
+  @override
+  String get invalidHttpsUrl => 'Մուտքագրեք https:// հասցե';
+
+  @override
+  String get locationWeekdays => 'Երկ–Ուրբ';
+
+  @override
+  String get locationSaturday => 'Շաբաթ';
+
+  @override
+  String get locationSunday => 'Կիրակի';
+
+  @override
+  String get invalidWorkingHours => 'Օգտագործեք 10:00–21:00 ձևաչափը';
+
+  @override
+  String get locationHasBookings =>
+      'Այս մասնաճյուղն ունի ամրագրումներ։ Կարող եք ապաակտիվացնել այն։';
+
+  @override
+  String get saleStorageLabel => 'Altegio պահեստի ID';
 }

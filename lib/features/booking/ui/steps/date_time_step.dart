@@ -29,7 +29,13 @@ class _DateTimeStepState extends ConsumerState<DateTimeStep> {
   @override
   void initState() {
     super.initState();
-    _selectedDate = _today;
+    final draft = ref.read(bookingDraftProvider);
+    final saved = draft.browsingDate ?? draft.selectedDate;
+    _selectedDate = saved != null &&
+            _formatDate(saved).compareTo(_formatDate(_today)) >= 0 &&
+            _formatDate(saved).compareTo(_formatDate(_today.add(const Duration(days: 6)))) <= 0
+        ? saved
+        : _today;
   }
 
   String _formatDate(DateTime d) =>
@@ -124,7 +130,13 @@ class _DateTimeStepState extends ConsumerState<DateTimeStep> {
                       final isSelected = _formatDate(d) == _formatDate(_selectedDate);
                       final isPast = d.isBefore(DateTime(_today.year, _today.month, _today.day));
                       return GestureDetector(
-                        onTap: isPast ? null : () => setState(() => _selectedDate = d),
+                        onTap: isPast || isSelected
+                            ? null
+                            : () => setState(() {
+                                  _selectedDate = d;
+                                  draft.browsingDate = d;
+                                  draft.clearSlot();
+                                }),
                         child: Container(
                           width: 62,
                           decoration: BoxDecoration(

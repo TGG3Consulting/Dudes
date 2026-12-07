@@ -453,9 +453,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get detailLabelPrice => 'Price';
 
   @override
-  String get locationAddress => 'Pushkina 21, Yerevan';
-
-  @override
   String get locationOpenInMaps => 'Open in maps';
 
   @override
@@ -588,9 +585,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get orderNumber => 'Number';
-
-  @override
-  String get pickupAddress => 'Pushkina 21, Yerevan';
 
   @override
   String get orderCollectNotice =>
@@ -1614,13 +1608,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get promoCard2Subtitle => 'From 15,000 ֏';
 
   @override
-  String get salonShortName => 'Pushkina';
-
-  @override
-  String get salonFullName => 'Dude\'s at Pushkina';
-
-  @override
-  String get salonAddressShort => 'Pushkina 21';
+  String get noSalonSelected => 'Not selected';
 
   @override
   String get selectServiceFirst => 'Select a service first';
@@ -2056,6 +2044,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chooseBookingBranch => 'Choose a branch to book';
 
   @override
+  String get resumeBookingPrompt => 'Continue your unfinished booking?';
+
+  @override
+  String get resumeBooking => 'Continue booking';
+
+  @override
+  String get startNewBooking => 'Start a new booking';
+
+  @override
   String get orderStatusShipped => 'Shipped';
 
   @override
@@ -2128,9 +2125,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bookingStatusPending => 'Pending';
 
   @override
-  String get pickupAddressFull => 'Pushkina 21, Yerevan';
-
-  @override
   String get productsFallbackTitle => 'Products';
 
   @override
@@ -2148,9 +2142,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reminderOffset2 => '3 hours before';
-
-  @override
-  String get reminderPreview2 => 'Today at 14:30, Pushkina 21';
 
   @override
   String get reminderSendsAt2 => 'sends Jun 5 at 11:30';
@@ -2197,27 +2188,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get thousandSuffix => 'K';
-
-  @override
-  String get locationNamePushkin => 'Dude\'s at Pushkina';
-
-  @override
-  String get locationAddressPushkin => 'Pushkina 21, Yerevan';
-
-  @override
-  String get locationNameNorthern => 'Dude\'s · Northern';
-
-  @override
-  String get locationAddressNorthern => 'Northern Ave 8';
-
-  @override
-  String get locationNameArabkir => 'Dude\'s · Arabkir';
-
-  @override
-  String get locationAddressArabkir => 'Komitas 44/2';
-
-  @override
-  String get locationNameArabkirGenitive => 'Arabkir';
 
   @override
   String get workdaysMondayFriday => 'Mon–Fri';
@@ -2326,4 +2296,35 @@ class AppLocalizationsEn extends AppLocalizations {
   String campaignSentAtInfo(Object dateTime) {
     return 'Sent $dateTime';
   }
+
+  @override
+  String get requestFailed => 'The request failed. Please try again.';
+
+  @override
+  String get fieldRequired => 'Required field';
+
+  @override
+  String get locationCityLabel => 'City';
+
+  @override
+  String get invalidHttpsUrl => 'Enter an https:// address';
+
+  @override
+  String get locationWeekdays => 'Mon–Fri';
+
+  @override
+  String get locationSaturday => 'Saturday';
+
+  @override
+  String get locationSunday => 'Sunday';
+
+  @override
+  String get invalidWorkingHours => 'Use the format 10:00–21:00';
+
+  @override
+  String get locationHasBookings =>
+      'This branch has linked appointments. You can deactivate it.';
+
+  @override
+  String get saleStorageLabel => 'Altegio storage ID';
 }

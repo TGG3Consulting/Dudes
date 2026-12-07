@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/router/back_navigation.dart';
 import '../../locations/domain/location_provider.dart';
+import '../domain/booking_models.dart';
+import '../domain/booking_provider.dart';
 import 'steps/service_selection_step.dart';
 import 'steps/staff_selection_step.dart';
 import 'steps/date_time_step.dart';
@@ -26,14 +28,62 @@ class BookingFlowScreen extends ConsumerStatefulWidget {
 }
 
 class _BookingFlowScreenState extends ConsumerState<BookingFlowScreen> {
-  int _step = 0;
+  int _rescheduleStep = 0;
+  bool _choosingHowToBook = false;
 
-  void _nextStep() {
-    if (_step < 3) setState(() => _step++);
+  bool get _isReschedule => widget.rescheduleRecordId != null;
+
+  @override
+  void initState() {
+    super.initState();
+    _choosingHowToBook =
+        !_isReschedule && ref.read(bookingProgressProvider) != null;
+    if (_choosingHowToBook) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _offerSavedBooking());
+    }
   }
 
-  void _prevStep() {
-    setState(() => _step--);
+  Future<void> _offerSavedBooking() async {
+    if (!mounted || ModalRoute.of(context)?.isCurrent != true) return;
+    final l10n = context.l10n;
+    final resume = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(l10n.resumeBookingPrompt),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: Text(l10n.startNewBooking),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: Text(l10n.resumeBooking),
+          ),
+        ],
+      ),
+    );
+    if (!mounted) return;
+    if (resume == null) {
+      _close();
+      return;
+    }
+    if (!resume) {
+      ref.read(bookingDraftProvider.notifier).state = BookingDraft();
+      ref.read(bookingProgressProvider.notifier).state = null;
+    }
+    setState(() => _choosingHowToBook = false);
+  }
+
+  void _setStep(int step) {
+    if (_isReschedule) {
+      setState(() => _rescheduleStep = step);
+    } else {
+      final progress = ref.read(bookingProgressProvider.notifier);
+      final locationId = progress.state?.locationId;
+      if (locationId != null) {
+        progress.state = (locationId: locationId, step: step);
+      }
+    }
   }
 
   void _close() {
@@ -44,9 +94,11 @@ class _BookingFlowScreenState extends ConsumerState<BookingFlowScreen> {
   @override
   Widget build(BuildContext context) {
     final branches = ref.watch(locationsProvider);
-    final selectedId = widget.rescheduleRecordId == null
-        ? ref.watch(selectedLocationProvider)?.id
-        : widget.rescheduleLocationId;
+    final progress = _isReschedule || _choosingHowToBook
+        ? null
+        : ref.watch(bookingProgressProvider);
+    final selectedId =
+        _isReschedule ? widget.rescheduleLocationId : progress?.locationId;
     final selectedLocation = branches.valueOrNull
         ?.where(
           (location) =>
@@ -54,18 +106,19 @@ class _BookingFlowScreenState extends ConsumerState<BookingFlowScreen> {
         )
         .firstOrNull;
     final companyId = selectedLocation?.altegioBranchId?.toString();
+    final step = companyId == null ? 0 : progress?.step ?? _rescheduleStep;
+    final closeButton = IconButton(
+      icon: Icon(Icons.close, size: 20, color: context.c.ink),
+      tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
+      onPressed: _close,
+    );
 
-    // D-01: X (close), D-02/03/04: back (<)
-    final Widget leadingIcon = _step == 0
-        ? IconButton(
-            icon: Icon(Icons.close, size: 20, color: context.c.ink),
-            tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
-            onPressed: _close,
-          )
+    final Widget leadingIcon = step == 0
+        ? closeButton
         : IconButton(
             icon:
                 Icon(Icons.arrow_back_ios_new, size: 20, color: context.c.ink),
-            onPressed: _prevStep,
+            onPressed: () => _setStep(step - 1),
           );
 
     final isReschedule = widget.rescheduleRecordId != null;
@@ -85,11 +138,11 @@ class _BookingFlowScreenState extends ConsumerState<BookingFlowScreen> {
           ];
 
     return PopScope<void>(
-      canPop: _step == 0 && Navigator.of(context).canPop(),
+      canPop: step == 0 && Navigator.of(context).canPop(),
       onPopInvokedWithResult: (didPop, _) {
         if (didPop) return;
-        if (_step > 0) {
-          _prevStep();
+        if (step > 0) {
+          _setStep(step - 1);
         } else {
           _close();
         }
@@ -97,8 +150,8 @@ class _BookingFlowScreenState extends ConsumerState<BookingFlowScreen> {
       child: Scaffold(
         appBar: DudesAppBar(
           leading: leadingIcon,
-          titleText: titles[_step],
-          actions: _step == 0
+          titleText: selectedId == null ? l10n.tabBooking : titles[step],
+          actions: step == 0
               ? [
                   Image.asset(
                     Theme.of(context).brightness == Brightness.dark
@@ -110,7 +163,9 @@ class _BookingFlowScreenState extends ConsumerState<BookingFlowScreen> {
                   ),
                   const SizedBox(width: AppSpace.space2),
                 ]
-              : null,
+              : isReschedule
+                  ? null
+                  : [closeButton],
         ),
         body: companyId == null || selectedLocation == null
             ? branches.when(
@@ -144,33 +199,50 @@ class _BookingFlowScreenState extends ConsumerState<BookingFlowScreen> {
                         ListTile(
                           title: Text(location.name),
                           subtitle: Text(location.address),
-                          onTap: () => ref
-                              .read(selectedLocationProvider.notifier)
-                              .state = location,
+                          onTap: () {
+                            ref.read(bookingDraftProvider.notifier).state =
+                                BookingDraft();
+                            ref.read(bookingProgressProvider.notifier).state =
+                                (locationId: location.id, step: 0);
+                          },
                         ),
                     ],
                   );
                 },
               )
-            : IndexedStack(
-                index: _step,
+            : _scopeSteps(IndexedStack(
+                key: ValueKey((selectedLocation.id, widget.rescheduleRecordId)),
+                index: step,
                 children: [
                   ServiceSelectionStep(
                     companyId: companyId,
                     branchName: selectedLocation.name,
-                    onNext: _nextStep,
+                    onNext: () => _setStep(1),
                   ),
-                  StaffSelectionStep(companyId: companyId, onNext: _nextStep),
-                  DateTimeStep(companyId: companyId, onNext: _nextStep),
+                  StaffSelectionStep(
+                      companyId: companyId, onNext: () => _setStep(2)),
+                  DateTimeStep(companyId: companyId, onNext: () => _setStep(3)),
                   ConfirmStep(
                     companyId: companyId,
                     locationId: selectedLocation.id,
-                    onGoToDateTimeStep: () => setState(() => _step = 2),
+                    locationName: selectedLocation.name,
+                    locationAddress: selectedLocation.address,
+                    onGoToDateTimeStep: () => _setStep(2),
                     rescheduleRecordId: widget.rescheduleRecordId,
                   ),
                 ],
-              ),
+              )),
       ),
     );
   }
+
+  Widget _scopeSteps(Widget child) => _isReschedule
+      ? ProviderScope(
+          key: ValueKey(widget.rescheduleRecordId),
+          overrides: [
+            bookingDraftProvider.overrideWith((ref) => BookingDraft())
+          ],
+          child: child,
+        )
+      : child;
 }

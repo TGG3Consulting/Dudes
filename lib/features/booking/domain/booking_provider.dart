@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import '../../auth/domain/auth_provider.dart';
 import 'booking_models.dart';
 
 // ─── App Settings ─────────────────────────────────────────────────────────────
@@ -23,7 +24,16 @@ final cancelBeforeMinutesProvider = Provider<int>((ref) {
   );
 });
 
-final bookingDraftProvider = StateProvider<BookingDraft>((ref) => BookingDraft());
+final bookingDraftProvider = StateProvider<BookingDraft>((ref) {
+  ref.watch(currentUserProvider.select((user) => user?.id));
+  return BookingDraft();
+});
+
+final bookingProgressProvider =
+    StateProvider<({String locationId, int step})?>((ref) {
+  ref.watch(currentUserProvider.select((user) => user?.id));
+  return null;
+});
 
 final altegioServicesProvider =
     FutureProvider.family<List<ServiceCategoryModel>, String>((ref, companyId) async {
