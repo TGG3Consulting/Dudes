@@ -2,6 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/router/back_navigation.dart';
 import 'package:intl/intl.dart';
+import 'package:go_router/go_router.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+import '../domain/booking_provider.dart'
+    show bookingProviderAccessDenied, cancelBeforeMinutesProvider;
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_metrics.dart';
 import '../../../theme/app_text.dart';
@@ -35,10 +39,16 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
       if (!mounted) return;
       ref.invalidate(myBookingsProvider);
       context.popOrGo('/my-bookings');
-    } catch (_) {
+    } catch (error) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(context.l10n.snackbarCancelFailed)),
+          SnackBar(
+              content: Text(
+            error is FunctionException &&
+                    bookingProviderAccessDenied(error.details)
+                ? context.l10n.bookingProviderAccessUnavailable
+                : context.l10n.snackbarCancelFailed,
+          )),
         );
       }
     } finally {
@@ -94,6 +104,11 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
           }
 
           final r = record;
+          final canModify = r.canCancel &&
+              r.datetime.isAfter(
+                DateTime.now().add(
+                    Duration(minutes: ref.watch(cancelBeforeMinutesProvider))),
+              );
           final salonTime = salonWallTime(r.datetime);
           final dateStr = _formatDatetime(salonTime, lang);
           final timeStr = _formatTime(salonTime);
@@ -244,10 +259,24 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
+                          if (canModify && r.locationId != null)
+                            SizedBox(
+                              width: double.infinity,
+                              child: OutlinedButton(
+                                onPressed: _cancelling
+                                    ? null
+                                    : () => context.push(
+                                          '/booking',
+                                          extra: r.rescheduleArguments,
+                                        ),
+                                child:
+                                    Text(context.l10n.buttonRescheduleDetail),
+                              ),
+                            ),
                           SizedBox(
                             width: double.infinity,
                             child: TextButton(
-                              onPressed: _cancelling || !r.canCancel
+                              onPressed: _cancelling || !canModify
                                   ? null
                                   : () =>
                                       setState(() => _showCancelDialog = true),

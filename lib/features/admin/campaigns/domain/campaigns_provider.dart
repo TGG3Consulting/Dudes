@@ -4,8 +4,9 @@ import 'campaign_model.dart';
 
 // ── List of all campaigns ─────────────────────────────────────────────────────
 
-final campaignsProvider =
-    FutureProvider.autoDispose<List<Campaign>>((ref) async {
+final campaignsProvider = FutureProvider.autoDispose<List<Campaign>>((
+  ref,
+) async {
   final data = await Supabase.instance.client
       .from('campaigns')
       .select()
@@ -17,8 +18,10 @@ final campaignsProvider =
 
 // ── Single campaign (for edit form) ──────────────────────────────────────────
 
-final campaignProvider =
-    FutureProvider.autoDispose.family<Campaign?, String>((ref, id) async {
+final campaignProvider = FutureProvider.autoDispose.family<Campaign?, String>((
+  ref,
+  id,
+) async {
   final data = await Supabase.instance.client
       .from('campaigns')
       .select()
@@ -46,6 +49,7 @@ Future<Campaign> saveCampaign(Campaign campaign) async {
         .from('campaigns')
         .update(campaign.toJson())
         .eq('id', campaign.id!)
+        .eq('status', 'draft')
         .select()
         .single();
     return Campaign.fromJson(data);
@@ -62,7 +66,8 @@ Future<void> sendCampaign(String campaignId) async {
     body: {'campaign_id': campaignId},
   );
   if (res.status != 200) {
-    final errMsg = (res.data as Map<String, dynamic>?)?['error'] ?? 'Unknown error';
+    final errMsg =
+        (res.data as Map<String, dynamic>?)?['error'] ?? 'Unknown error';
     throw Exception('send-campaign failed: $errMsg');
   }
 }
@@ -72,7 +77,10 @@ Future<void> deleteCampaign(String campaignId) async {
   await Supabase.instance.client
       .from('campaigns')
       .delete()
-      .eq('id', campaignId);
+      .eq('id', campaignId)
+      .eq('status', 'draft')
+      .select('id')
+      .single();
 }
 
 /// Count profiles that match the given audience filters.
@@ -82,24 +90,16 @@ Future<int> getRecipientCount({
   required int filterMinVisits,
   int? filterMaxVisits,
   required int filterMinBonus,
+  List<String>? filterUserIds,
 }) async {
-  final client = Supabase.instance.client;
-
-  var query = client
-      .from('profiles')
-      .select('id')
-      .neq('role', 'admin')
-      .gte('visit_count', filterMinVisits)
-      .gte('bonus_balance', filterMinBonus);
-
-  if (filterLanguage != 'all') {
-    query = query.eq('preferred_language', filterLanguage);
-  }
-
-  if (filterMaxVisits != null) {
-    query = query.lte('visit_count', filterMaxVisits);
-  }
-
-  final data = await query;
-  return (data as List).length;
+  return await Supabase.instance.client.rpc(
+    'count_dudes_campaign_recipients',
+    params: {
+      'p_language': filterLanguage,
+      'p_min_visits': filterMinVisits,
+      'p_max_visits': filterMaxVisits,
+      'p_min_bonus': filterMinBonus,
+      'p_user_ids': filterUserIds,
+    },
+  ) as int;
 }

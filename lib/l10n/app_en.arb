@@ -620,7 +620,7 @@
   "bonusWillBeEarned": "You'll earn for this visit",
   "bonusEstimateText": "+{estimate} bonuses",
   "@bonusEstimateText": { "placeholders": { "estimate": {} } },
-  "rescheduleNote": "The old booking will be cancelled once the new one is confirmed.",
+  "rescheduleNote": "Your existing appointment will move to the time you selected.",
   "paymentAndCancelPolicy": "Pay at salon. Cancel no later than 2 hours before your visit.",
   "editBookingButton": "CHANGE BOOKING",
   "confirmBookingButton": "CONFIRM BOOKING",
@@ -840,5 +840,12 @@
   "locationSunday": "Sunday",
   "invalidWorkingHours": "Use the format 10:00–21:00",
   "locationHasBookings": "This branch has linked appointments. You can deactivate it.",
-  "saleStorageLabel": "Altegio storage ID"
+  "saleStorageLabel": "Altegio storage ID",
+  "bookingProviderAccessUnavailable": "Appointment changes are currently unavailable in the app. Please contact the salon.",
+  "bookingRescheduleFailed": "Could not move the booking. Contact the barbershop.",
+  "campaignMaxVisitsLabel": "Maximum visits",
+  "campaignNoRecipients": "There are no recipients who match these filters.",
+  "campaignStatsHeading": "Campaign results",
+  "campaignStatsUnavailable": "Delivery figures unavailable",
+  "campaignPushAcceptedBatches": "Push batches accepted by OneSignal"
 }

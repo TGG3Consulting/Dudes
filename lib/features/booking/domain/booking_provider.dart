@@ -3,6 +3,9 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../auth/domain/auth_provider.dart';
 import 'booking_models.dart';
 
+bool bookingProviderAccessDenied(Object? details) =>
+    details is Map && details['error'] == 'booking_provider_access_denied';
+
 // ─── App Settings ─────────────────────────────────────────────────────────────
 
 final appSettingsProvider = FutureProvider<Map<String, dynamic>>((ref) async {

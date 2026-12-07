@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -80,10 +80,13 @@ class _ConfirmStepState extends ConsumerState<ConfirmStep> {
     }
 
     if (errorCode == 433 ||
-        rawMessage.toLowerCase().contains('not available at the selected time')) {
+        rawMessage
+            .toLowerCase()
+            .contains('not available at the selected time')) {
       return (message: context.l10n.slotAlreadyTaken, goBack: true);
     }
-    if (errorCode == 436 || rawMessage.toLowerCase().contains('no team member')) {
+    if (errorCode == 436 ||
+        rawMessage.toLowerCase().contains('no team member')) {
       return (
         message: context.l10n.noFreeStaffForTime,
         goBack: true,
@@ -111,9 +114,8 @@ class _ConfirmStepState extends ConsumerState<ConfirmStep> {
       return (message: context.l10n.authError, goBack: false);
     }
     return (
-      message: rawMessage.isNotEmpty
-          ? rawMessage
-          : context.l10n.bookingCreateError,
+      message:
+          rawMessage.isNotEmpty ? rawMessage : context.l10n.bookingCreateError,
       goBack: false,
     );
   }
@@ -135,7 +137,9 @@ class _ConfirmStepState extends ConsumerState<ConfirmStep> {
                 widget.onGoToDateTimeStep();
               }
             },
-            child: Text(goBack ? context.l10n.chooseAnotherTime : context.l10n.understood),
+            child: Text(goBack
+                ? context.l10n.chooseAnotherTime
+                : context.l10n.understood),
           ),
         ],
       ),
@@ -159,8 +163,43 @@ class _ConfirmStepState extends ConsumerState<ConfirmStep> {
     setState(() => _loading = true);
 
     try {
+      final recordId = widget.rescheduleRecordId;
+      if (recordId != null) {
+        final datetime = draft.selectedDatetime ??
+            '${DateFormat('yyyy-MM-dd').format(date)}T$time:00';
+        final result = await Supabase.instance.client.functions.invoke(
+          'altegio-reschedule',
+          body: {
+            'record_id': recordId,
+            'location_id': widget.locationId,
+            'company_id': widget.companyId,
+            'service_ids': [service.altegioId],
+            'staff_id': staff?.altegioId ?? 0,
+            'datetime': datetime,
+            if (comment.isNotEmpty) 'comment': comment,
+          },
+        );
+        final data = result.data;
+        if (!mounted) return;
+        if (result.status != 200 || data is! Map || data['success'] != true) {
+          await _showErrorDialog(l10n.bookingCreateError, goBack: false);
+          return;
+        }
+        ref.invalidate(myBookingsProvider);
+        context.go('/booking/success', extra: {
+          'service': data['service_name'] ?? service.name,
+          'staff': data['staff_name'] ?? staff?.name ?? l10n.anyStaff,
+          'datetime': data['datetime'] ?? datetime,
+          'price': data['price'] ?? service.price,
+          'address': widget.locationAddress,
+          'isReschedule': true,
+          'syncPending': data['sync_pending'] == true,
+        });
+        return;
+      }
       final user = Supabase.instance.client.auth.currentUser;
-      final fullname = user?.userMetadata?['full_name'] as String? ?? l10n.defaultClientName;
+      final fullname =
+          user?.userMetadata?['full_name'] as String? ?? l10n.defaultClientName;
       final email = user?.email ?? '';
 
       // Get phone from profile
@@ -176,38 +215,12 @@ class _ConfirmStepState extends ConsumerState<ConfirmStep> {
 
       if (!mounted) return;
       if (phone.isEmpty) {
-        await _showErrorDialog(
-            context.l10n.phoneNotInProfile,
-            goBack: false);
+        await _showErrorDialog(context.l10n.phoneNotInProfile, goBack: false);
         return;
       }
 
       final datetime = draft.selectedDatetime ??
           '${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}T$time:00';
-
-      // === При переносе: сначала отменяем старую запись ===
-      if (widget.rescheduleRecordId != null) {
-        FunctionResponse cancelResult;
-        try {
-          cancelResult = await Supabase.instance.client.functions.invoke(
-            'altegio-cancel',
-            body: {
-              'company_id': widget.companyId,
-              'record_id': widget.rescheduleRecordId,
-            },
-          );
-        } catch (_) {
-          await _showErrorDialog(context.l10n.noConnectionError,
-              goBack: false);
-          return;
-        }
-        if (cancelResult.status != 200) {
-          await _showErrorDialog(
-              context.l10n.cancelOldBookingError,
-              goBack: false);
-          return;
-        }
-      }
 
       final FunctionResponse bookResult;
       try {
@@ -225,10 +238,7 @@ class _ConfirmStepState extends ConsumerState<ConfirmStep> {
           },
         );
       } catch (_) {
-        final msg = widget.rescheduleRecordId != null
-            ? l10n.oldCancelledNewFailed
-            : l10n.noConnectionError;
-        await _showErrorDialog(msg, goBack: false);
+        await _showErrorDialog(l10n.noConnectionError, goBack: false);
         return;
       }
 
@@ -249,8 +259,10 @@ class _ConfirmStepState extends ConsumerState<ConfirmStep> {
 
       try {
         final bookData = bookResult.data as Map<String, dynamic>? ?? {};
-        final firstRecord = (bookData['data'] as List?)?.firstOrNull as Map<String, dynamic>?;
-        final recordId = (firstRecord?['record_id'] ?? firstRecord?['id']) as int?;
+        final firstRecord =
+            (bookData['data'] as List?)?.firstOrNull as Map<String, dynamic>?;
+        final recordId =
+            (firstRecord?['record_id'] ?? firstRecord?['id']) as int?;
         final recordHash = firstRecord?['record_hash'] as String?;
         await Supabase.instance.client.from('bookings').insert({
           'user_id': user?.id,
@@ -281,9 +293,15 @@ class _ConfirmStepState extends ConsumerState<ConfirmStep> {
           'isReschedule': widget.rescheduleRecordId != null,
         });
       }
-    } catch (e) {
-      await _showErrorDialog(l10n.noConnectionError,
-          goBack: false);
+    } on FunctionException catch (error) {
+      if (!mounted) return;
+      final details = error.details;
+      final message = bookingProviderAccessDenied(details)
+          ? l10n.bookingProviderAccessUnavailable
+          : l10n.bookingRescheduleFailed;
+      await _showErrorDialog(message, goBack: false);
+    } catch (_) {
+      await _showErrorDialog(l10n.noConnectionError, goBack: false);
     } finally {
       draft.isSubmitting = false;
       if (mounted) setState(() => _loading = false);
@@ -307,7 +325,8 @@ class _ConfirmStepState extends ConsumerState<ConfirmStep> {
 
     // Bonus estimate: read from loyalty tier settings
     final bonusFraction = ref.watch(bonusPercentProvider);
-    final bonusEstimate = service != null ? (service.price * bonusFraction).round() : 0;
+    final bonusEstimate =
+        service != null ? (service.price * bonusFraction).round() : 0;
     final bonusPct = '${(bonusFraction * 100).round()}%';
 
     // Format when
@@ -321,8 +340,8 @@ class _ConfirmStepState extends ConsumerState<ConfirmStep> {
       children: [
         Expanded(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(
-                AppSpace.space5, AppSpace.space3, AppSpace.space5, AppSpace.space8),
+            padding: const EdgeInsets.fromLTRB(AppSpace.space5, AppSpace.space3,
+                AppSpace.space5, AppSpace.space8),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -335,19 +354,41 @@ class _ConfirmStepState extends ConsumerState<ConfirmStep> {
                   ),
                   child: Column(
                     children: [
-                      _KvRow(label: context.l10n.detailLabelSalon, value: widget.locationName,
-                          ink: ink, inkMuted: inkMuted, line: line),
-                      _KvRow(label: context.l10n.detailLabelBarber, value: staff?.name ?? context.l10n.anyStaff,
-                          ink: ink, inkMuted: inkMuted, line: line),
-                      _KvRow(label: context.l10n.detailLabelService, value: service?.name ?? '—',
-                          ink: ink, inkMuted: inkMuted, line: line),
-                      _KvRow(label: context.l10n.detailLabelWhen, value: whenStr,
-                          isTabular: true, ink: ink, inkMuted: inkMuted, line: line),
-                      _KvRow(label: context.l10n.detailLabelDuration,
+                      _KvRow(
+                          label: context.l10n.detailLabelSalon,
+                          value: widget.locationName,
+                          ink: ink,
+                          inkMuted: inkMuted,
+                          line: line),
+                      _KvRow(
+                          label: context.l10n.detailLabelBarber,
+                          value: staff?.name ?? context.l10n.anyStaff,
+                          ink: ink,
+                          inkMuted: inkMuted,
+                          line: line),
+                      _KvRow(
+                          label: context.l10n.detailLabelService,
+                          value: service?.name ?? '—',
+                          ink: ink,
+                          inkMuted: inkMuted,
+                          line: line),
+                      _KvRow(
+                          label: context.l10n.detailLabelWhen,
+                          value: whenStr,
+                          isTabular: true,
+                          ink: ink,
+                          inkMuted: inkMuted,
+                          line: line),
+                      _KvRow(
+                          label: context.l10n.detailLabelDuration,
                           value: service != null
-                              ? context.l10n.durationMinutesValue(service.durationMinutes)
+                              ? context.l10n
+                                  .durationMinutesValue(service.durationMinutes)
                               : '—',
-                          isTabular: true, ink: ink, inkMuted: inkMuted, line: line),
+                          isTabular: true,
+                          ink: ink,
+                          inkMuted: inkMuted,
+                          line: line),
                       _KvRow(
                         label: context.l10n.detailLabelPrice,
                         value: service != null
@@ -378,8 +419,7 @@ class _ConfirmStepState extends ConsumerState<ConfirmStep> {
                   style: AppText.bodyMd.copyWith(color: ink),
                   decoration: InputDecoration(
                     hintText: context.l10n.commentToMasterHint,
-                    hintStyle:
-                        AppText.bodyMd.copyWith(color: inkMuted),
+                    hintStyle: AppText.bodyMd.copyWith(color: inkMuted),
                   ),
                 ),
 
@@ -407,15 +447,15 @@ class _ConfirmStepState extends ConsumerState<ConfirmStep> {
                             SizedBox(height: 4),
                             Text(
                               context.l10n.bonusEstimateText(bonusEstimate),
-                              style: AppText.amountMd
-                                  .copyWith(color: inkInverse),
+                              style:
+                                  AppText.amountMd.copyWith(color: inkInverse),
                             ),
                           ],
                         ),
                       ),
                       Container(
-                        padding: EdgeInsets.symmetric(
-                            horizontal: 10, vertical: 4),
+                        padding:
+                            EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                         decoration: BoxDecoration(
                           color: context.c.accent,
                           borderRadius:
@@ -515,19 +555,16 @@ class _KvRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(
-          horizontal: AppSpace.space4, vertical: 12),
+      padding:
+          const EdgeInsets.symmetric(horizontal: AppSpace.space4, vertical: 12),
       decoration: BoxDecoration(
-        border: isLast
-            ? null
-            : Border(bottom: BorderSide(color: line)),
+        border: isLast ? null : Border(bottom: BorderSide(color: line)),
       ),
       child: Row(
         children: [
           SizedBox(
             width: 110,
-            child: Text(label,
-                style: AppText.bodySm.copyWith(color: inkMuted)),
+            child: Text(label, style: AppText.bodySm.copyWith(color: inkMuted)),
           ),
           Expanded(
             child: Text(
@@ -535,10 +572,10 @@ class _KvRow extends StatelessWidget {
               style: isAmount
                   ? AppText.amountMd.copyWith(color: ink)
                   : isTabular
-                      ? AppText.tabular.copyWith(
-                          color: ink, fontWeight: FontWeight.w600)
-                      : AppText.bodyMd.copyWith(
-                          color: ink, fontWeight: FontWeight.w600),
+                      ? AppText.tabular
+                          .copyWith(color: ink, fontWeight: FontWeight.w600)
+                      : AppText.bodyMd
+                          .copyWith(color: ink, fontWeight: FontWeight.w600),
             ),
           ),
         ],

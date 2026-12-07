@@ -1725,8 +1725,7 @@ class AppLocalizationsHy extends AppLocalizations {
   }
 
   @override
-  String get rescheduleNote =>
-      'Հին ամրագրումը կչեղարկվի հենց որ նորը հաստատվի:';
+  String get rescheduleNote => 'Հաստատումից հետո ամրագրման ժամը կփոխվի։';
 
   @override
   String get paymentAndCancelPolicy =>
@@ -2327,4 +2326,28 @@ class AppLocalizationsHy extends AppLocalizations {
 
   @override
   String get saleStorageLabel => 'Altegio պահեստի ID';
+
+  @override
+  String get bookingProviderAccessUnavailable =>
+      'Հավելվածով ամրագրումը փոխելն այս պահին հասանելի չէ։ Կապվեք սրահի հետ։';
+
+  @override
+  String get bookingRescheduleFailed =>
+      'Չհաջողվեց տեղափոխել ամրագրումը։ Կապվեք վարսավիրանոցի հետ։';
+
+  @override
+  String get campaignMaxVisitsLabel => 'Այցերի առավելագույն քանակը';
+
+  @override
+  String get campaignNoRecipients =>
+      'Այս զտիչներին համապատասխանող ստացողներ չկան։';
+
+  @override
+  String get campaignStatsHeading => 'Արշավի արդյունքներ';
+
+  @override
+  String get campaignStatsUnavailable => 'Առաքման տվյալները հասանելի չեն';
+
+  @override
+  String get campaignPushAcceptedBatches => 'OneSignal-ի ընդունած խմբաքանակներ';
 }

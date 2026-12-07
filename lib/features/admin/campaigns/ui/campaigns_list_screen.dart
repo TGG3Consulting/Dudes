@@ -18,14 +18,18 @@ class CampaignsListScreen extends ConsumerWidget {
 
     final adminBadge = Container(
       padding: const EdgeInsets.symmetric(
-          horizontal: AppSpace.space2, vertical: 2),
+        horizontal: AppSpace.space2,
+        vertical: 2,
+      ),
       decoration: BoxDecoration(
         color: context.c.accentWash,
         borderRadius: BorderRadius.circular(AppRadius.radiusPill),
         border: Border.all(color: context.c.accent),
       ),
-      child: Text(context.l10n.adminBadgeLabel,
-          style: AppText.caption.copyWith(color: context.c.accent)),
+      child: Text(
+        context.l10n.adminBadgeLabel,
+        style: AppText.caption.copyWith(color: context.c.accent),
+      ),
     );
 
     return Scaffold(
@@ -34,8 +38,10 @@ class CampaignsListScreen extends ConsumerWidget {
         title: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(context.l10n.campaignsTitle,
-                style: AppText.headingSm.copyWith(color: context.c.ink)),
+            Text(
+              context.l10n.campaignsTitle,
+              style: AppText.headingSm.copyWith(color: context.c.ink),
+            ),
             const SizedBox(width: AppSpace.space2),
             adminBadge,
           ],
@@ -46,10 +52,17 @@ class CampaignsListScreen extends ConsumerWidget {
           Expanded(
             child: campaignsAsync.when(
               loading: () => const Center(child: CircularProgressIndicator()),
-              error: (e, _) => Center(
-                child: Text(
-                  e.toString(),
-                  style: AppText.caption.copyWith(color: context.c.error),
+              error: (_, __) => Center(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(context.l10n.requestFailed,
+                        textAlign: TextAlign.center),
+                    TextButton(
+                      onPressed: () => ref.invalidate(campaignsProvider),
+                      child: Text(context.l10n.retry),
+                    ),
+                  ],
                 ),
               ),
               data: (campaigns) {
@@ -57,20 +70,26 @@ class CampaignsListScreen extends ConsumerWidget {
                   return Center(
                     child: Text(
                       context.l10n.createCampaignButton,
-                      style: AppText.caption.copyWith(color: context.c.inkMuted),
+                      style: AppText.caption.copyWith(
+                        color: context.c.inkMuted,
+                      ),
                     ),
                   );
                 }
                 return ListView.separated(
                   padding: const EdgeInsets.symmetric(
-                      horizontal: AppSpace.space5, vertical: AppSpace.space4),
+                    horizontal: AppSpace.space5,
+                    vertical: AppSpace.space4,
+                  ),
                   itemCount: campaigns.length,
                   separatorBuilder: (_, __) =>
                       const SizedBox(height: AppSpace.space3),
                   itemBuilder: (context, i) {
                     final c = campaigns[i];
                     return GestureDetector(
-                      onTap: () => context.push('/admin/campaigns/${c.id}'),
+                      onTap: () => context.push(
+                        '/admin/campaigns/${c.id}${c.isSent ? '/stats' : ''}',
+                      ),
                       child: _CampaignCard(campaign: c),
                     );
                   },
@@ -92,7 +111,9 @@ class CampaignsListScreen extends ConsumerWidget {
             child: SizedBox(
               width: double.infinity,
               child: ElevatedButton.icon(
-                onPressed: () => context.push('/admin/campaigns/new'),
+                onPressed: campaignsAsync.hasValue && !campaignsAsync.hasError
+                    ? () => context.push('/admin/campaigns/new')
+                    : null,
                 icon: const Icon(Icons.add),
                 label: Text(context.l10n.createCampaignButton),
               ),
@@ -142,7 +163,9 @@ class _CampaignCard extends StatelessWidget {
 
     return Container(
       padding: const EdgeInsets.symmetric(
-          horizontal: AppSpace.space2, vertical: 1),
+        horizontal: AppSpace.space2,
+        vertical: 1,
+      ),
       decoration: BoxDecoration(
         color: bg,
         borderRadius: BorderRadius.circular(AppRadius.radiusPill),
@@ -158,10 +181,14 @@ class _CampaignCard extends StatelessWidget {
       parts.add(campaign.filterLanguage.toUpperCase());
     }
     if (campaign.filterMinVisits > 0) {
-      parts.add('${context.l10n.campaignMinVisitsLabel}: ${campaign.filterMinVisits}+');
+      parts.add(
+        '${context.l10n.campaignMinVisitsLabel}: ${campaign.filterMinVisits}+',
+      );
     }
     if (campaign.filterMinBonus > 0) {
-      parts.add('${context.l10n.campaignMinBonusLabel}: ${campaign.filterMinBonus}+');
+      parts.add(
+        '${context.l10n.campaignMinBonusLabel}: ${campaign.filterMinBonus}+',
+      );
     }
     return parts.join(' · ');
   }
@@ -187,14 +214,17 @@ class _CampaignCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(campaign.title,
-                        style: AppText.bodySm.copyWith(color: context.c.ink)),
+                    Text(
+                      campaign.title,
+                      style: AppText.bodySm.copyWith(color: context.c.ink),
+                    ),
                     if (campaign.isSent && campaign.sentAt != null) ...[
                       const SizedBox(height: 2),
                       Text(
                         context.l10n.campaignSentAtInfo(campaign.sentAtLabel),
-                        style: AppText.caption
-                            .copyWith(color: context.c.inkMuted),
+                        style: AppText.caption.copyWith(
+                          color: context.c.inkMuted,
+                        ),
                       ),
                     ],
                   ],
@@ -206,8 +236,10 @@ class _CampaignCard extends StatelessWidget {
           ),
           if (audienceSummary.isNotEmpty) ...[
             const SizedBox(height: AppSpace.space2),
-            Text(audienceSummary,
-                style: AppText.caption.copyWith(color: context.c.inkMuted)),
+            Text(
+              audienceSummary,
+              style: AppText.caption.copyWith(color: context.c.inkMuted),
+            ),
           ],
           if (campaign.isSent && campaign.recipientCount != null) ...[
             const SizedBox(height: AppSpace.space3),
@@ -240,8 +272,10 @@ class _Stat extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(value, style: AppText.bodySm.copyWith(color: context.c.ink)),
-          Text(label,
-              style: AppText.caption.copyWith(color: context.c.inkMuted)),
+          Text(
+            label,
+            style: AppText.caption.copyWith(color: context.c.inkMuted),
+          ),
         ],
       ),
     );

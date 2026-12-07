@@ -1729,7 +1729,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rescheduleNote =>
-      'The old booking will be cancelled once the new one is confirmed.';
+      'Your existing appointment will move to the time you selected.';
 
   @override
   String get paymentAndCancelPolicy =>
@@ -2327,4 +2327,29 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get saleStorageLabel => 'Altegio storage ID';
+
+  @override
+  String get bookingProviderAccessUnavailable =>
+      'Appointment changes are currently unavailable in the app. Please contact the salon.';
+
+  @override
+  String get bookingRescheduleFailed =>
+      'Could not move the booking. Contact the barbershop.';
+
+  @override
+  String get campaignMaxVisitsLabel => 'Maximum visits';
+
+  @override
+  String get campaignNoRecipients =>
+      'There are no recipients who match these filters.';
+
+  @override
+  String get campaignStatsHeading => 'Campaign results';
+
+  @override
+  String get campaignStatsUnavailable => 'Delivery figures unavailable';
+
+  @override
+  String get campaignPushAcceptedBatches =>
+      'Push batches accepted by OneSignal';
 }

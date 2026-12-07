@@ -15,6 +15,8 @@ import '../../features/auth/ui/register_screen.dart';
 import '../../features/auth/ui/email_verification_screen.dart';
 import '../../features/auth/ui/forgot_password_screen.dart';
 import '../../features/home/ui/home_screen.dart';
+import '../../features/booking/domain/booking_models.dart';
+import '../../features/booking/domain/booking_provider.dart';
 import '../../features/locations/ui/location_picker_screen.dart';
 import '../../features/booking/ui/booking_flow_screen.dart';
 import '../../features/booking/ui/barber_selection_screen.dart';
@@ -49,6 +51,7 @@ import '../../features/admin/shop_mgmt/ui/admin_products_screen.dart';
 import '../../features/admin/shop_mgmt/ui/product_form_screen.dart';
 import '../../features/admin/shop_mgmt/ui/product_categories_screen.dart';
 import '../../features/admin/campaigns/ui/campaigns_list_screen.dart';
+import '../../features/admin/campaigns/ui/campaign_stats_screen.dart';
 import '../../features/admin/campaigns/ui/create_campaign_screen.dart';
 import '../../features/admin/reminders/ui/reminder_settings_screen.dart';
 import '../../features/admin/reminders/ui/reminder_form_screen.dart';
@@ -101,9 +104,16 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             path: '/booking',
             builder: (_, state) {
               final extra = state.extra as Map<String, dynamic>?;
-              return BookingFlowScreen(
-                rescheduleRecordId: extra?['rescheduleRecordId'] as int?,
+              final recordId = extra?['rescheduleRecordId'] as int?;
+              final flow = BookingFlowScreen(
+                rescheduleRecordId: recordId,
                 rescheduleLocationId: extra?['rescheduleLocationId'] as String?,
+              );
+              if (recordId == null) return flow;
+              return ProviderScope(
+                key: ValueKey(recordId),
+                overrides: [bookingDraftProvider.overrideWith((ref) => BookingDraft())],
+                child: flow,
               );
             },
           ),
@@ -192,6 +202,12 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           GoRoute(path: '/admin/categories',    builder: (_, __) => const ProductCategoriesScreen()),
           GoRoute(path: '/admin/campaigns',     builder: (_, __) => const CampaignsListScreen()),
           GoRoute(path: '/admin/campaigns/new', builder: (_, __) => const CreateCampaignScreen()),
+          GoRoute(
+            path: '/admin/campaigns/:id/stats',
+            builder: (_, state) => CampaignStatsScreen(
+              campaignId: state.pathParameters['id']!,
+            ),
+          ),
           GoRoute(
             path: '/admin/campaigns/:id',
             builder: (_, state) => CreateCampaignScreen(campaignId: state.pathParameters['id']),

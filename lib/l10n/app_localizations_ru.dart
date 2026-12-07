@@ -1724,7 +1724,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get rescheduleNote =>
-      'Старая запись будет отменена, как только новая подтверждена.';
+      'Время существующей записи изменится после подтверждения.';
 
   @override
   String get paymentAndCancelPolicy =>
@@ -2323,4 +2323,29 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get saleStorageLabel => 'ID склада Altegio';
+
+  @override
+  String get bookingProviderAccessUnavailable =>
+      'Изменение записи через приложение сейчас недоступно. Свяжитесь с салоном.';
+
+  @override
+  String get bookingRescheduleFailed =>
+      'Не удалось перенести запись. Свяжитесь с салоном.';
+
+  @override
+  String get campaignMaxVisitsLabel => 'Максимум визитов';
+
+  @override
+  String get campaignNoRecipients =>
+      'Нет получателей, подходящих под эти фильтры.';
+
+  @override
+  String get campaignStatsHeading => 'Результаты рассылки';
+
+  @override
+  String get campaignStatsUnavailable => 'Нет данных об отправке';
+
+  @override
+  String get campaignPushAcceptedBatches =>
+      'Пакетов уведомлений принято OneSignal';
 }

@@ -8,7 +8,8 @@ import '../../../theme/app_metrics.dart';
 import '../../../theme/app_text.dart';
 import '../../../widgets/dudes_app_bar.dart';
 import '../../../widgets/theme_toggle_button.dart' show ThemeToggleButton;
-import '../domain/booking_provider.dart' show cancelBeforeMinutesProvider;
+import '../domain/booking_provider.dart'
+    show bookingProviderAccessDenied, cancelBeforeMinutesProvider;
 import '../domain/salon_time.dart';
 import '../../bonuses/domain/bonus_provider.dart' show bonusPercentProvider;
 import '../../../core/locale/l10n_extension.dart';
@@ -120,7 +121,13 @@ class AltegioRecord {
     return '${parts[0][0]}${parts[1][0]}'.toUpperCase();
   }
 
-  bool get canCancel => localId != null && companyId != null && !cancelled;
+  bool get canCancel =>
+      id > 0 && localId != null && companyId != null && !cancelled;
+
+  Map<String, Object?> get rescheduleArguments => {
+        'rescheduleRecordId': id,
+        'rescheduleLocationId': locationId,
+      };
 }
 
 Future<void> cancelOwnBooking(AltegioRecord record) async {
@@ -135,17 +142,15 @@ Future<void> cancelOwnBooking(AltegioRecord record) async {
   }
   final response = await client.functions.invoke(
     'altegio-cancel',
-    body: {'company_id': companyId, 'record_id': record.id},
+    body: {
+      'location_id': record.locationId,
+      'company_id': companyId,
+      'record_id': record.id
+    },
   );
   if (response.status != 200 || (response.data as Map?)?['success'] != true) {
     throw StateError('Altegio did not confirm cancellation');
   }
-  await client
-      .from('bookings')
-      .update({'status': 'cancelled', 'visit_status': 'cancelled'})
-      .eq('id', record.localId!)
-      .eq('user_id', userId)
-      .eq('altegio_record_id', record.id);
 }
 
 final myBookingsProvider =
@@ -499,10 +504,16 @@ class _UpcomingCardState extends ConsumerState<_UpcomingCard> {
       await cancelOwnBooking(widget.record);
       if (!mounted) return;
       ref.invalidate(myBookingsProvider);
-    } catch (_) {
+    } catch (error) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(context.l10n.snackbarConnectionError)),
+          SnackBar(
+              content: Text(
+            error is FunctionException &&
+                    bookingProviderAccessDenied(error.details)
+                ? context.l10n.bookingProviderAccessUnavailable
+                : context.l10n.snackbarCancelFailed,
+          )),
         );
       }
     } finally {
@@ -569,6 +580,18 @@ class _UpcomingCardState extends ConsumerState<_UpcomingCard> {
           if (canModify)
             Row(
               children: [
+                if (widget.record.canCancel && widget.record.locationId != null)
+                  Expanded(
+                    child: OutlinedButton(
+                      onPressed: _cancelling
+                          ? null
+                          : () => context.push(
+                                '/booking',
+                                extra: widget.record.rescheduleArguments,
+                              ),
+                      child: Text(context.l10n.buttonReschedule),
+                    ),
+                  ),
                 Expanded(
                   child: _cancelling
                       ? const Center(

@@ -620,7 +620,7 @@
   "bonusWillBeEarned": "Այս այցի համար կհաշվեգրենք",
   "bonusEstimateText": "+{estimate} բոնուս",
   "@bonusEstimateText": { "placeholders": { "estimate": {} } },
-  "rescheduleNote": "Հին ամրագրումը կչեղարկվի հենց որ նորը հաստատվի:",
+  "rescheduleNote": "Հաստատումից հետո ամրագրման ժամը կփոխվի։",
   "paymentAndCancelPolicy": "Վճարումը՝ տեղում: Չեղարկումը՝ այցից ոչ ուշ, քան 2 ժամ առաջ:",
   "editBookingButton": "ՓՈԽԵԼ ԱՄՐԱԳՐՈՒՄԸ",
   "confirmBookingButton": "ՀԱՍՏԱՏԵԼ ԱՄՐԱԳՐՈՒՄԸ",
@@ -840,5 +840,12 @@
   "locationSunday": "Կիրակի",
   "invalidWorkingHours": "Օգտագործեք 10:00–21:00 ձևաչափը",
   "locationHasBookings": "Այս մասնաճյուղն ունի ամրագրումներ։ Կարող եք ապաակտիվացնել այն։",
-  "saleStorageLabel": "Altegio պահեստի ID"
+  "saleStorageLabel": "Altegio պահեստի ID",
+  "bookingProviderAccessUnavailable": "Հավելվածով ամրագրումը փոխելն այս պահին հասանելի չէ։ Կապվեք սրահի հետ։",
+  "bookingRescheduleFailed": "Չհաջողվեց տեղափոխել ամրագրումը։ Կապվեք վարսավիրանոցի հետ։",
+  "campaignMaxVisitsLabel": "Այցերի առավելագույն քանակը",
+  "campaignNoRecipients": "Այս զտիչներին համապատասխանող ստացողներ չկան։",
+  "campaignStatsHeading": "Արշավի արդյունքներ",
+  "campaignStatsUnavailable": "Առաքման տվյալները հասանելի չեն",
+  "campaignPushAcceptedBatches": "OneSignal-ի ընդունած խմբաքանակներ"
 }

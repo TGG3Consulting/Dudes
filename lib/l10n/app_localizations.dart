@@ -3361,7 +3361,7 @@ abstract class AppLocalizations {
   /// No description provided for @rescheduleNote.
   ///
   /// In ru, this message translates to:
-  /// **'Старая запись будет отменена, как только новая подтверждена.'**
+  /// **'Время существующей записи изменится после подтверждения.'**
   String get rescheduleNote;
 
   /// No description provided for @paymentAndCancelPolicy.
@@ -4413,6 +4413,48 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'ID склада Altegio'**
   String get saleStorageLabel;
+
+  /// No description provided for @bookingProviderAccessUnavailable.
+  ///
+  /// In ru, this message translates to:
+  /// **'Изменение записи через приложение сейчас недоступно. Свяжитесь с салоном.'**
+  String get bookingProviderAccessUnavailable;
+
+  /// No description provided for @bookingRescheduleFailed.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не удалось перенести запись. Свяжитесь с салоном.'**
+  String get bookingRescheduleFailed;
+
+  /// No description provided for @campaignMaxVisitsLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Максимум визитов'**
+  String get campaignMaxVisitsLabel;
+
+  /// No description provided for @campaignNoRecipients.
+  ///
+  /// In ru, this message translates to:
+  /// **'Нет получателей, подходящих под эти фильтры.'**
+  String get campaignNoRecipients;
+
+  /// No description provided for @campaignStatsHeading.
+  ///
+  /// In ru, this message translates to:
+  /// **'Результаты рассылки'**
+  String get campaignStatsHeading;
+
+  /// No description provided for @campaignStatsUnavailable.
+  ///
+  /// In ru, this message translates to:
+  /// **'Нет данных об отправке'**
+  String get campaignStatsUnavailable;
+
+  /// No description provided for @campaignPushAcceptedBatches.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пакетов уведомлений принято OneSignal'**
+  String get campaignPushAcceptedBatches;
 }
 
 class _AppLocalizationsDelegate

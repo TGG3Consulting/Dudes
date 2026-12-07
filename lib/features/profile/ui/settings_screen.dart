@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../../core/providers/theme_provider.dart';
+import '../../auth/domain/auth_provider.dart';
 import '../../../core/locale/locale_provider.dart';
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_metrics.dart';
@@ -19,6 +20,7 @@ class _NotifNotifier extends StateNotifier<bool> {
     final prefs = await SharedPreferences.getInstance();
     state = prefs.getBool(_key) ?? defaultVal;
   }
+
   Future<void> set(bool value) async {
     state = value;
     final prefs = await SharedPreferences.getInstance();
@@ -26,17 +28,48 @@ class _NotifNotifier extends StateNotifier<bool> {
   }
 }
 
-final _notifBookingProvider =
-    StateNotifierProvider<_NotifNotifier, bool>((ref) => _NotifNotifier('notif_booking', true));
-final _notifPromoProvider =
-    StateNotifierProvider<_NotifNotifier, bool>((ref) => _NotifNotifier('notif_promo', true));
-final _notifOrdersProvider =
-    StateNotifierProvider<_NotifNotifier, bool>((ref) => _NotifNotifier('notif_orders', true));
-final _notifBonusProvider =
-    StateNotifierProvider<_NotifNotifier, bool>((ref) => _NotifNotifier('notif_bonus', false));
+final _notifBookingProvider = StateNotifierProvider<_NotifNotifier, bool>(
+    (ref) => _NotifNotifier('notif_booking', true));
+final _notifOrdersProvider = StateNotifierProvider<_NotifNotifier, bool>(
+    (ref) => _NotifNotifier('notif_orders', true));
+final _notifBonusProvider = StateNotifierProvider<_NotifNotifier, bool>(
+    (ref) => _NotifNotifier('notif_bonus', false));
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
+
+  Future<void> _saveCampaignPreference(
+    BuildContext context,
+    WidgetRef ref,
+    Map<String, Object> data,
+  ) async {
+    final user = ref.read(currentUserProvider);
+    if (user == null) return;
+    try {
+      await ref
+          .read(supabaseClientProvider)
+          .from('profiles')
+          .update(data)
+          .eq('id', user.id)
+          .select('id')
+          .single();
+      if (context.mounted) ref.invalidate(profileProvider);
+    } catch (_) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(context.l10n.requestFailed)),
+        );
+      }
+    }
+  }
+
+  Future<void> _selectLanguage(
+      BuildContext context, WidgetRef ref, String code) async {
+    await ref.read(localeProvider.notifier).setLocale(code);
+    if (context.mounted) {
+      await _saveCampaignPreference(context, ref, {'preferred_language': code});
+    }
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -44,7 +77,8 @@ class SettingsScreen extends ConsumerWidget {
     final version = ref.watch(packageInfoProvider).valueOrNull;
     final themeMode = ref.watch(themeModeProvider);
     final notifBooking = ref.watch(_notifBookingProvider);
-    final notifPromo = ref.watch(_notifPromoProvider);
+    final profile = ref.watch(profileProvider).valueOrNull;
+    final notifPromo = profile?['notif_promo'] == true;
     final notifOrders = ref.watch(_notifOrdersProvider);
     final notifBonus = ref.watch(_notifBonusProvider);
     final isDark = Theme.of(context).brightness == Brightness.dark;
@@ -78,22 +112,19 @@ class SettingsScreen extends ConsumerWidget {
                   label: context.l10n.languageArmenian,
                   selected: lang == 'hy',
                   isLast: false,
-                  onTap: () =>
-                      ref.read(localeProvider.notifier).setLocale('hy'),
+                  onTap: () => _selectLanguage(context, ref, 'hy'),
                 ),
                 _RadioRow(
                   label: context.l10n.languageRussian,
                   selected: lang == 'ru',
                   isLast: false,
-                  onTap: () =>
-                      ref.read(localeProvider.notifier).setLocale('ru'),
+                  onTap: () => _selectLanguage(context, ref, 'ru'),
                 ),
                 _RadioRow(
                   label: context.l10n.languageEnglish,
                   selected: lang == 'en',
                   isLast: true,
-                  onTap: () =>
-                      ref.read(localeProvider.notifier).setLocale('en'),
+                  onTap: () => _selectLanguage(context, ref, 'en'),
                 ),
               ],
             ),
@@ -124,17 +155,23 @@ class SettingsScreen extends ConsumerWidget {
                 _SegItem(
                   label: context.l10n.themeLightOption,
                   selected: themeMode == ThemeMode.light,
-                  onTap: () => ref.read(themeModeProvider.notifier).setTheme(ThemeMode.light),
+                  onTap: () => ref
+                      .read(themeModeProvider.notifier)
+                      .setTheme(ThemeMode.light),
                 ),
                 _SegItem(
                   label: context.l10n.themeDarkOption,
                   selected: themeMode == ThemeMode.dark,
-                  onTap: () => ref.read(themeModeProvider.notifier).setTheme(ThemeMode.dark),
+                  onTap: () => ref
+                      .read(themeModeProvider.notifier)
+                      .setTheme(ThemeMode.dark),
                 ),
                 _SegItem(
                   label: context.l10n.themeSystemOption,
                   selected: themeMode == ThemeMode.system,
-                  onTap: () => ref.read(themeModeProvider.notifier).setTheme(ThemeMode.system),
+                  onTap: () => ref
+                      .read(themeModeProvider.notifier)
+                      .setTheme(ThemeMode.system),
                 ),
               ],
             ),
@@ -160,28 +197,34 @@ class SettingsScreen extends ConsumerWidget {
                   title: context.l10n.notifBookingTitle,
                   subtitle: context.l10n.notifBookingSubtitle,
                   value: notifBooking,
-                  onChanged: (v) => ref.read(_notifBookingProvider.notifier).set(v),
+                  onChanged: (v) =>
+                      ref.read(_notifBookingProvider.notifier).set(v),
                   isLast: false,
                 ),
                 _ToggleRow(
                   title: context.l10n.notifPromoTitle,
                   subtitle: context.l10n.notifPromoSubtitle,
                   value: notifPromo,
-                  onChanged: (v) => ref.read(_notifPromoProvider.notifier).set(v),
+                  onChanged: (v) => _saveCampaignPreference(context, ref, {
+                    'notif_promo': v,
+                    'preferred_language': lang,
+                  }),
                   isLast: false,
                 ),
                 _ToggleRow(
                   title: context.l10n.notifOrdersTitle,
                   subtitle: context.l10n.notifOrdersSubtitle,
                   value: notifOrders,
-                  onChanged: (v) => ref.read(_notifOrdersProvider.notifier).set(v),
+                  onChanged: (v) =>
+                      ref.read(_notifOrdersProvider.notifier).set(v),
                   isLast: false,
                 ),
                 _ToggleRow(
                   title: context.l10n.notifBonusTitle,
                   subtitle: context.l10n.notifBonusSubtitle,
                   value: notifBonus,
-                  onChanged: (v) => ref.read(_notifBonusProvider.notifier).set(v),
+                  onChanged: (v) =>
+                      ref.read(_notifBonusProvider.notifier).set(v),
                   isLast: true,
                 ),
               ],
@@ -230,12 +273,13 @@ class SettingsScreen extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: AppSpace.space2),
-          if (version != null) Center(
-            child: Text(
-              "Dude's ${version.version} (${version.buildNumber})",
-              style: AppText.caption.copyWith(color: context.c.inkFaint),
+          if (version != null)
+            Center(
+              child: Text(
+                "Dude's ${version.version} (${version.buildNumber})",
+                style: AppText.caption.copyWith(color: context.c.inkFaint),
+              ),
             ),
-          ),
           const SizedBox(height: AppSpace.space6),
         ],
       ),
@@ -266,9 +310,8 @@ class _RadioRow extends StatelessWidget {
           vertical: AppSpace.space3,
         ),
         decoration: BoxDecoration(
-          border: isLast
-              ? null
-              : Border(bottom: BorderSide(color: context.c.line)),
+          border:
+              isLast ? null : Border(bottom: BorderSide(color: context.c.line)),
         ),
         child: Row(
           children: [
@@ -376,9 +419,8 @@ class _ToggleRow extends StatelessWidget {
         vertical: AppSpace.space3,
       ),
       decoration: BoxDecoration(
-        border: isLast
-            ? null
-            : Border(bottom: BorderSide(color: context.c.line)),
+        border:
+            isLast ? null : Border(bottom: BorderSide(color: context.c.line)),
       ),
       child: Row(
         children: [
@@ -433,9 +475,8 @@ class _LinkRow extends StatelessWidget {
           vertical: AppSpace.space3,
         ),
         decoration: BoxDecoration(
-          border: isLast
-              ? null
-              : Border(bottom: BorderSide(color: context.c.line)),
+          border:
+              isLast ? null : Border(bottom: BorderSide(color: context.c.line)),
         ),
         child: Row(
           children: [

@@ -620,7 +620,7 @@
   "bonusWillBeEarned": "За этот визит начислим",
   "bonusEstimateText": "+{estimate} бонусов",
   "@bonusEstimateText": { "placeholders": { "estimate": {} } },
-  "rescheduleNote": "Старая запись будет отменена, как только новая подтверждена.",
+  "rescheduleNote": "Время существующей записи изменится после подтверждения.",
   "paymentAndCancelPolicy": "Оплата на месте. Отмена — не позже чем за 2 часа до визита.",
   "editBookingButton": "ИЗМЕНИТЬ ЗАПИСЬ",
   "confirmBookingButton": "ПОДТВЕРДИТЬ ЗАПИСЬ",
@@ -840,5 +840,12 @@
   "locationSunday": "Воскресенье",
   "invalidWorkingHours": "Укажите часы в формате 10:00–21:00",
   "locationHasBookings": "У филиала есть связанные записи. Его можно выключить.",
-  "saleStorageLabel": "ID склада Altegio"
+  "saleStorageLabel": "ID склада Altegio",
+  "bookingProviderAccessUnavailable": "Изменение записи через приложение сейчас недоступно. Свяжитесь с салоном.",
+  "bookingRescheduleFailed": "Не удалось перенести запись. Свяжитесь с салоном.",
+  "campaignMaxVisitsLabel": "Максимум визитов",
+  "campaignNoRecipients": "Нет получателей, подходящих под эти фильтры.",
+  "campaignStatsHeading": "Результаты рассылки",
+  "campaignStatsUnavailable": "Нет данных об отправке",
+  "campaignPushAcceptedBatches": "Пакетов уведомлений принято OneSignal"
 }
