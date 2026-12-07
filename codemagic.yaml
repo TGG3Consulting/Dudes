@@ -2,7 +2,7 @@ definitions:
   environment:
     ios_toolchain: &ios_toolchain
       flutter: 3.47.0
-      xcode: "26.0"
+      xcode: "27.2"
       cocoapods: default
   scripts:
     - &get_flutter_packages
@@ -31,18 +31,60 @@ workflows:
       app_store_connect: Dudes App Store Connect
     environment:
       <<: *ios_toolchain
-      ios_signing:
-        distribution_type: app_store
-        bundle_identifier: com.dudesbarber.dudesBarber
+      groups:
+        - dudes-production
+      vars:
+        APP_STORE_APPLE_ID: "6843947718"
+        DUDES_CONFIG_SCOPE: production
+      ios_signing: &dudes_ios_signing
+        provisioning_profiles:
+          - dudes_app_store_push
+        certificates:
+          - "Dudes Apple Distribution"
     scripts:
       - *get_flutter_packages
       - name: Apply Apple signing profiles
         script: xcode-project use-profiles
-      - name: Build signed IPA
+      - &build_signed_ipa
+        name: Build signed IPA
         script: |
           set -eu
+          : "${DUDES_PUBLIC_CONFIG:?Set DUDES_PUBLIC_CONFIG in the configuration group for this workflow}"
+          dudes_config_file="$(mktemp)"
+          trap 'rm -f "$dudes_config_file"' EXIT
+          printf '%s' "$DUDES_PUBLIC_CONFIG" > "$dudes_config_file"
+          python3 - "$dudes_config_file" <<'PY'
+          import json
+          import os
+          import sys
+          from urllib.parse import urlparse
+          with open(sys.argv[1], encoding="utf-8") as config_file:
+              config = json.load(config_file)
+          is_qa = os.environ["DUDES_CONFIG_SCOPE"] == "qa"
+          document_urls = ("PASSWORD_RECOVERY_URL", "PRIVACY_POLICY_URL", "TERMS_OF_USE_URL", "BONUS_RULES_URL")
+          url_keys = ("SUPABASE_URL", *document_urls)
+          for key in url_keys:
+              value = config.get(key, "")
+              if is_qa and key in document_urls and not value:
+                  continue
+              url = urlparse(value)
+              if url.scheme != "https" or not url.hostname or url.hostname in ("localhost", "127.0.0.1"):
+                  raise SystemExit(f"Missing HTTPS configuration: {key}")
+          for key in ("SUPABASE_PUBLISHABLE_KEY", "TERMS_VERSION", "ONESIGNAL_APP_ID"):
+              if not config.get(key):
+                  raise SystemExit(f"Missing configuration: {key}")
+          if is_qa:
+              for key in ("SUPABASE_URL", "ONESIGNAL_APP_ID"):
+                  if config[key] != os.environ[f"DUDES_QA_{key}"]:
+                      raise SystemExit(f"Internal QA build requires the staging value for {key}")
+          PY
+          latest_build="$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID")"
+          case "$latest_build" in
+            ''|*[!0-9]*) echo "Unable to verify the latest Dudes build number"; exit 1 ;;
+          esac
           flutter build ipa --release \
-            --build-number="$PROJECT_BUILD_NUMBER" \
+            --build-number="$((latest_build + 1))" \
+            --dart-define-from-file="$dudes_config_file" \
             --export-options-plist="$HOME/export_options.plist"
     artifacts:
       - build/ios/ipa/*.ipa
@@ -50,4 +92,45 @@ workflows:
     publishing:
       app_store_connect:
         auth: integration
+        submit_to_app_store: false
+
+  ios-testflight-qa:
+    name: Dudes iOS - Internal TestFlight QA
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    integrations:
+      app_store_connect: Dudes App Store Connect
+    environment:
+      <<: *ios_toolchain
+      groups:
+        - dudes-qa
+      vars:
+        APP_STORE_APPLE_ID: "6843947718"
+        DUDES_CONFIG_SCOPE: qa
+        DUDES_QA_SUPABASE_URL: "https://xfvsasdxntpkdrglxjmz.supabase.co"
+        DUDES_QA_ONESIGNAL_APP_ID: "78fd3524-9270-43ab-a335-d8cfa63b100c"
+      ios_signing: *dudes_ios_signing
+    scripts:
+      - *get_flutter_packages
+      - name: Apply internal TestFlight signing profile
+        script: |
+          xcode-project use-profiles --custom-export-options='{"testFlightInternalTestingOnly": true}'
+      - *build_signed_ipa
+      - name: Verify the signed app has production APNs
+        script: |
+          set -eu
+          ipa_check_dir="$(mktemp -d)"
+          trap 'rm -rf "$ipa_check_dir"' EXIT
+          set -- build/ios/ipa/*.ipa
+          test "$#" -eq 1
+          unzip -q "$1" -d "$ipa_check_dir"
+          codesign -d --entitlements - "$ipa_check_dir/Payload/Runner.app" > "$ipa_check_dir/entitlements.plist"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :aps-environment' "$ipa_check_dir/entitlements.plist")" = production
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: false
         submit_to_app_store: false
