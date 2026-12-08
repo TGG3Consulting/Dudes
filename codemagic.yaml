@@ -30,17 +30,18 @@ workflows:
     artifacts:
       - /tmp/xcodebuild_logs/*.log
 
-  ios-testflight:
+  ios-testflight: &production_testflight
     name: Dudes iOS - Internal TestFlight Production
     instance_type: mac_mini_m2
     max_build_duration: 60
     integrations:
       app_store_connect: Dudes App Store Connect
-    environment:
+    environment: &production_testflight_environment
       <<: *ios_toolchain
-      vars:
+      vars: &production_testflight_vars
         <<: *ios_sdk_vars
         APP_STORE_APPLE_ID: "6843947718"
+        DUDES_INTERNAL_TESTING_ONLY: "true"
       ios_signing: &dudes_ios_signing
         provisioning_profiles:
           - dudes_app_store_push
@@ -50,8 +51,8 @@ workflows:
       - *get_flutter_packages
       - name: Apply Apple signing profiles
         script: |
-          xcode-project use-profiles --custom-export-options='{"testFlightInternalTestingOnly": true}'
-      - name: Build production IPA for internal testing
+          xcode-project use-profiles --custom-export-options="{\"testFlightInternalTestingOnly\": $DUDES_INTERNAL_TESTING_ONLY}"
+      - name: Build production IPA
         script: |
           set -eu
           latest_build="$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID")"
@@ -71,6 +72,15 @@ workflows:
         auth: integration
         submit_to_testflight: false
         submit_to_app_store: false
+
+  ios-testflight-external:
+    <<: *production_testflight
+    name: Dudes iOS - External TestFlight Production
+    environment:
+      <<: *production_testflight_environment
+      vars:
+        <<: *production_testflight_vars
+        DUDES_INTERNAL_TESTING_ONLY: "false"
 
   ios-testflight-qa:
     name: Dudes iOS - Internal TestFlight QA
