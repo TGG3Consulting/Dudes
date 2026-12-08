@@ -205,6 +205,11 @@ Future<void> _scrollToEnd(WidgetTester tester) async {
 }
 
 void main() {
+  if (_fontDir.isEmpty) {
+    test('Localized layout with Google Fonts', () {},
+        skip: 'Pass --dart-define=LAYOUT_TEST_FONTS with the four font files');
+    return;
+  }
   TestWidgetsFlutterBinding.ensureInitialized();
   final manifest = <String, Object?>{};
   final testFonts = <String, ByteData>{};
@@ -581,7 +586,7 @@ void main() {
         } finally {
           FlutterError.onError = previousErrorHandler;
         }
-      }, skip: _fontDir.isEmpty);
+      });
     }
   }
 }
