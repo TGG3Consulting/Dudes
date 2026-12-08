@@ -131,8 +131,8 @@ final _tables = <String, Map<String, Object?>>{
   },
   'dudes_campaign_delivery_totals': {
     'campaign_id': _id,
-    'total': 3,
-    'delivered': 2
+    'audience': 3,
+    'accepted_push_batches': 2
   },
   'reminder_configs': {
     'title': _title,

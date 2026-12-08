@@ -34,6 +34,23 @@ class DudesAppBar extends StatelessWidget implements PreferredSizeWidget {
   Size get preferredSize =>
       Size.fromHeight(AppSpace.space14 + (showBorder ? 1 : 0));
 
+  Widget _heading(String label, TextStyle? style) {
+    final singleWord = !label.contains(RegExp(r'\s'));
+    final heading = Text(
+      label,
+      maxLines: singleWord ? 1 : 2,
+      overflow: TextOverflow.ellipsis,
+      style: style,
+    );
+    return singleWord
+        ? FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: heading,
+          )
+        : heading;
+  }
+
   @override
   Widget build(BuildContext context) {
     final c = context.c;
@@ -48,21 +65,10 @@ class DudesAppBar extends StatelessWidget implements PreferredSizeWidget {
 
     Widget? titleWidget = title;
     if (titleWidget == null && titleText != null) {
-      final label = titleText!.toUpperCase();
-      final singleWord = !label.contains(RegExp(r'\s'));
-      final heading = Text(
-        label,
-        maxLines: singleWord ? 1 : 2,
-        overflow: TextOverflow.ellipsis,
-        style: AppText.headingSm.copyWith(color: c.ink),
+      titleWidget = _heading(
+        titleText!.toUpperCase(),
+        AppText.headingSm.copyWith(color: c.ink),
       );
-      titleWidget = singleWord
-          ? FittedBox(
-              fit: BoxFit.scaleDown,
-              alignment: Alignment.centerLeft,
-              child: heading,
-            )
-          : heading;
     }
 
     if (titleWidget is Row) {
@@ -71,14 +77,7 @@ class DudesAppBar extends StatelessWidget implements PreferredSizeWidget {
         children: [
           for (final child in titleWidget.children)
             if (child is Text && child.data != null)
-              Flexible(
-                child: Text(
-                  child.data!,
-                  style: child.style,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              )
+              Flexible(child: _heading(child.data!, child.style))
             else
               child,
         ],
