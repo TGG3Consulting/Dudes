@@ -60,7 +60,7 @@ class _OrderDetailBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final dateStr =
-        DateFormat('d MMMM yyyy, HH:mm', 'ru').format(order.createdAt.toLocal());
+        DateFormat('d MMMM yyyy, HH:mm', Localizations.localeOf(context).languageCode).format(order.createdAt.toLocal());
 
     return SingleChildScrollView(
       padding: const EdgeInsets.all(AppSpace.space4),

@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
@@ -9,7 +9,7 @@ import '../../../theme/app_colors.dart';
 import '../../../theme/app_metrics.dart';
 import '../../../theme/app_text.dart';
 import '../../../core/providers/theme_provider.dart';
-import '../../../widgets/theme_toggle_button.dart';
+import '../../../widgets/dudes_app_bar.dart';
 import '../../auth/domain/auth_provider.dart';
 import '../../bonuses/domain/bonus_provider.dart';
 import '../../bonuses/domain/bonus_models.dart';
@@ -39,7 +39,8 @@ class _Skeleton extends StatelessWidget {
   final double height;
   final double? width;
   final double radius;
-  const _Skeleton({required this.height, this.width, this.radius = AppRadius.radiusLg});
+  const _Skeleton(
+      {required this.height, this.width, this.radius = AppRadius.radiusLg});
 
   @override
   Widget build(BuildContext context) {
@@ -174,52 +175,35 @@ class HomeScreen extends ConsumerWidget {
     // Nearest upcoming booking
     final now = DateTime.now();
     final upcomingBookings = bookingsAsync.valueOrNull
-            ?.where((b) => b.datetime.isAfter(now))
-            .toList()
-          ?..sort((a, b) => a.datetime.compareTo(b.datetime));
-    final nearest = upcomingBookings?.isNotEmpty == true ? upcomingBookings!.first : null;
+        ?.where((b) => b.datetime.isAfter(now))
+        .toList()
+      ?..sort((a, b) => a.datetime.compareTo(b.datetime));
+    final nearest =
+        upcomingBookings?.isNotEmpty == true ? upcomingBookings!.first : null;
 
     // Loading: if profile or bonus or tier is still loading
-    final isLoading = profileAsync.isLoading || bonusAsync.isLoading || tierAsync.isLoading;
+    final isLoading =
+        profileAsync.isLoading || bonusAsync.isLoading || tierAsync.isLoading;
 
     // Date string: "Среда, 4 июня"
-    final dateStr = DateFormat('EEEE, d MMMM', 'ru').format(DateTime.now());
+    final lang = Localizations.localeOf(context).languageCode;
+    final dateStr = DateFormat('EEEE, d MMMM', lang).format(salonWallTime(now));
 
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
-      appBar: PreferredSize(
-        preferredSize: const Size.fromHeight(AppSpace.space14),
-        child: Container(
-          height: AppSpace.space14,
-          padding: const EdgeInsets.symmetric(horizontal: AppSpace.space5),
-          color: context.c.bgBase,
-          child: Row(
-            children: [
-              Flexible(
-                fit: FlexFit.loose,
-                child: Image.asset(
-                  isDark
-                      ? 'assets/images/dudes-logo-white.png'
-                      : 'assets/images/dudes-logo-black.png',
-                  height: 24,
-                  fit: BoxFit.contain,
-                  alignment: Alignment.centerLeft,
-                ),
-              ),
-              const Spacer(),
-              Flexible(
-                fit: FlexFit.loose,
-                child: const _NotificationBell(),
-              ),
-              const SizedBox(width: AppSpace.space3),
-              Flexible(
-                fit: FlexFit.loose,
-                child: const ThemeToggleButton(),
-              ),
-            ],
+      appBar: DudesAppBar(
+        title: Align(
+          alignment: Alignment.centerLeft,
+          child: Image.asset(
+            isDark
+                ? 'assets/images/dudes-logo-white.png'
+                : 'assets/images/dudes-logo-black.png',
+            height: 24,
+            fit: BoxFit.contain,
           ),
         ),
+        actions: const [_NotificationBell()],
       ),
       body: isLoading
           ? _buildSkeleton()
@@ -255,7 +239,10 @@ class HomeScreen extends ConsumerWidget {
                           children: [
                             Flexible(
                               child: Text(
-                                firstName.isEmpty ? "DUDE'S" : context.l10n.greetingHello(firstName.toUpperCase()),
+                                firstName.isEmpty
+                                    ? "DUDE'S"
+                                    : context.l10n
+                                        .greetingHello(firstName.toUpperCase()),
                                 style: AppText.headingMd.copyWith(color: ink),
                                 overflow: TextOverflow.ellipsis,
                               ),
@@ -264,8 +251,10 @@ class HomeScreen extends ConsumerWidget {
                             Flexible(
                               fit: FlexFit.loose,
                               child: tierData != null
-                                  ? _TierBadge(tierData.name, accent: tierData.minVisits > 0)
-                                  : _TierBadge(context.l10n.defaultTierName, accent: false),
+                                  ? _TierBadge(tierData.name,
+                                      accent: tierData.minVisits > 0)
+                                  : _TierBadge(context.l10n.defaultTierName,
+                                      accent: false),
                             ),
                           ],
                         ),
@@ -306,13 +295,15 @@ class HomeScreen extends ConsumerWidget {
                           '</svg>',
                           width: 20,
                           height: 20,
-                          colorFilter: ColorFilter.mode(context.c.onAccent, BlendMode.srcIn),
+                          colorFilter: ColorFilter.mode(
+                              context.c.onAccent, BlendMode.srcIn),
                         ),
                         label: Text(context.l10n.homeBookButton),
                       ),
                     ] else ...[
                       // Empty state
-                      _EmptyBookingBlock(onBook: () => context.push('/booking')),
+                      _EmptyBookingBlock(
+                          onBook: () => context.push('/booking')),
                       const SizedBox(height: AppSpace.space4),
                       _ShopQuickLink(onTap: () => context.go('/shop')),
                     ],
@@ -351,9 +342,11 @@ class HomeScreen extends ConsumerWidget {
           const SizedBox(height: AppSpace.space3),
           const Row(
             children: [
-              Expanded(child: _Skeleton(height: 150, radius: AppRadius.radiusLg)),
+              Expanded(
+                  child: _Skeleton(height: 150, radius: AppRadius.radiusLg)),
               SizedBox(width: AppSpace.space3),
-              Expanded(child: _Skeleton(height: 150, radius: AppRadius.radiusLg)),
+              Expanded(
+                  child: _Skeleton(height: 150, radius: AppRadius.radiusLg)),
             ],
           ),
         ],
@@ -392,7 +385,8 @@ class _LoyaltyCard extends StatelessWidget {
     if (tier == null) {
       return context.l10n.homeLoyaltyFirstVisit;
     }
-    return context.l10n.loyaltyProgressText(visitCount, nextTier!.minVisits, nextTier!.name);
+    return context.l10n
+        .loyaltyProgressText(visitCount, nextTier!.minVisits, nextTier!.name);
   }
 
   @override
@@ -419,8 +413,7 @@ class _LoyaltyCard extends StatelessWidget {
                     Text(
                       context.l10n.homeLoyaltyCardLabel,
                       style: AppText.caption.copyWith(
-                        color: (context.c.inkInverse)
-                            .withAlpha(166),
+                        color: (context.c.inkInverse).withAlpha(166),
                       ),
                     ),
                     SizedBox(height: AppSpace.space1),
@@ -444,8 +437,7 @@ class _LoyaltyCard extends StatelessWidget {
                           child: Text(
                             '= $balanceInt ֏',
                             style: AppText.bodySm.copyWith(
-                              color: (context.c.inkInverse)
-                                  .withAlpha(166),
+                              color: (context.c.inkInverse).withAlpha(166),
                             ),
                             overflow: TextOverflow.ellipsis,
                           ),
@@ -457,7 +449,8 @@ class _LoyaltyCard extends StatelessWidget {
               ),
               Flexible(
                 fit: FlexFit.loose,
-                child: _AccentBadge(context.l10n.homeBonusPercent(percent.toInt())),
+                child: _AccentBadge(
+                    context.l10n.homeBonusPercent(percent.toInt())),
               ),
             ],
           ),
@@ -487,8 +480,7 @@ class _LoyaltyCard extends StatelessWidget {
           Text(
             _progressText(context),
             style: AppText.bodySm.copyWith(
-              color: (context.c.inkInverse)
-                  .withAlpha(191),
+              color: (context.c.inkInverse).withAlpha(191),
             ),
           ),
         ],
@@ -540,13 +532,18 @@ class _BookingCard extends StatelessWidget {
   const _BookingCard({required this.booking});
 
   String _dateLabel(BuildContext context, DateTime dt) {
-    final now = DateTime.now();
-    final today = DateTime(now.year, now.month, now.day);
-    final bookingDay = DateTime(dt.year, dt.month, dt.day);
+    final now = salonWallTime(DateTime.now());
+    final lang = Localizations.localeOf(context).languageCode;
+    final today = DateTime.utc(now.year, now.month, now.day);
+    final bookingDay = DateTime.utc(dt.year, dt.month, dt.day);
     final diff = bookingDay.difference(today).inDays;
-    if (diff == 0) return context.l10n.homeBookingDateToday(DateFormat('d MMMM', 'ru').format(dt));
-    if (diff == 1) return context.l10n.homeBookingDateTomorrow(DateFormat('d MMMM', 'ru').format(dt));
-    return DateFormat('EEEE, d MMMM', 'ru').format(dt);
+    if (diff == 0)
+      return context.l10n
+          .homeBookingDateToday(DateFormat('d MMMM', lang).format(dt));
+    if (diff == 1)
+      return context.l10n
+          .homeBookingDateTomorrow(DateFormat('d MMMM', lang).format(dt));
+    return DateFormat('EEEE, d MMMM', lang).format(dt);
   }
 
   @override
@@ -598,7 +595,8 @@ class _BookingCard extends StatelessWidget {
                       const SizedBox(height: AppSpace.space1),
                       Text(
                         staff,
-                        style: AppText.bodySm.copyWith(color: context.c.inkMuted),
+                        style:
+                            AppText.bodySm.copyWith(color: context.c.inkMuted),
                       ),
                     ],
                   ],
@@ -680,7 +678,8 @@ class _EmptyBookingBlock extends StatelessWidget {
                     _calSvg,
                     width: 28,
                     height: 28,
-                    colorFilter: ColorFilter.mode(context.c.inkFaint, BlendMode.srcIn),
+                    colorFilter:
+                        ColorFilter.mode(context.c.inkFaint, BlendMode.srcIn),
                   ),
                 ),
               ),
@@ -726,7 +725,8 @@ class _DashedCirclePainter extends CustomPainter {
       ..style = PaintingStyle.stroke;
     final radius = size.width / 2 - 0.5;
     final center = Offset(size.width / 2, size.height / 2);
-    final path = Path()..addOval(Rect.fromCircle(center: center, radius: radius));
+    final path = Path()
+      ..addOval(Rect.fromCircle(center: center, radius: radius));
     const dashWidth = 4.0;
     const dashSpace = 3.0;
     var distance = 0.0;
@@ -808,23 +808,21 @@ class _ShopQuickLink extends StatelessWidget {
           child: Row(
             children: [
               // .tile: 44×44, bgOverlay, border: 1px line, radius-sm
-              Flexible(
-                fit: FlexFit.loose,
-                child: Container(
-                  width: 44,
-                  height: 44,
-                  decoration: BoxDecoration(
-                    color: context.c.bgOverlay,
-                    borderRadius: BorderRadius.circular(AppRadius.radiusSm),
-                    border: Border.all(color: context.c.line),
-                  ),
-                  child: Center(
-                    child: SvgPicture.string(
-                      _bagSvg,
-                      width: 20,
-                      height: 20,
-                      colorFilter: ColorFilter.mode(context.c.inkMuted, BlendMode.srcIn),
-                    ),
+              Container(
+                width: 44,
+                height: 44,
+                decoration: BoxDecoration(
+                  color: context.c.bgOverlay,
+                  borderRadius: BorderRadius.circular(AppRadius.radiusSm),
+                  border: Border.all(color: context.c.line),
+                ),
+                child: Center(
+                  child: SvgPicture.string(
+                    _bagSvg,
+                    width: 20,
+                    height: 20,
+                    colorFilter:
+                        ColorFilter.mode(context.c.inkMuted, BlendMode.srcIn),
                   ),
                 ),
               ),
@@ -853,7 +851,8 @@ class _ShopQuickLink extends StatelessWidget {
                 _chevronSvg,
                 width: 20,
                 height: 20,
-                colorFilter: ColorFilter.mode(context.c.inkMuted, BlendMode.srcIn),
+                colorFilter:
+                    ColorFilter.mode(context.c.inkMuted, BlendMode.srcIn),
               ),
             ],
           ),

@@ -358,19 +358,39 @@ class _DudesTabBar extends StatelessWidget {
           final hex = '#${color.toARGB32().toRadixString(16).padLeft(8, '0').substring(2)}';
           final svg = _kTabSvgs[i].replaceAll('{{c}}', hex);
           return Expanded(
-            child: GestureDetector(
-              behavior: HitTestBehavior.opaque,
+            child: Semantics(
+              button: true,
+              selected: active,
+              label: labels[i],
+              excludeSemantics: true,
               onTap: () => onTap(i),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  SvgPicture.string(svg, width: 24, height: 24),
-                  const SizedBox(height: 5),
-                  Text(
-                    labels[i],
-                    style: AppText.caption.copyWith(color: color),
-                  ),
-                ],
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => onTap(i),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    SvgPicture.string(svg, width: 24, height: 24),
+                    const SizedBox(height: 5),
+                    SizedBox(
+                      height: 22,
+                      width: double.infinity,
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 3),
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(
+                            labels[i],
+                            maxLines: 1,
+                            softWrap: false,
+                            textAlign: TextAlign.center,
+                            style: AppText.caption.copyWith(color: color),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           );

@@ -62,7 +62,7 @@ ThemeData _build(AppColors c, Brightness b) {
         shadowColor: const WidgetStatePropertyAll(Colors.transparent),
         surfaceTintColor: const WidgetStatePropertyAll(Colors.transparent),
         elevation: const WidgetStatePropertyAll(0),
-        minimumSize: const WidgetStatePropertyAll(Size.fromHeight(AppSpace.space14)),
+        minimumSize: const WidgetStatePropertyAll(Size(0, AppSpace.space14)),
         shape: WidgetStatePropertyAll(btnShape),
         textStyle: WidgetStatePropertyAll(AppText.label),
         padding: const WidgetStatePropertyAll(btnPadding),
@@ -92,7 +92,7 @@ ThemeData _build(AppColors c, Brightness b) {
         }),
         overlayColor: WidgetStatePropertyAll(c.accentWash),
         elevation: const WidgetStatePropertyAll(0),
-        minimumSize: const WidgetStatePropertyAll(Size.fromHeight(AppSpace.space14)),
+        minimumSize: const WidgetStatePropertyAll(Size(0, AppSpace.space14)),
         shape: WidgetStatePropertyAll(btnShape),
         textStyle: WidgetStatePropertyAll(AppText.label),
         padding: const WidgetStatePropertyAll(btnPadding),
@@ -110,7 +110,7 @@ ThemeData _build(AppColors c, Brightness b) {
           return c.inkMuted;
         }),
         overlayColor: WidgetStatePropertyAll(c.accentWash),
-        minimumSize: const WidgetStatePropertyAll(Size.fromHeight(AppSpace.space14)),
+        minimumSize: const WidgetStatePropertyAll(Size(0, AppSpace.space14)),
         shape: WidgetStatePropertyAll(btnShape),
         // btn--quiet: text-transform none, letter-spacing 0, font-weight 600
         textStyle: WidgetStatePropertyAll(

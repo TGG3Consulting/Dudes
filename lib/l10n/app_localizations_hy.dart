@@ -273,7 +273,7 @@ class AppLocalizationsHy extends AppLocalizations {
   String get homeShopLinkTitle => 'Խնամքի խանութ';
 
   @override
-  String get homeShopLinkSubtitle => 'Խնամqի мijocner';
+  String get homeShopLinkSubtitle => 'Խնամքի միջոցներ';
 
   @override
   String get homePromoSectionLabel => 'ԱԿՑԻԱՆԵՐ';
@@ -1952,7 +1952,7 @@ class AppLocalizationsHy extends AppLocalizations {
 
   @override
   String get campaignNoEngWarning =>
-      'Առանց անգլերեն տեքստի ցրումը կուղարկվի միայն նրանց, ում լեզուն ՀԱՅ կամ РУС է';
+      'Առանց անգլերեն տեքստի հաղորդագրությունը կուղարկվի միայն հայերեն կամ ռուսերեն օգտագործողներին';
 
   @override
   String get campaignStep2Header => 'Քայլ 2/2 · Լսարան';

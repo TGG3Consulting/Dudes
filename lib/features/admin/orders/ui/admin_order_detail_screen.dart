@@ -340,7 +340,9 @@ class _AdminOrderDetailScreenState
                     style:
                         AppText.caption.copyWith(color: context.c.inkMuted)),
                 const SizedBox(height: AppSpace.space2),
-                Row(
+                Wrap(
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  runSpacing: AppSpace.space2,
                   children: _OStatus.values.expand((s) {
                     final isLast = s == _OStatus.issued;
                     return [
@@ -540,8 +542,14 @@ class _KVRow extends StatelessWidget {
             child: Text(label,
                 style: AppText.caption.copyWith(color: context.c.inkMuted)),
           ),
-          Text(value,
-              style: AppText.bodySm.copyWith(color: context.c.ink)),
+          const SizedBox(width: AppSpace.space3),
+          Flexible(
+            child: Text(
+              value,
+              textAlign: TextAlign.end,
+              style: AppText.bodySm.copyWith(color: context.c.ink),
+            ),
+          ),
         ],
       ),
     );

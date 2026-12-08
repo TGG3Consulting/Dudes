@@ -153,10 +153,11 @@ class _ProductCategoriesScreenState
                           Icon(Icons.drag_indicator,
                               size: 16, color: context.c.inkMuted),
                           const SizedBox(width: AppSpace.space2),
-                          Text(
-                            context.l10n.reorderHint,
-                            style:
-                                AppText.caption.copyWith(color: context.c.inkMuted),
+                          Expanded(
+                            child: Text(
+                              context.l10n.reorderHint,
+                              style: AppText.caption.copyWith(color: context.c.inkMuted),
+                            ),
                           ),
                         ],
                       ),

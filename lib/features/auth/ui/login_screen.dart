@@ -192,14 +192,15 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     ),
                   ),
                   const SizedBox(height: 10),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
+                  Wrap(
+                    alignment: WrapAlignment.center,
+                    spacing: 6,
+                    runSpacing: 4,
                     children: [
                       Text(
                         context.l10n.loginNoAccount,
                         style: AppText.bodySm.copyWith(color: inkMuted),
                       ),
-                      const SizedBox(width: 6),
                       GestureDetector(
                         onTap: () => context.push('/register'),
                         child: Text(

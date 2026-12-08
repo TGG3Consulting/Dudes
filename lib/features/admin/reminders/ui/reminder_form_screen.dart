@@ -592,51 +592,42 @@ class _OffsetCol extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Widget stepButton(IconData icon, VoidCallback onTap) => GestureDetector(
+      onTap: onTap,
+      child: Container(
+        width: 32,
+        height: 32,
+        decoration: BoxDecoration(
+          color: context.c.bgBase,
+          borderRadius: BorderRadius.circular(AppRadius.radiusSm),
+          border: Border.all(color: context.c.line),
+        ),
+        child: Icon(icon, size: 16, color: context.c.ink),
+      ),
+    );
+    final count = Text('$value',
+        style: AppText.bodyMd.copyWith(color: context.c.ink));
+    final minus = stepButton(Icons.remove, onDec);
+    final plus = stepButton(Icons.add, onInc);
+
     return Expanded(
-      child: Column(
-        children: [
-          Text(label,
-              style: AppText.caption.copyWith(color: context.c.inkMuted)),
-          const SizedBox(height: AppSpace.space2),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final compact = constraints.maxWidth < 100;
+          return Column(
             children: [
-              GestureDetector(
-                onTap: onDec,
-                child: Container(
-                  width: 32,
-                  height: 32,
-                  decoration: BoxDecoration(
-                    color: context.c.bgBase,
-                    borderRadius: BorderRadius.circular(AppRadius.radiusSm),
-                    border: Border.all(color: context.c.line),
-                  ),
-                  child: Icon(Icons.remove, size: 16, color: context.c.ink),
-                ),
-              ),
-              SizedBox(
-                width: 36,
-                child: Center(
-                  child: Text('$value',
-                      style: AppText.bodyMd.copyWith(color: context.c.ink)),
-                ),
-              ),
-              GestureDetector(
-                onTap: onInc,
-                child: Container(
-                  width: 32,
-                  height: 32,
-                  decoration: BoxDecoration(
-                    color: context.c.bgBase,
-                    borderRadius: BorderRadius.circular(AppRadius.radiusSm),
-                    border: Border.all(color: context.c.line),
-                  ),
-                  child: Icon(Icons.add, size: 16, color: context.c.ink),
-                ),
+              Text(label,
+                  textAlign: TextAlign.center,
+                  style: AppText.caption.copyWith(color: context.c.inkMuted)),
+              const SizedBox(height: AppSpace.space2),
+              if (compact) ...[count, const SizedBox(height: AppSpace.space1)],
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [minus, if (!compact) count, plus],
               ),
             ],
-          ),
-        ],
+          );
+        },
       ),
     );
   }

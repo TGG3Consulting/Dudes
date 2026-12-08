@@ -17,7 +17,7 @@ enum LegalDocument {
     };
     return Uri.https(
       'ycwdiotwqirjjxzhggac.supabase.co',
-      '/storage/v1/object/public/dudes-legal/v1/$file-$locale.pdf',
+      '/storage/v1/object/public/dudes-legal/v2/$file-$locale.pdf',
     );
   }
 }

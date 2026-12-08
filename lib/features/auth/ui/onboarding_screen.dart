@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../../core/locale/l10n_extension.dart';
@@ -33,9 +33,21 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   @override
   Widget build(BuildContext context) {
     final slides = [
-      (title: context.l10n.onboardingSlide1Title, body: context.l10n.onboardingSlide1Body, icon: Icons.content_cut),
-      (title: context.l10n.onboardingSlide2Title, body: context.l10n.onboardingSlide2Body, icon: Icons.diamond_outlined),
-      (title: context.l10n.onboardingSlide3Title, body: context.l10n.onboardingSlide3Body, icon: Icons.shopping_bag_outlined),
+      (
+        title: context.l10n.onboardingSlide1Title,
+        body: context.l10n.onboardingSlide1Body,
+        icon: Icons.content_cut
+      ),
+      (
+        title: context.l10n.onboardingSlide2Title,
+        body: context.l10n.onboardingSlide2Body,
+        icon: Icons.diamond_outlined
+      ),
+      (
+        title: context.l10n.onboardingSlide3Title,
+        body: context.l10n.onboardingSlide3Body,
+        icon: Icons.shopping_bag_outlined
+      ),
     ];
     final bgBase = context.c.bgBase;
     final ink = context.c.ink;
@@ -52,7 +64,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             SizedBox(
               height: AppSpace.space14,
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: AppSpace.space5),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: AppSpace.space5),
                 child: Row(
                   children: [
                     Image.asset(
@@ -85,27 +98,32 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 onPageChanged: (i) => setState(() => _currentPage = i),
                 itemBuilder: (context, index) {
                   final slide = slides[index];
-                  return Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: AppSpace.space5),
+                  return SingleChildScrollView(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: AppSpace.space5),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         // Image placeholder (300px height) — ph ph--lg
                         Container(
-                          height: 300,
+                          height: (MediaQuery.sizeOf(context).height * .32)
+                              .clamp(140.0, 300.0),
                           margin: EdgeInsets.only(top: AppSpace.space2),
                           decoration: BoxDecoration(
                             color: bgOverlay,
                             border: Border.all(color: line),
-                            borderRadius: BorderRadius.circular(AppRadius.radiusLg),
+                            borderRadius:
+                                BorderRadius.circular(AppRadius.radiusLg),
                           ),
                           child: ClipRRect(
-                            borderRadius: BorderRadius.circular(AppRadius.radiusLg),
+                            borderRadius:
+                                BorderRadius.circular(AppRadius.radiusLg),
                             child: Stack(
                               children: [
                                 Positioned.fill(
                                   child: CustomPaint(
-                                    painter: _DiagonalStripePainter(color: line),
+                                    painter:
+                                        _DiagonalStripePainter(color: line),
                                   ),
                                 ),
                                 Center(
@@ -136,28 +154,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           style: AppText.bodyMd.copyWith(color: inkMuted),
                         ),
 
-                        const Spacer(),
-
-                        // Dots
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: List.generate(slides.length, (i) {
-                            final isActive = i == _currentPage;
-                            return Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: AppSpace.space1),
-                              child: AnimatedContainer(
-                                duration: const Duration(milliseconds: 250),
-                                width: isActive ? 22 : 7,
-                                height: 7,
-                                decoration: BoxDecoration(
-                                  color: isActive ? context.c.accent : (context.c.lineStrong),
-                                  borderRadius: BorderRadius.circular(AppRadius.radiusPill),
-                                ),
-                              ),
-                            );
-                          }),
-                        ),
-
                         const SizedBox(height: AppSpace.space3),
                       ],
                     ),
@@ -165,6 +161,28 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 },
               ),
             ),
+
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: List.generate(slides.length, (i) {
+                final isActive = i == _currentPage;
+                return Padding(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: AppSpace.space1),
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 250),
+                    width: isActive ? 22 : 7,
+                    height: 7,
+                    decoration: BoxDecoration(
+                      color:
+                          isActive ? context.c.accent : (context.c.lineStrong),
+                      borderRadius: BorderRadius.circular(AppRadius.radiusPill),
+                    ),
+                  ),
+                );
+              }),
+            ),
+            const SizedBox(height: AppSpace.space3),
 
             // Dock
             Container(
@@ -193,7 +211,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       );
                     }
                   },
-                  child: Text(isLast ? context.l10n.onboardingButtonStart : context.l10n.onboardingButtonNext),
+                  child: Text(isLast
+                      ? context.l10n.onboardingButtonStart
+                      : context.l10n.onboardingButtonNext),
                 ),
               ),
             ),
@@ -216,7 +236,8 @@ class _DiagonalStripePainter extends CustomPainter {
       ..style = PaintingStyle.stroke;
     const step = 12.0;
     for (double x = -size.height; x < size.width + size.height; x += step) {
-      canvas.drawLine(Offset(x, 0), Offset(x + size.height, size.height), paint);
+      canvas.drawLine(
+          Offset(x, 0), Offset(x + size.height, size.height), paint);
     }
   }
 

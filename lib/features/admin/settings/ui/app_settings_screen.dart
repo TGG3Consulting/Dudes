@@ -361,9 +361,11 @@ class _AppSettingsScreenState extends ConsumerState<AppSettingsScreen> {
                           Icon(Icons.check_circle_outline,
                               size: 16, color: context.c.success),
                           const SizedBox(width: AppSpace.space2),
-                          Text(context.l10n.altegioConnectedStatus,
-                              style: AppText.caption
-                                  .copyWith(color: context.c.inkMuted)),
+                          Expanded(
+                            child: Text(context.l10n.altegioConnectedStatus,
+                                style: AppText.caption
+                                    .copyWith(color: context.c.inkMuted)),
+                          ),
                         ],
                       ),
                       const SizedBox(height: AppSpace.space1),
@@ -372,9 +374,11 @@ class _AppSettingsScreenState extends ConsumerState<AppSettingsScreen> {
                           Icon(Icons.check_circle_outline,
                               size: 16, color: context.c.success),
                           const SizedBox(width: AppSpace.space2),
-                          Text(context.l10n.pushesWorkingStatus,
-                              style: AppText.caption
-                                  .copyWith(color: context.c.inkMuted)),
+                          Expanded(
+                            child: Text(context.l10n.pushesWorkingStatus,
+                                style: AppText.caption
+                                    .copyWith(color: context.c.inkMuted)),
+                          ),
                         ],
                       ),
                     ],

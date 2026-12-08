@@ -414,10 +414,14 @@ class _CategoryPicker extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(
-              selected?.name ?? context.l10n.noCategoryOption,
-              style: AppText.caption.copyWith(
-                color: selected != null ? context.c.ink : context.c.inkMuted,
+            Flexible(
+              child: Text(
+                selected?.name ?? context.l10n.noCategoryOption,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: AppText.caption.copyWith(
+                  color: selected != null ? context.c.ink : context.c.inkMuted,
+                ),
               ),
             ),
             const SizedBox(width: 4),

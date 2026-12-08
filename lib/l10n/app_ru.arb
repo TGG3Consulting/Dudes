@@ -708,7 +708,7 @@
   "campaignStepIndicator": "Шаг {step} из 2",
   "@campaignStepIndicator": { "placeholders": { "step": {} } },
   "campaignStep1Header": "Шаг 1 из 2 · Текст",
-  "campaignNoEngWarning": "Без английского рассылка уйдёт только тем, у кого ՀԱՅ или РУС",
+  "campaignNoEngWarning": "Без английского рассылка уйдёт только тем, кто использует армянский или русский",
   "campaignStep2Header": "Шаг 2 из 2 · Аудитория",
   "scheduleCampaignButton": "ЗАПЛАНИРОВАТЬ",
   "campaignAudienceAtSendLabel": "Аудитория при отправке",

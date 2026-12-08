@@ -13,8 +13,8 @@ from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer
 
 DATE = {'hy': '8 դեկտեմբերի 2026 թ.', 'ru': '8 декабря 2026 г.', 'en': '8 December 2026'}
 LANGUAGE = {'hy': 'Հայերեն', 'ru': 'Русский', 'en': 'English'}
-PUBLIC_ROOT = 'https://ycwdiotwqirjjxzhggac.supabase.co/storage/v1/object/public/dudes-legal/v1'
-EMAIL = 'tgevorgyan@g3.am'
+PUBLIC_ROOT = 'https://ycwdiotwqirjjxzhggac.supabase.co/storage/v1/object/public/dudes-legal/v2'
+EMAIL = 'info@dudes.am'
 INK = colors.HexColor('#171717')
 GREY = colors.HexColor('#52504C')
 GOLD = colors.HexColor('#6C4308')
@@ -42,14 +42,14 @@ def render(output, locale, kind, doc):
         parts.extend([Paragraph(escape(label), heading), Spacer(1, 4),
                       Paragraph(rich, body), Spacer(1, 10)])
     pdf = SimpleDocTemplate(str(output), pagesize=A4, title=doc['title'],
-                            author='G3CONSULTING, LLC', leftMargin=53, rightMargin=53,
+                            author='Dudes', leftMargin=53, rightMargin=53,
                             topMargin=52, bottomMargin=48)
     def footer(canvas, _):
         canvas.setStrokeColor(colors.HexColor('#D7D0C4'))
         canvas.line(57, 44, A4[0] - 57, 44)
         canvas.setFont('Legal', 8.5)
         canvas.setFillColor(GREY)
-        canvas.drawString(57, 30, 'Dude’s Barber  /  G3CONSULTING, LLC')
+        canvas.drawString(57, 30, 'Dude’s Barber  /  Dudes')
         canvas.drawRightString(A4[0] - 57, 30, str(canvas.getPageNumber()))
     pdf.build(parts, onFirstPage=footer, onLaterPages=footer)
 

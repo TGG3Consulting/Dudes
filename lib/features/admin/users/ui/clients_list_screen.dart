@@ -282,7 +282,10 @@ class _ClientRow extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(
+                  Wrap(
+                    spacing: AppSpace.space2,
+                    runSpacing: AppSpace.space1,
+                    crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
                       Text(
                         client.displayName,
@@ -291,7 +294,6 @@ class _ClientRow extends StatelessWidget {
                           fontWeight: FontWeight.w600,
                         ),
                       ),
-                      const SizedBox(width: AppSpace.space2),
                       Container(
                         padding: const EdgeInsets.symmetric(
                             horizontal: AppSpace.space2, vertical: 1),
@@ -318,6 +320,7 @@ class _ClientRow extends StatelessWidget {
                 ],
               ),
             ),
+            const SizedBox(width: AppSpace.space2),
             Column(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [

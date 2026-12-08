@@ -15,6 +15,7 @@ class DudesAppBar extends StatelessWidget implements PreferredSizeWidget {
   final Widget? title;
   final String? titleText;
   final List<Widget>? actions;
+
   /// Добавить ThemeToggleButton крайним справа автоматически
   final bool withThemeToggle;
   final bool showBorder;
@@ -30,7 +31,8 @@ class DudesAppBar extends StatelessWidget implements PreferredSizeWidget {
   });
 
   @override
-  Size get preferredSize => const Size.fromHeight(AppSpace.space14);
+  Size get preferredSize =>
+      Size.fromHeight(AppSpace.space14 + (showBorder ? 1 : 0));
 
   @override
   Widget build(BuildContext context) {
@@ -39,13 +41,17 @@ class DudesAppBar extends StatelessWidget implements PreferredSizeWidget {
 
     final effectiveActions = [
       ...?actions,
-      if (withThemeToggle) const ThemeToggleButton(),
+      if (withThemeToggle &&
+          (actions?.every((action) => action is! ThemeToggleButton) ?? true))
+        const ThemeToggleButton(),
     ];
 
     Widget? titleWidget = title;
     if (titleWidget == null && titleText != null) {
       titleWidget = Text(
         titleText!.toUpperCase(),
+        maxLines: 2,
+        overflow: TextOverflow.ellipsis,
         style: AppText.headingSm.copyWith(color: c.ink),
       );
     }
@@ -70,7 +76,16 @@ class DudesAppBar extends StatelessWidget implements PreferredSizeWidget {
                   ] else
                     const SizedBox(width: AppSpace.space5),
                   if (titleWidget != null) ...[
-                    Expanded(child: titleWidget),
+                    Expanded(
+                      child: titleWidget is Row &&
+                              titleWidget.mainAxisSize == MainAxisSize.min
+                          ? FittedBox(
+                              fit: BoxFit.scaleDown,
+                              alignment: Alignment.centerLeft,
+                              child: titleWidget,
+                            )
+                          : titleWidget,
+                    ),
                   ] else
                     const Spacer(),
                   if (effectiveActions.isNotEmpty) ...[
@@ -80,8 +95,7 @@ class DudesAppBar extends StatelessWidget implements PreferredSizeWidget {
                 ],
               ),
             ),
-            if (showBorder)
-              Container(height: 1, color: c.line),
+            if (showBorder) Container(height: 1, color: c.line),
           ],
         ),
       ),

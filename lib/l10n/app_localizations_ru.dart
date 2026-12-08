@@ -1949,7 +1949,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get campaignNoEngWarning =>
-      'Без английского рассылка уйдёт только тем, у кого ՀԱՅ или РУС';
+      'Без английского рассылка уйдёт только тем, кто использует армянский или русский';
 
   @override
   String get campaignStep2Header => 'Шаг 2 из 2 · Аудитория';

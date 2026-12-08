@@ -379,7 +379,7 @@ class _TxRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final isPos = tx.isPositive;
     final dateStr =
-        DateFormat('dd.MM', 'ru').format(tx.createdAt.toLocal());
+        DateFormat('dd.MM', Localizations.localeOf(context).languageCode).format(tx.createdAt.toLocal());
 
     return Container(
       padding: const EdgeInsets.symmetric(

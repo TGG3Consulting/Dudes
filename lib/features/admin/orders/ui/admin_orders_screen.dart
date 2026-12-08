@@ -284,12 +284,14 @@ class _OrderCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Row(
+                    Wrap(
+                      spacing: AppSpace.space2,
+                      runSpacing: AppSpace.space1,
+                      crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
                         Text('№ ${order.id.substring(0, 8)}',
                             style:
                                 AppText.bodySm.copyWith(color: context.c.ink)),
-                        const SizedBox(width: AppSpace.space2),
                         _badge(context, status),
                       ],
                     ),
@@ -307,6 +309,7 @@ class _OrderCard extends StatelessWidget {
                   ],
                 ),
               ),
+              const SizedBox(width: AppSpace.space2),
               Text(
                 '${order.total.toInt()} ֏',
                 style: AppText.amountMd.copyWith(

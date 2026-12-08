@@ -151,7 +151,7 @@ class _NotificationTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final dateStr = DateFormat('d MMMM · HH:mm', 'ru').format(notification.createdAt.toLocal());
+    final dateStr = DateFormat('d MMMM · HH:mm', Localizations.localeOf(context).languageCode).format(notification.createdAt.toLocal());
     final isUnread = !notification.isRead;
 
     return GestureDetector(

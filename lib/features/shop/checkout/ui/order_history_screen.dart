@@ -80,7 +80,7 @@ class _OrderTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final dateStr = DateFormat('d MMM yyyy, HH:mm', 'ru').format(order.createdAt.toLocal());
+    final dateStr = DateFormat('d MMM yyyy, HH:mm', Localizations.localeOf(context).languageCode).format(order.createdAt.toLocal());
 
     return Container(
       decoration: BoxDecoration(

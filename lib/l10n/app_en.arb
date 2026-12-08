@@ -708,7 +708,7 @@
   "campaignStepIndicator": "Step {step} of 2",
   "@campaignStepIndicator": { "placeholders": { "step": {} } },
   "campaignStep1Header": "Step 1 of 2 · Text",
-  "campaignNoEngWarning": "Without English, the campaign will only reach users with HАY or RUS language",
+  "campaignNoEngWarning": "Without English, the campaign will only reach users who use Armenian or Russian",
   "campaignStep2Header": "Step 2 of 2 · Audience",
   "scheduleCampaignButton": "SCHEDULE",
   "campaignAudienceAtSendLabel": "Audience at send time",

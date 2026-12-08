@@ -180,8 +180,10 @@ class _BalanceCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
+          Wrap(
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: AppSpace.space2,
+            runSpacing: AppSpace.space2,
             children: [
               Container(
                 padding: const EdgeInsets.symmetric(
@@ -206,13 +208,11 @@ class _BalanceCard extends StatelessWidget {
                   ],
                 ),
               ),
-              const Spacer(),
               Text(
                 context.l10n.bonusPercentPerVisit(currentTier?.bonusPercent.round() ?? 5),
                 style: AppText.bodySm.copyWith(
                     color: context.c.inkInverse.withValues(alpha: 0.65)),
               ),
-              const SizedBox(width: AppSpace.space2),
               Image.asset(
                 Theme.of(context).brightness == Brightness.dark
                     ? 'assets/images/dudes-logo-white.png'
@@ -224,15 +224,14 @@ class _BalanceCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: AppSpace.space4),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.baseline,
-            textBaseline: TextBaseline.alphabetic,
+          Wrap(
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: AppSpace.space2,
             children: [
               Text(
                 _fmt(balance),
                 style: AppText.amountXl.copyWith(color: context.c.inkInverse),
               ),
-              const SizedBox(width: AppSpace.space2),
               Text(
                 '= ${_fmt(balance)} ֏',
                 style: AppText.bodyMd.copyWith(

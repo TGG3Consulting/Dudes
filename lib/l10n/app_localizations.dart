@@ -3727,7 +3727,7 @@ abstract class AppLocalizations {
   /// No description provided for @campaignNoEngWarning.
   ///
   /// In ru, this message translates to:
-  /// **'Без английского рассылка уйдёт только тем, у кого ՀԱՅ или РУС'**
+  /// **'Без английского рассылка уйдёт только тем, кто использует армянский или русский'**
   String get campaignNoEngWarning;
 
   /// No description provided for @campaignStep2Header.

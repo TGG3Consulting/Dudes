@@ -1954,7 +1954,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get campaignNoEngWarning =>
-      'Without English, the campaign will only reach users with HАY or RUS language';
+      'Without English, the campaign will only reach users who use Armenian or Russian';
 
   @override
   String get campaignStep2Header => 'Step 2 of 2 · Audience';
