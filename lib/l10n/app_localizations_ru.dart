@@ -138,7 +138,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get registerFieldPhone => 'Телефон';
 
   @override
-  String get registerPhoneError => 'Введите телефон';
+  String get registerPhoneError => 'Введите 8 цифр номера телефона';
 
   @override
   String get registerFieldAge => 'Возраст';

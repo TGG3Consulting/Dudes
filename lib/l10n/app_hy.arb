@@ -48,7 +48,7 @@
   "registerFieldEmail": "Էլ. հասցե",
   "registerEmailError": "Մուտքագրեք վավեր էլ. հասցե",
   "registerFieldPhone": "Հեռախոս",
-  "registerPhoneError": "Մուտքագրեք հեռախոսահամար",
+  "registerPhoneError": "Մուտքագրեք հեռախոսահամարի 8 նիշերը",
   "registerFieldAge": "Տարիք",
   "registerFieldPassword": "Գաղտնաբառ",
   "registerPasswordHelper": "Առնվազն 8 նիշ, տառեր և թվեր",

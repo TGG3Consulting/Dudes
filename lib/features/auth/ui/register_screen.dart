@@ -1,4 +1,3 @@
-import '../../../core/services/legal_documents.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -50,12 +49,15 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
       return;
     }
     setState(() => _showTermsError = false);
-    await ref.read(authNotifierProvider.notifier).signUp(
-          email: _emailController.text.trim(),
+    final email = _emailController.text.trim();
+    final result = await ref.read(authNotifierProvider.notifier).signUp(
+          email: email,
           password: _passwordController.text,
           fullName: _nameController.text.trim(),
-          phone: _phoneController.text.trim(),
+          phone: _phoneController.text,
         );
+    if (!mounted || result == null || result.session != null) return;
+    context.go('/verify-email', extra: email);
   }
 
   @override
@@ -108,8 +110,9 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                         textCapitalization: TextCapitalization.words,
                         textInputAction: TextInputAction.next,
                         style: AppText.bodyMd.copyWith(color: ink),
-                        validator: (v) =>
-                            v == null || v.trim().isEmpty ? context.l10n.registerFullNameError : null,
+                        validator: (v) => v == null || v.trim().isEmpty
+                            ? context.l10n.registerFullNameError
+                            : null,
                       ),
 
                       const SizedBox(height: AppSpace.space4),
@@ -123,10 +126,12 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                         textInputAction: TextInputAction.next,
                         style: AppText.bodyMd.copyWith(color: ink),
                         decoration: InputDecoration(
-                          prefixIcon: Icon(Icons.mail_outline, size: 20, color: inkMuted),
+                          prefixIcon: Icon(Icons.mail_outline,
+                              size: 20, color: inkMuted),
                         ),
-                        validator: (v) =>
-                            v == null || !v.contains('@') ? context.l10n.registerEmailError : null,
+                        validator: (v) => v == null || !v.contains('@')
+                            ? context.l10n.registerEmailError
+                            : null,
                       ),
 
                       const SizedBox(height: AppSpace.space4),
@@ -153,8 +158,10 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                                       color: context.c.accent,
                                     ),
                                   ),
-                                  validator: (v) =>
-                                      v == null || v.trim().isEmpty ? context.l10n.registerPhoneError : null,
+                                  validator: (value) =>
+                                      registrationPhone(value ?? '') == null
+                                          ? context.l10n.registerPhoneError
+                                          : null,
                                 ),
                               ],
                             ),
@@ -193,7 +200,8 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                         textInputAction: TextInputAction.next,
                         style: AppText.bodyMd.copyWith(color: ink),
                         decoration: InputDecoration(
-                          prefixIcon: Icon(Icons.lock_outline, size: 20, color: inkMuted),
+                          prefixIcon: Icon(Icons.lock_outline,
+                              size: 20, color: inkMuted),
                           helperText: context.l10n.registerPasswordHelper,
                           suffixIcon: IconButton(
                             icon: Icon(
@@ -203,12 +211,13 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                               size: 20,
                               color: inkMuted,
                             ),
-                            onPressed: () =>
-                                setState(() => _obscurePassword = !_obscurePassword),
+                            onPressed: () => setState(
+                                () => _obscurePassword = !_obscurePassword),
                           ),
                         ),
-                        validator: (v) =>
-                            v == null || v.length < 8 ? context.l10n.registerPasswordError : null,
+                        validator: (v) => v == null || v.length < 8
+                            ? context.l10n.registerPasswordError
+                            : null,
                       ),
 
                       const SizedBox(height: AppSpace.space4),
@@ -222,7 +231,8 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                         textInputAction: TextInputAction.done,
                         style: AppText.bodyMd.copyWith(color: ink),
                         decoration: InputDecoration(
-                          prefixIcon: Icon(Icons.lock_outline, size: 20, color: inkMuted),
+                          prefixIcon: Icon(Icons.lock_outline,
+                              size: 20, color: inkMuted),
                           suffixIcon: IconButton(
                             icon: Icon(
                               _obscureConfirm
@@ -231,8 +241,8 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                               size: 20,
                               color: inkMuted,
                             ),
-                            onPressed: () =>
-                                setState(() => _obscureConfirm = !_obscureConfirm),
+                            onPressed: () => setState(
+                                () => _obscureConfirm = !_obscureConfirm),
                           ),
                         ),
                         validator: (v) => v != _passwordController.text
@@ -253,13 +263,16 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                               width: 24,
                               height: 24,
                               decoration: BoxDecoration(
-                                color: _agreeToTerms ? context.c.accent : Colors.transparent,
+                                color: _agreeToTerms
+                                    ? context.c.accent
+                                    : Colors.transparent,
                                 border: Border.all(
                                   color: _agreeToTerms
                                       ? context.c.accent
                                       : context.c.lineStrong,
                                 ),
-                                borderRadius: BorderRadius.circular(AppRadius.radiusSm),
+                                borderRadius:
+                                    BorderRadius.circular(AppRadius.radiusSm),
                               ),
                               child: _agreeToTerms
                                   ? Icon(
@@ -283,11 +296,13 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                         spacing: AppSpace.space2,
                         children: [
                           TextButton(
-                            onPressed: () => openLegalDocument(context, LegalDocument.terms),
+                            onPressed: () =>
+                                openLegalDocument(context, LegalDocument.terms),
                             child: Text(context.l10n.termsOfUseLink),
                           ),
                           TextButton(
-                            onPressed: () => openLegalDocument(context, LegalDocument.privacy),
+                            onPressed: () => openLegalDocument(
+                                context, LegalDocument.privacy),
                             child: Text(context.l10n.privacyPolicyLink),
                           ),
                         ],
@@ -297,7 +312,8 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                           padding: const EdgeInsets.only(top: AppSpace.space2),
                           child: Text(
                             context.l10n.registerTermsError,
-                            style: AppText.caption.copyWith(color: context.c.error),
+                            style: AppText.caption
+                                .copyWith(color: context.c.error),
                           ),
                         ),
                     ],
@@ -325,7 +341,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                     Padding(
                       padding: const EdgeInsets.only(bottom: AppSpace.space3),
                       child: Text(
-                        authState.error.toString(),
+                        context.l10n.authError,
                         style: AppText.caption.copyWith(color: context.c.error),
                       ),
                     ),

@@ -138,7 +138,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get registerFieldPhone => 'Phone';
 
   @override
-  String get registerPhoneError => 'Enter phone number';
+  String get registerPhoneError => 'Enter the 8 digits of your phone number';
 
   @override
   String get registerFieldAge => 'Age';

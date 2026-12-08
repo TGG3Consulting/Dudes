@@ -48,7 +48,7 @@
   "registerFieldEmail": "Email",
   "registerEmailError": "Введите корректный email",
   "registerFieldPhone": "Телефон",
-  "registerPhoneError": "Введите телефон",
+  "registerPhoneError": "Введите 8 цифр номера телефона",
   "registerFieldAge": "Возраст",
   "registerFieldPassword": "Пароль",
   "registerPasswordHelper": "Минимум 8 знаков, буквы и цифры",

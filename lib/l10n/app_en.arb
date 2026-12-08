@@ -48,7 +48,7 @@
   "registerFieldEmail": "Email",
   "registerEmailError": "Enter a valid email",
   "registerFieldPhone": "Phone",
-  "registerPhoneError": "Enter phone number",
+  "registerPhoneError": "Enter the 8 digits of your phone number",
   "registerFieldAge": "Age",
   "registerFieldPassword": "Password",
   "registerPasswordHelper": "At least 8 characters, letters and numbers",

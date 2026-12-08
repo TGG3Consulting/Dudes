@@ -138,7 +138,7 @@ class AppLocalizationsHy extends AppLocalizations {
   String get registerFieldPhone => 'Հեռախոս';
 
   @override
-  String get registerPhoneError => 'Մուտքագրեք հեռախոսահամար';
+  String get registerPhoneError => 'Մուտքագրեք հեռախոսահամարի 8 նիշերը';
 
   @override
   String get registerFieldAge => 'Տարիք';

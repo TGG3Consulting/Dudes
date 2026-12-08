@@ -1,4 +1,4 @@
-﻿import 'dart:async';
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -47,11 +47,13 @@ class _EmailVerificationScreenState
     await ref
         .read(authNotifierProvider.notifier)
         .resendVerificationEmail(widget.email);
+    if (!mounted || ref.read(authNotifierProvider).hasError) return;
     _startCountdown();
   }
 
   @override
   Widget build(BuildContext context) {
+    final authState = ref.watch(authNotifierProvider);
     final ink = context.c.ink;
     final inkMuted = context.c.inkMuted;
     final bgBase = context.c.bgBase;
@@ -60,7 +62,7 @@ class _EmailVerificationScreenState
 
     return Scaffold(
       appBar: const DudesAppBar(
-        leading: DudesBackButton(),
+        leading: DudesBackButton(fallbackLocation: '/login'),
       ),
       body: SafeArea(
         top: false,
@@ -130,14 +132,12 @@ class _EmailVerificationScreenState
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Icon(Icons.info_outline,
-                              size: 20, color: inkMuted),
+                          Icon(Icons.info_outline, size: 20, color: inkMuted),
                           const SizedBox(width: AppSpace.space3),
                           Expanded(
                             child: Text(
                               context.l10n.emailVerificationSpamHint,
-                              style:
-                                  AppText.bodySm.copyWith(color: inkMuted),
+                              style: AppText.bodySm.copyWith(color: inkMuted),
                             ),
                           ),
                         ],
@@ -151,8 +151,7 @@ class _EmailVerificationScreenState
                       children: [
                         Text(
                           context.l10n.emailVerificationResendCountdown,
-                          style:
-                              AppText.bodySm.copyWith(color: inkMuted),
+                          style: AppText.bodySm.copyWith(color: inkMuted),
                         ),
                         SizedBox(width: AppSpace.space2),
                         Text(
@@ -186,10 +185,20 @@ class _EmailVerificationScreenState
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
+                  if (authState.hasError)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: AppSpace.space2),
+                      child: Text(
+                        context.l10n.requestFailed,
+                        style: AppText.caption.copyWith(color: context.c.error),
+                      ),
+                    ),
                   SizedBox(
                     width: double.infinity,
                     child: OutlinedButton(
-                      onPressed: _countdown > 0 ? null : _resend,
+                      onPressed: _countdown > 0 || authState.isLoading
+                          ? null
+                          : _resend,
                       child: Text(context.l10n.emailVerificationResendButton),
                     ),
                   ),
@@ -200,8 +209,7 @@ class _EmailVerificationScreenState
                       onPressed: () => context.go('/login'),
                       child: Text(
                         context.l10n.emailVerificationAlreadyConfirmed,
-                        style:
-                            AppText.bodySm.copyWith(color: inkMuted),
+                        style: AppText.bodySm.copyWith(color: inkMuted),
                       ),
                     ),
                   ),

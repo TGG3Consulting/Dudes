@@ -355,7 +355,7 @@ abstract class AppLocalizations {
   /// No description provided for @registerPhoneError.
   ///
   /// In ru, this message translates to:
-  /// **'Введите телефон'**
+  /// **'Введите 8 цифр номера телефона'**
   String get registerPhoneError;
 
   /// No description provided for @registerFieldAge.
