@@ -111,7 +111,9 @@ class _ServiceSelectionStepState extends ConsumerState<ServiceSelectionStep> {
 
             // Chips filter — horizontal scroll
             SizedBox(
-              height: 36,
+              height: (MediaQuery.textScalerOf(context).scale(AppText.bodySm.fontSize!) *
+                      AppText.bodySm.height! + AppSpace.space4)
+                  .clamp(36.0, double.infinity),
               child: ListView.separated(
                 scrollDirection: Axis.horizontal,
                 padding:
@@ -245,39 +247,37 @@ class _ServiceCard extends StatelessWidget {
                   Text(service.name,
                       style: AppText.bodyMd
                           .copyWith(color: ink, fontWeight: FontWeight.w600)),
-                  const SizedBox(height: 2),
                   const SizedBox(height: AppSpace.space1),
-                  Text(
-                    context.l10n.durationMinutesValue(service.durationMinutes),
-                    style: AppText.tabular.copyWith(color: inkMuted),
+                  Wrap(
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    spacing: AppSpace.space3,
+                    runSpacing: AppSpace.space1,
+                    children: [
+                      Text(
+                        context.l10n.durationMinutesValue(service.durationMinutes),
+                        style: AppText.tabular.copyWith(color: inkMuted),
+                      ),
+                      Text(
+                        '${service.price.toInt()} ֏',
+                        style: AppText.amountMd.copyWith(color: ink),
+                      ),
+                    ],
                   ),
                 ],
               ),
             ),
-            const SizedBox(width: AppSpace.space2),
-            // Price + check
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                Text(
-                  '${service.price.toInt()} ֏',
-                  style: AppText.amountMd.copyWith(color: ink),
+            if (isSelected) ...[
+              const SizedBox(width: AppSpace.space2),
+              Container(
+                width: 20,
+                height: 20,
+                decoration: BoxDecoration(
+                  color: context.c.accent,
+                  shape: BoxShape.circle,
                 ),
-                if (isSelected) ...[
-                  SizedBox(height: AppSpace.space2),
-                  Container(
-                    width: 20,
-                    height: 20,
-                    decoration: BoxDecoration(
-                      color: context.c.accent,
-                      shape: BoxShape.circle,
-                    ),
-                    child:
-                        Icon(Icons.check, size: 12, color: context.c.onAccent),
-                  ),
-                ],
-              ],
-            ),
+                child: Icon(Icons.check, size: 12, color: context.c.onAccent),
+              ),
+            ],
           ],
         ),
       ),

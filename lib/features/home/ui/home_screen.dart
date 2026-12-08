@@ -116,33 +116,21 @@ class _TierBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 22,
-      padding: const EdgeInsets.symmetric(horizontal: AppSpace.space2),
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpace.space2,
+        vertical: AppSpace.space1,
+      ),
       decoration: BoxDecoration(
         color: accent ? context.c.accent : Colors.transparent,
-        border: accent
-            ? null
-            : Border.all(
-                color: Theme.of(context).brightness == Brightness.dark
-                    ? context.c.lineStrong
-                    : context.c.lineStrong,
-              ),
+        border: accent ? null : Border.all(color: context.c.lineStrong),
         borderRadius: BorderRadius.circular(AppRadius.radiusPill),
       ),
-      child: Center(
-        child: Text(
-          label.toUpperCase(),
-          style: AppText.caption.copyWith(
-            color: accent
-                ? context.c.onAccent
-                : Theme.of(context).brightness == Brightness.dark
-                    ? context.c.inkMuted
-                    : context.c.inkMuted,
-            letterSpacing: 0.05 * 11,
-            fontWeight: FontWeight.w700,
-          ),
-          overflow: TextOverflow.ellipsis,
-          maxLines: 1,
+      child: Text(
+        label.toUpperCase(),
+        style: AppText.caption.copyWith(
+          color: accent ? context.c.onAccent : context.c.inkMuted,
+          letterSpacing: 0.05 * 11,
+          fontWeight: FontWeight.w700,
         ),
       ),
     );
@@ -235,27 +223,26 @@ class HomeScreen extends ConsumerWidget {
                           style: AppText.caption.copyWith(color: inkMuted),
                         ),
                         const SizedBox(height: AppSpace.space1),
-                        Row(
+                        Wrap(
+                          spacing: AppSpace.space2,
+                          runSpacing: AppSpace.space1,
+                          crossAxisAlignment: WrapCrossAlignment.center,
                           children: [
-                            Flexible(
-                              child: Text(
-                                firstName.isEmpty
-                                    ? "DUDE'S"
-                                    : context.l10n
-                                        .greetingHello(firstName.toUpperCase()),
-                                style: AppText.headingMd.copyWith(color: ink),
-                                overflow: TextOverflow.ellipsis,
-                              ),
+                            Text(
+                              firstName.isEmpty
+                                  ? "DUDE'S"
+                                  : context.l10n
+                                      .greetingHello(firstName.toUpperCase()),
+                              style: AppText.headingMd.copyWith(color: ink),
                             ),
-                            const SizedBox(width: AppSpace.space2),
-                            Flexible(
-                              fit: FlexFit.loose,
-                              child: tierData != null
-                                  ? _TierBadge(tierData.name,
-                                      accent: tierData.minVisits > 0)
-                                  : _TierBadge(context.l10n.defaultTierName,
-                                      accent: false),
-                            ),
+                            if (tierData != null)
+                              _TierBadge(
+                                tierData.localizedName(lang),
+                                accent: tierData.minVisits > 0,
+                              )
+                            else
+                              _TierBadge(context.l10n.defaultTierName,
+                                  accent: false),
                           ],
                         ),
                       ],
@@ -385,14 +372,20 @@ class _LoyaltyCard extends StatelessWidget {
     if (tier == null) {
       return context.l10n.homeLoyaltyFirstVisit;
     }
-    return context.l10n
-        .loyaltyProgressText(visitCount, nextTier!.minVisits, nextTier!.name);
+    return context.l10n.loyaltyProgressText(
+      visitCount,
+      nextTier!.minVisits,
+      nextTier!.localizedName(Localizations.localeOf(context).languageCode),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     final percent = tier?.bonusPercent ?? 5;
     final balanceInt = balance.toInt();
+    final lang = Localizations.localeOf(context).languageCode;
+    final formattedBalance =
+        NumberFormat.decimalPattern(lang).format(balanceInt);
 
     return Container(
       padding: EdgeInsets.all(AppSpace.space4),
@@ -403,54 +396,37 @@ class _LoyaltyCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: AppSpace.space2,
+            runSpacing: AppSpace.space1,
             children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      context.l10n.homeLoyaltyCardLabel,
-                      style: AppText.caption.copyWith(
-                        color: (context.c.inkInverse).withAlpha(166),
-                      ),
-                    ),
-                    SizedBox(height: AppSpace.space1),
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.baseline,
-                      textBaseline: TextBaseline.alphabetic,
-                      children: [
-                        Flexible(
-                          child: Text(
-                            _formatNumber(balanceInt),
-                            style: AppText.amountXl.copyWith(
-                              fontSize: 30,
-                              height: 34 / 30,
-                              color: context.c.inkInverse,
-                            ),
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ),
-                        SizedBox(width: AppSpace.space2),
-                        Flexible(
-                          child: Text(
-                            '= $balanceInt ֏',
-                            style: AppText.bodySm.copyWith(
-                              color: (context.c.inkInverse).withAlpha(166),
-                            ),
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
+              Text(
+                context.l10n.homeLoyaltyCardLabel,
+                style: AppText.caption
+                    .copyWith(color: context.c.inkInverse.withAlpha(166)),
+              ),
+              _AccentBadge(context.l10n.homeBonusPercent(percent.toInt())),
+            ],
+          ),
+          const SizedBox(height: AppSpace.space1),
+          Wrap(
+            spacing: AppSpace.space2,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              Text(
+                formattedBalance,
+                style: AppText.amountXl.copyWith(
+                  fontSize: 30,
+                  height: 34 / 30,
+                  color: context.c.inkInverse,
                 ),
               ),
-              Flexible(
-                fit: FlexFit.loose,
-                child: _AccentBadge(
-                    context.l10n.homeBonusPercent(percent.toInt())),
+              Text(
+                '= $formattedBalance ֏',
+                style: AppText.bodySm
+                    .copyWith(color: context.c.inkInverse.withAlpha(166)),
               ),
             ],
           ),
@@ -487,11 +463,6 @@ class _LoyaltyCard extends StatelessWidget {
       ),
     );
   }
-
-  static String _formatNumber(int n) {
-    final f = NumberFormat('#,##0', 'ru');
-    return f.format(n).replaceAll(',', ' ');
-  }
 }
 
 // ─── Accent badge ─────────────────────────────────────────────────────────────
@@ -503,22 +474,20 @@ class _AccentBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 22,
-      padding: const EdgeInsets.symmetric(horizontal: AppSpace.space2),
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpace.space2,
+        vertical: AppSpace.space1,
+      ),
       decoration: BoxDecoration(
         color: context.c.accent,
         borderRadius: BorderRadius.circular(AppRadius.radiusPill),
       ),
-      child: Center(
-        child: Text(
-          label.toUpperCase(),
-          style: AppText.caption.copyWith(
-            color: context.c.onAccent,
-            fontWeight: FontWeight.w700,
-            letterSpacing: 0.05 * 11,
-          ),
-          overflow: TextOverflow.ellipsis,
-          maxLines: 1,
+      child: Text(
+        label.toUpperCase(),
+        style: AppText.caption.copyWith(
+          color: context.c.onAccent,
+          fontWeight: FontWeight.w700,
+          letterSpacing: 0.05 * 11,
         ),
       ),
     );
@@ -604,22 +573,19 @@ class _BookingCard extends StatelessWidget {
               ),
               SizedBox(width: AppSpace.space3),
               // Avatar
-              Flexible(
-                fit: FlexFit.loose,
-                child: Container(
-                  width: 64,
-                  height: 64,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    border: Border.all(color: context.c.accent),
-                    color: context.c.bgOverlay,
-                  ),
-                  child: Center(
-                    child: Text(
-                      initials,
-                      style: AppText.headingMd.copyWith(
-                        color: context.c.accentInk,
-                      ),
+              Container(
+                width: 64,
+                height: 64,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  border: Border.all(color: context.c.accent),
+                  color: context.c.bgOverlay,
+                ),
+                child: Center(
+                  child: Text(
+                    initials,
+                    style: AppText.headingMd.copyWith(
+                      color: context.c.accentInk,
                     ),
                   ),
                 ),

@@ -9,7 +9,11 @@ import 'package:dudes_barber/features/auth/domain/auth_provider.dart';
 import 'package:dudes_barber/features/booking/domain/booking_models.dart';
 import 'package:dudes_barber/features/booking/domain/booking_provider.dart';
 import 'package:dudes_barber/features/booking/ui/my_bookings_screen.dart';
+import 'package:dudes_barber/features/bonuses/domain/bonus_models.dart';
+import 'package:dudes_barber/features/bonuses/domain/bonus_provider.dart';
 import 'package:dudes_barber/features/locations/domain/location_provider.dart';
+import 'package:dudes_barber/features/notifications/domain/notification_models.dart';
+import 'package:dudes_barber/features/notifications/domain/notification_provider.dart';
 import 'package:dudes_barber/features/shop/domain/shop_models.dart';
 import 'package:dudes_barber/features/shop/domain/shop_provider.dart';
 import 'package:dudes_barber/l10n/app_localizations.dart';
@@ -208,6 +212,10 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     await initializeDateFormatting();
     GoogleFonts.config.allowRuntimeFetching = false;
+    final icons =
+        File('build/unit_test_assets/fonts/MaterialIcons-Regular.otf');
+    await ui.loadFontFromList(icons.readAsBytesSync(),
+        fontFamily: 'MaterialIcons');
     final manifestBytes =
         File('build/unit_test_assets/AssetManifest.bin').readAsBytesSync();
     manifest.addAll(Map<String, Object?>.from(const StandardMessageCodec()
@@ -226,10 +234,8 @@ void main() {
         'ExtraBold'
       ]) {
         final name = '$family-$weight.ttf';
-        final font = File('$fontDir/$family.ttf');
-        testFonts[name] = fontDir.isEmpty
-            ? ByteData(0)
-            : ByteData.sublistView(font.readAsBytesSync());
+        final font = File('$_fontDir/$family.ttf');
+        testFonts[name] = ByteData.sublistView(font.readAsBytesSync());
         manifest[name] = [
           {'asset': name}
         ];
@@ -287,8 +293,7 @@ void main() {
           if (asset == 'AssetManifest.bin') {
             return const StandardMessageCodec().encodeMessage(manifest);
           }
-          if (asset.endsWith('.ttf') && manifest.containsKey(asset))
-            return testFonts[asset];
+          if (testFonts.containsKey(asset)) return testFonts[asset];
           final file = File('build/unit_test_assets/$asset');
           return file.existsSync()
               ? ByteData.sublistView(file.readAsBytesSync())
@@ -320,6 +325,7 @@ void main() {
           final captureKey = GlobalKey();
           final variant = '$language-${width.toInt()}';
           for (final authenticated in [false, true]) {
+            var showUpcoming = true;
             final scope = ProviderContainer(overrides: [
               isAuthenticatedProvider.overrideWithValue(authenticated),
               isAdminProvider.overrideWithValue(authenticated),
@@ -333,6 +339,33 @@ void main() {
                       email: _email)
                   : null),
               selectedLocationProvider.overrideWith((ref) => _branch),
+              userBonusProvider.overrideWith((ref) async =>
+                  const UserBonus(balance: _price, visitCount: 12)),
+              bonusTransactionsProvider.overrideWith((ref) async => [
+                    BonusTransaction(
+                        id: _id,
+                        amount: _price,
+                        type: 'earned',
+                        description: _title,
+                        createdAt: DateTime.parse(_timestamp)),
+                  ]),
+              notificationsProvider.overrideWith((ref) async => [
+                    AppNotification(
+                        id: _id,
+                        title: _title,
+                        body: _title,
+                        type: 'bonus',
+                        data: const {},
+                        isRead: false,
+                        createdAt: DateTime.parse(_timestamp)),
+                  ]),
+              myOrdersProvider.overrideWith((ref) async => [
+                    Order.fromJson({
+                      'id': _id,
+                      'created_at': _timestamp,
+                      ..._tables['orders']!
+                    }),
+                  ]),
               altegioServicesProvider.overrideWith((ref, id) async => [
                     const ServiceCategoryModel(
                         id: 1, name: "Hair", services: [_service]),
@@ -344,22 +377,23 @@ void main() {
                         time: '16:40', datetime: '2027-01-30T16:40:00+04:00'),
                   ]),
               myBookingsProvider.overrideWith((ref) async => [
-                    AltegioRecord.fromLocalDb({
-                      'id': _id,
-                      'location_id': _id,
-                      'altegio_record_id': 1,
-                      'datetime': DateTime.now()
-                          .add(const Duration(days: 2))
-                          .toIso8601String(),
-                      'service_name': _title,
-                      'staff_name': _name,
-                      'price': _price,
-                      'status': 'confirmed',
-                      'locations': {
-                        'altegio_branch_id': 1,
-                        'address': _branch.address
-                      },
-                    }),
+                    if (showUpcoming)
+                      AltegioRecord.fromLocalDb({
+                        'id': _id,
+                        'location_id': _id,
+                        'altegio_record_id': 1,
+                        'datetime': DateTime.now()
+                            .add(const Duration(days: 2))
+                            .toIso8601String(),
+                        'service_name': _title,
+                        'staff_name': _name,
+                        'price': _price,
+                        'status': 'confirmed',
+                        'locations': {
+                          'altegio_branch_id': 1,
+                          'address': _branch.address
+                        },
+                      }),
                   ]),
             ]);
             final router = scope.read(appRouterProvider);
@@ -452,6 +486,19 @@ void main() {
                     greaterThanOrEqualTo(54));
               }
               await _capture(tester, captureKey, variant, pattern);
+              if (path == '/home') {
+                showUpcoming = false;
+                scope.invalidate(myBookingsProvider);
+                await _settle(tester);
+                expect(find.text(screenContext.l10n.homeBookButton),
+                    findsOneWidget);
+                await _capture(tester, captureKey, variant, '/home/empty');
+                await _scrollToEnd(tester);
+                showUpcoming = true;
+                scope.invalidate(myBookingsProvider);
+                await _settle(tester);
+                completed.add('/home#empty');
+              }
               if (path == '/onboarding') {
                 for (final (page, heading) in [
                   (2, screenContext.l10n.onboardingSlide2Title),
@@ -519,8 +566,9 @@ void main() {
                 failures[index] = '$path: ${failures[index].split('\n').first}';
               }
               completed.add(pattern);
-              if (path == '/splash')
+              if (path == '/splash') {
                 await tester.pump(const Duration(seconds: 2));
+              }
             }
             await tester.pumpWidget(const SizedBox());
             await tester.pump(const Duration(seconds: 1));

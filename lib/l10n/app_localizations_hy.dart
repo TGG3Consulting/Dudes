@@ -916,7 +916,7 @@ class AppLocalizationsHy extends AppLocalizations {
 
   @override
   String broadcastToFiltered(Object count) {
-    return 'Հaghordagruthjuneri vogharkum';
+    return 'Ուղարկել $count հաճախորդի';
   }
 
   @override
@@ -1991,7 +1991,7 @@ class AppLocalizationsHy extends AppLocalizations {
 
   @override
   String sendCampaignToFilteredButton(Object count) {
-    return 'Հaghordagruthjuneri vogharkum';
+    return 'Ուղարկել $count հաճախորդի';
   }
 
   @override

@@ -107,13 +107,10 @@ class _AdminProductsScreenState extends ConsumerState<AdminProductsScreen> {
           ],
         ),
         actions: [
-          GestureDetector(
-            onTap: () => context.push('/admin/categories'),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: AppSpace.space3),
-              child: Text(context.l10n.categoriesNavLink,
-                  style: AppText.caption.copyWith(color: context.c.accent)),
-            ),
+          IconButton(
+            tooltip: context.l10n.categoriesNavLink,
+            icon: Icon(Icons.category_outlined, color: context.c.accent),
+            onPressed: () => context.push('/admin/categories'),
           ),
         ],
       ),
@@ -159,7 +156,7 @@ class _AdminProductsScreenState extends ConsumerState<AdminProductsScreen> {
                               () => setState(() => _filterCategoryId = null)),
                           ...categories.map((c) => _chip(
                                 context,
-                                c.name,
+                                c.localizedName(Localizations.localeOf(context).languageCode),
                                 _filterCategoryId == c.id,
                                 () => setState(() => _filterCategoryId = c.id),
                               )),
@@ -388,6 +385,7 @@ class _CategoryPicker extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final language = Localizations.localeOf(context).languageCode;
     final selected = categories.where((c) => c.id == selectedId).firstOrNull;
     return PopupMenuButton<String?>(
       onSelected: onChanged,
@@ -400,7 +398,7 @@ class _CategoryPicker extends StatelessWidget {
         ),
         ...categories.map((c) => PopupMenuItem<String?>(
               value: c.id,
-              child: Text(c.name, style: AppText.caption),
+              child: Text(c.localizedName(language), style: AppText.caption),
             )),
       ],
       child: Container(
@@ -416,7 +414,7 @@ class _CategoryPicker extends StatelessWidget {
           children: [
             Flexible(
               child: Text(
-                selected?.name ?? context.l10n.noCategoryOption,
+                selected?.localizedName(language) ?? context.l10n.noCategoryOption,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 style: AppText.caption.copyWith(

@@ -163,20 +163,24 @@ class CartScreen extends ConsumerWidget {
                           offset: const Offset(0, -2))
                     ],
                   ),
-                  child: Row(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                      Wrap(
+                        alignment: WrapAlignment.spaceBetween,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        spacing: AppSpace.space2,
                         children: [
                           Text(context.l10n.cartTotal, style: AppText.bodySm),
                           Text('${total.toInt()} AMD', style: AppText.amountMd),
                         ],
                       ),
-                      const SizedBox(width: AppSpace.space4),
-                      Expanded(
-                        child: ElevatedButton(
-                          onPressed: () => context.push('/checkout'),
-                          child: Text(context.l10n.checkout),
+                      const SizedBox(height: AppSpace.space2),
+                      ElevatedButton(
+                        onPressed: () => context.push('/checkout'),
+                        child: Text(
+                          context.l10n.checkout,
+                          textAlign: TextAlign.center,
                         ),
                       ),
                     ],

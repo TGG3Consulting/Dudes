@@ -29,17 +29,15 @@ class NotificationCenterScreen extends ConsumerWidget {
             data: (list) {
               final hasUnread = list.any((n) => !n.isRead);
               if (!hasUnread) return const SizedBox.shrink();
-              return TextButton(
+              return IconButton(
+                tooltip: context.l10n.markAllReadButton,
+                icon: Icon(Icons.done_all, color: context.c.accent),
                 onPressed: () async {
                   final userId = Supabase.instance.client.auth.currentUser?.id;
                   if (userId == null) return;
                   await markAllNotificationsRead(userId);
                   ref.invalidate(notificationsProvider);
                 },
-                child: Text(
-                  context.l10n.markAllReadButton,
-                  style: AppText.bodySm.copyWith(color: context.c.accent),
-                ),
               );
             },
             orElse: () => const SizedBox.shrink(),

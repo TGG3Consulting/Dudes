@@ -167,6 +167,7 @@ class _AdminOrderDetailScreenState
     final isCancelled = order?.status == 'cancelled';
     final isIssued = currentStatus == _OStatus.issued;
 
+    final shortId = widget.orderId.split('-').first;
     final adminBadge = Container(
       padding: const EdgeInsets.symmetric(
           horizontal: AppSpace.space2, vertical: 2),
@@ -185,7 +186,7 @@ class _AdminOrderDetailScreenState
         title: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text('${context.l10n.adminOrderDetailTitle} № ${widget.orderId}',
+            Text(context.l10n.orderNumberPrefix(shortId),
                 style: AppText.headingSm.copyWith(color: context.c.ink)),
             const SizedBox(width: AppSpace.space2),
             adminBadge,

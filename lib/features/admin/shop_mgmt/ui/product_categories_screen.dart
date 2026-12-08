@@ -226,7 +226,7 @@ class _ProductCategoriesScreenState
                                   // Name
                                   Expanded(
                                     child: Text(
-                                      cat.nameRu.isNotEmpty ? cat.nameRu : cat.name,
+                                      cat.localizedName(Localizations.localeOf(context).languageCode),
                                       style: AppText.bodySm
                                           .copyWith(fontWeight: FontWeight.w600),
                                     ),
@@ -289,7 +289,7 @@ class _ProductCategoriesScreenState
       context: context,
       builder: (_) => AlertDialog(
         title: Text(context.l10n.deleteCategoryDialogTitle),
-        content: Text(context.l10n.deleteCategoryName(cat.nameRu.isNotEmpty ? cat.nameRu : cat.name)),
+        content: Text(context.l10n.deleteCategoryName(cat.localizedName(Localizations.localeOf(context).languageCode))),
         actions: [
           TextButton(
               onPressed: () => Navigator.pop(context),
